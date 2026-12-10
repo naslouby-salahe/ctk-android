@@ -1,0 +1,57 @@
+\section{Learning and Evaluation Protocol}
+\label{sec:evaluation}
+
+Each exposure arm fits on its selected samples, calibrates on own-domain benign applications, and evaluates the resulting decision rule on fixed test populations.
+
+\subsection{Learners and Training Schedule}
+
+The primary detector was a multilayer perceptron with two hidden layers of 256 and 64 units, rectified linear activation, 0.1 dropout, and one output logit. Training minimized unweighted binary cross-entropy with logits, using Adam, a learning rate of 0.001, zero weight decay and shuffled batches of 256 rows. Table~\ref{tab:learning-settings} summarizes how the shared settings were applied by each learner. The local model provides an independent detector for each client. The central model pools the selected rows into a single training set. The central and federated comparisons share selected rows within an arm, while their optimization schedules differ. The shared budget fixes sampled data volume. Learners perform different numbers of optimization updates.
+
+\begin{table}[tbp]
+\caption{Primary Learners and Training Schedules}
+\label{tab:learning-settings}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Learner & Use of selected fit rows & Schedule or scoring rule \\
+\midrule
+Local & Fit a separate network at each client & 10 epochs per client \\
+Central & Fit one network on all selected rows & 20 epochs on the pooled sample \\
+FedAvg & Average client parameters by fit sample size & 20 rounds, two local epochs per round \\
+FedProx & Use FedAvg aggregation with a proximal term in each local objective & FedAvg schedule, strength \(0.1\) \\
+FedAvg fine-tuning & Adapt each client's copy of the shared model on its own fit rows & Two additional epochs per client \\
+Blend & Combine condition-specific local and shared sigmoid scores & Equal weights, followed by calibration \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+FedAvg combines client model states after local optimization \parencite{McMahan2017}. In each round, every participating client starts from the current global network and optimizes on its own sampled rows. The server computes a sample-weighted average of the resulting states. With the matched 6,000-row client budgets, the client weights are equal in the primary arms. FedProx uses the same schedule and adds \(\mu/2\) times the squared distance between the local parameters and the received global parameters to the local objective \parencite{Li2020}. Here \(\mu=0.1\). Figure~\ref{fig:training} separates the training round from the later client-specific threshold calculation. This distinction matters because clients can use identical global model parameters and still apply different thresholds.
+
+\begin{figure}[tbp]
+\centering
+\caption{Federated Optimization and Operating-Point Calibration}
+\label{fig:training}
+\includegraphics[width=\linewidth]{figures/ctk-training.pdf}
+\tablenote{Clients return trained states for sample-weighted aggregation. A client's calibration scores determine its threshold after training, which is then applied to held-out test scores.}
+\end{figure}
+
+Personalization adapts either the model or the scores. Fine-tuning fits an additional copy of the FedAvg model at each client, using the same client's selected arm rows. Blending averages the sigmoid scores of the condition-specific local and FedAvg models before threshold selection. The local-heavy sensitivity increases the local score weight to 0.75. The linear sensitivity fits a single logit without hidden layers. The gradient-boosted tree comparison is local or central only, with a histogram learner configured for at most 100 boosting iterations, maximum depth 6 and learning rate 0.1. The alternative feature learning rules apply a positive-prevalence screen of 1\% and standardization to call-graph and report-derived input, using selected fit rows. The wide temporal static representation uses the same fit-side rule. For a federated model requiring one common input map, the simulation fits this map from the combined selected rows. That shared preprocessing step must also be considered in any privacy model for a deployment.
+
+\subsection{Thresholds and Evaluation Populations}
+
+The threshold for a learner and client is the higher empirical quantile of the client's benign calibration scores at probability \(1-\alpha\). The evaluated nominal \(\alpha\) values were 1\%, 5\% and 10\%, with 5\% the designated primary point. An operating point has sufficient calibration support when the number of benign calibration rows times \(\alpha\) is at least ten. A test application is flagged if its score exceeds the threshold strictly. Scores at the threshold are therefore unflagged, which matters for discrete representations with frequent ties. The realized false-positive rate uses benign applications from the client's test role as its denominator. It can differ from the nominal target because of score ties, finite calibration support and changes in the benign score distribution.
+
+For federation-wide unseen recall, the target detector scores test malware of its assigned families from every domain with the target's threshold. Its denominator is the number of those malware rows anywhere in test, and each target with a positive denominator has equal weight in the run-level mean. Own-domain unseen recall uses test rows from the target's domain only. The principal design averages targets with at least 15 such unseen rows. The two scopes answer distinct questions about a target model's coverage of its own domain and of the assigned families across the available corpus. The federation-wide primary endpoint is useful because some eligible families have little own-domain test support. The 5\% threshold choice standardizes the calibration operating point across comparisons, while reporting alternative nominal points and realized rates limits dependence on that choice.
+
+Family-macro unseen recall weights each federation-wide target--family recall with positive support equally. Micro unseen recall divides the sum of detected rows across those cells by the sum of their test rows. Average nonhidden-malware recall weights clients equally after computing each client's recall on own-domain test malware outside its assigned families. Its denominator includes ineligible family labels and can include rows from families absent by chance in the sampled fit data. Overall malware recall combines nonhidden and unseen rows in each client's own test domain. Its micro counterpart adds hits and denominators across clients before taking their ratio.
+
+Worst-client unseen recall takes the minimum federation-wide unseen recall among supported targets in each arm. The worst client can differ between arms, so an accompanying same-client comparison is needed to attribute deterioration to a named client. Worst-client false-positive rate takes the maximum own-domain benign test rate. AUROC and average precision use own-domain test scores from clients with both binary classes present, and the reporting means give those clients equal weight. These threshold-free measures summarize score ordering and complement the threshold-based recall and false-positive summaries.
+
+\subsection{Paired Inference and Reproducibility}
+
+The original confirmatory comparison used seeds 100--109 at partition salt zero. The CTK, pooling and total differences for the primary FedAvg federation-wide endpoint form one inferential family. The effects are means of paired seed-level differences. Bias-corrected and accelerated bootstrap intervals resample seed-level differences 9,999 times at the 95\% confidence level \parencite{Efron1987}. This procedure adjusts for asymmetry in the bootstrap distribution of the paired mean. The implementation leaves degenerate intervals unavailable. It also reports positive-seed counts and exact Wilcoxon signed-rank results, applying Holm's correction across the three primary tests \parencite{Holm1979}. The 3-percentage-point CTK benchmark addresses practical magnitude in addition to sampling uncertainty. For peer-present versus local comparisons, the trade-off checks allow a 2-point absolute mean change in nonhidden-malware recall and a 2-point mean increase in false-positive rate. For arms with valid calibration, a separate operating check compares macro test FPR with the nominal target, using a 2-point absolute deviation band.
+
+The random seeds vary partitions, target choices and training draws from a common corpus. Pairing holds the intended shared design factors fixed across arms within a run. Repeated seeds help show sensitivity to those draws, while overlapping families and observations limit inference to the studied population and protocol. Paired \(t\) intervals, exact sign tests and identity-cluster bootstrap analyses check sensitivity to assumptions about variation at different levels. The original inferential family is kept separate from family, model and partition sensitivities. Independent-seed prospective studies assess permutation, larger family sets, exact dose, placebo and robust aggregation, and representation. Matched replacement, calibration diagnostics and chronological comparisons are post-hoc. Running them with finalized code and documented seeds makes their provenance traceable and leaves their exploratory interpretation unchanged.
+
+The archived evidence is available at the \href{https://github.com/naslouby-salahe/ctk-android/tree/36807f022c98d82137e18537a38ee8ae7908c64b}{release revision \texttt{36807f0}}. The execution and analysis provenance records \href{https://github.com/naslouby-salahe/ctk-android/tree/9bf24e3d5e061e98cd6c961a836eb081fbbefd81}{revision \texttt{9bf24e3}}. Its run provenance identifies the resolved configuration, fit budget, input fingerprints, seed and arm for each run. The recorded environment used Python 3.12.3, PyTorch 2.14.0 with CUDA 13.0, NumPy 2.5.3, Polars 1.44.2 and scikit-learn 1.9.1 on Linux. A reproduction uses the execution revision and dependency lock, obtains the fingerprinted LAMDA release and AndroZoo metadata, and adds McNdroid files for the alignment study and the wider LAMDA release for the corresponding chronological analysis. The reproduction workflow resolves the lock with \texttt{uv sync --locked} and uses the \texttt{ctk-android} commands \texttt{doctor}, \texttt{preprocess}, and \texttt{plan} for the relevant run mode. Training uses the archived run matrix, and \texttt{report} emits the evidence package from those runs. The released run-index, per-run validation records and artifact digests make it possible to verify that a result uses the intended input, intervention and evidence class.

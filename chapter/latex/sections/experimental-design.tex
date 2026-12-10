@@ -1,0 +1,63 @@
+\section{Datasets and Controlled-Exposure Study Design}
+\label{sec:design}
+
+The design combines a common Android feature space with market and time variation. Figure~\ref{fig:cohort} shows how the linked corpus became four client domains with identity-disjoint fit, calibration and test roles.
+
+\subsection{Corpus and Client Construction}
+
+The principal study used the LAMDA \texttt{var\_thresh\_0.01} release \parencite{Haque2026}. The 1,008,381 source rows contained 369,906 malware and 638,475 benign applications. The pipeline combined the release shards, checked that every row had 925 feature columns and a unique SHA-256, and represented each positive feature value as presence. The matrix encodes static properties extracted from Android manifests and disassembled code, including permissions, components and API-related tokens. The supplied binary labels follow the source rules of at least four VirusTotal detections for malware and zero for benign. The pipeline validated these rules and joined the release to AndroZoo package and market metadata on SHA-256 \parencite{Allix2016}. The join found all rows and verified that the corresponding detection counts agreed. Agreement of those fields is a consistency check on linked records, while malware labels still inherit the source's labeling process.
+
+A row had to have a single recorded market to enter the principal cohort. The filter removed 72,592 multimarket rows and 103,624 single-market rows outside the three selected markets. The pipeline distinguished Google Play applications dated before June 2019 from applications dated from June 2019 onward. Anzhi and AppChina each formed one domain. These cohort definitions keep market membership unambiguous and represent both cross-market and within-market time differences. Table~\ref{tab:dataset} reports the resulting class distributions. The differences reflect the distributions of the selected cohorts.
+
+\begin{table}[tbp]
+\caption{Client Composition After Source Linkage and Market Filtering}
+\label{tab:dataset}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Client & Applications & Malware & Benign & Malware (\%) \\
+\midrule
+Anzhi & 104,287 & 90,801 & 13,486 & 87.07 \\
+AppChina & 88,282 & 73,578 & 14,704 & 83.34 \\
+Google Play, before June 2019 & 319,122 & 75,985 & 243,137 & 23.81 \\
+Google Play, from June 2019 & 320,474 & 17,200 & 303,274 & 5.37 \\
+\midrule
+Total & 832,165 & 257,564 & 574,601 & 30.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\caption{Construction of the Primary Cohort and Evaluation Roles}
+\label{fig:cohort}
+\includegraphics[width=\linewidth]{figures/ctk-cohort.pdf}
+\tablenote{Source linkage uses SHA-256. The displayed percentages are split targets. Eligibility screening and exposure assignment follow component assignment to roles.}
+\end{figure}
+
+\subsection{Identity Groups, Partitions, and Target Eligibility}
+
+Two rows were linked if they shared a package name or had identical 925-bit vectors. Transitive closure over both relationships produced 408,134 components covering the 832,165 rows. Links could cross domain boundaries, and assigning an entire component to one role kept these cross-client identities in the same role. The design addresses leakage through observed package names and exact vectors. Relationships such as repackaging with a different package name and a partly changed vector can remain undetected. Rows sharing a vector within the test role remain eligible for the primary row-based metrics.
+
+For each seed, the partition generator shuffled the components and assigned each whole component according to its starting row position in a cumulative 60\% fit, 20\% calibration and 20\% test allocation. Components were kept intact at the boundaries. The procedure selected the first of 16 candidate partitions attaining the largest sum of eligible controlled and natural-scarcity target--family pairs. Eligibility uses test counts as well as fit counts, so selection conditions the estimated effects on partitions with sufficient family support. It uses no prediction scores. Across the ten primary seeds, fit contained 499,299--499,310 rows, calibration 166,423--166,464, and test 166,402--166,433. Alternative split salts, a package-only grouping sensitivity and a first-candidate analysis address different consequences of this procedure. The first-candidate analysis avoids the search over partition support while retaining the family evaluation requirements.
+
+The malware family field was supplied by LAMDA, which uses AVClass2 to standardize VirusTotal labels \parencite{Haque2026,Sebastian2020}. The retained cohort contained 144,295 malware rows (56.02\%) with one of 861 eligible named labels, 110,584 (42.93\%) with singleton labels and 2,685 (1.04\%) marked unknown. These proportions quantify available label coverage. The study uses the supplied labels without independent annotation. Singleton and unknown labels remain available for binary detection and are ineligible for exposure assignments.
+
+Candidate families had at least 600 corpus rows and occurred in at least two client domains. Alternating positions in the descending support ranking allocated eight families each to disjoint primary and replication candidate sets, with ties resolved by family name. A controlled target--family pair required at least 20 fit rows at the target, 150 fit rows across peers, 50 federation-wide test rows, and at least 500 target fit rows left after excluding that family. A seeded permutation selected among eligible targets, processing families in their assigned order and tracking the remaining target fit rows across assignments. Each primary seed evaluated seven families. The eighth candidate, \texttt{frmy}, had all 1,921 rows in one identity component and had no test support among the ten primary seeds. This illustrates that corpus support can be large even when the identity-disjoint evaluation offers no test examples. A separate analysis considered 32 eligible families in four interleaved batches.
+
+\subsection{Training Samples and Design Extensions}
+
+A seeded fit order per client selects up to 6,000 allowed rows without replacement after family exclusions. The primary runs attain that budget at every client in every arm. A separate sensitivity reduces the budget to 1,500 rows. The support threshold of 150 refers to the peer fit pool before sampling. The peer-present validation additionally requires at least one assigned-family row to enter sampled peer training. The natural-scarcity study instead starts from pairs for which the target holds at most 5\% of the observed family fit rows, with at least 150 peer fit rows and 15 own-domain test rows. Its peer-present condition leaves locally available family rows eligible. It therefore examines scarce exposure, which allows zero or nonzero sampled target exposure, alongside the controlled-absence study.
+
+The permutation control shuffles eligible family labels while preserving their corpus counts and the binary labels. The wrong-family placebo injects other named malware into peers' absence-arm samples, matching the number of requested additions and reallocating across eligible peers when the original client allocation lacks support. In the matched-replacement diagnostic, every nonselected row in the peer-present sample stays in place. Replacement uses an unused fit row from the same client and binary class, with the same calendar month when available.
+
+The exact-dose designs start from each absent-everywhere sample and substitute a specified number of assigned-family rows at eligible peers. Each draw retains ownership, uses a common shuffled candidate order across dose levels and leaves target exposure at zero. The effective dose is the number of examples of one assigned family that actually enter peer training for that target--family comparison. The six tested levels are 0, 10, 25, 50, 100 and 200. The design checks that zero dose reproduces the absence-arm row selection. This construction supports inference about sampled exposure within the tested range.
+
+The representation study aligns four input types on the intersection of their available SHA-256 identifiers. The overlap contains 554,136 applications, including 170,256 malware and 383,880 benign rows. The representations are the 925 LAMDA static columns and three McNdroid-derived inputs with 2,390 static, 2,793 call-graph and 17,483 report-derived columns before fit-side filtering. The analysis uses shared identity assignments and reports which family cells are eligible. Comparisons between input types use the same overlapped cohort and supported cells. Changes from the full LAMDA cohort combine representation changes with changes in eligible applications.
+
+\subsection{Chronological Evaluation}
+
+The chronological study used the LAMDA \texttt{year\_month} field to assign observed applications to time windows. LAMDA describes its dates as AndroZoo submission dates \parencite{Haque2026}. They serve as ordering proxies for the applications. Candidate client layouts and time windows were screened for fit, calibration and family evaluation support, including held-out test counts. The first feasible selected layout retained AppChina and merged the two Google Play cohorts. The screening used support counts before model fitting. Fit ended before January 2018, calibration covered 2018, and test began in January 2019. Components spanning time roles were quarantined along with invalid dates, preserving both chronological ordering and the original identity isolation. The two retained domains supplied 153,680 fit, 37,945 calibration and 319,040 test rows. The family list and target assignments came from fit support. After assignment, the study verified absence-arm budget feasibility and test support. All eight selected families met federation-wide support and four met the family-level own-domain criterion.
+
+The fixed-permission analysis used ten externally specified manifest permissions whose release-column mappings were verified. The wide static analysis used a 25,460-column release before positive-prevalence screening and standardization fitted on training rows. That wider input space inherits an upstream vocabulary drawn across years. Each representation also has a reference that randomly reassigns identity components within the same retained row universe. A reference retains the client and target definitions and uses the configured 60/20/20 proportions. It changes the rows allocated to each role and can change per-client support. These comparisons probe whether findings depend on exposure, chronology and representation when the applications under consideration are held fixed.

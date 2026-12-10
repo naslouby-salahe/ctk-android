@@ -1,0 +1,227 @@
+\section{Experimental Results}
+\label{sec:results}
+
+The controlled experiment first asks how much of the benefit of FedAvg is associated with access to the target families at peers. The remaining analyses test the specificity of that contrast, show how gains are distributed among clients and families, and examine the consequences for other detection outcomes. The nominal false-positive rate (FPR) is 5\% unless indicated otherwise. Recall and FPR levels are percentages, and differences are percentage points (pp). Bracketed intervals are paired 95\% bias-corrected and accelerated (BCa) intervals unless another method is specified. Evidence from the original confirmatory analysis, sensitivity analyses, prospective extensions, and post-hoc diagnostics is interpreted within its respective design.
+
+\subsection{Primary Decomposition and Natural Scarcity}
+
+At the primary operating point, the local detector recalled 50.90\% of locally unseen malware evaluated across the federation. FedAvg trained with all selected families absent reached 52.41\%. With the families available to peers, recall reached 64.36\%. Table~\ref{tab:primary-effects} shows that the exposure contrast contributed 11.96 pp [9.15, 15.21] to the observed 13.46 pp total gain. The contrast was positive in all ten seeds, and both it and the total gain had Holm-adjusted signed-rank $p = .00586$ within the three prespecified FedAvg tests. The pooling estimate was +1.51 pp [$-4.15$, 6.10], positive in seven seeds ($p_{\mathrm{Holm}} = .322$). This interval admits a modest benefit or a modest loss. The positive exposure contrast remains evident in an exact sign test ($p = .00195$) and a paired $t$ interval [8.28, 15.63] pp. Figure~\ref{fig:primary} connects the three contrasts to the observed recall levels.
+
+\begin{table}[htbp]
+\centering
+\caption{FedAvg Decomposition by Evaluation Population}
+\label{tab:primary-effects}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Recall metric & CTK (pp) & Pooling (pp) & Total (pp) \\
+\midrule
+Federation-wide client macro & $+11.96$ & $+1.51$ & $+13.46$ \\
+\quad 95\% interval & $[9.15, 15.21]$ & $[-4.15, 6.10]$ & $[8.82, 17.04]$ \\
+Own-domain client macro & $+10.85$ & $-7.60$ & $+3.26$ \\
+\quad 95\% interval & $[6.97, 15.25]$ & $[-11.81, -4.03]$ & $[1.26, 5.63]$ \\
+Federation-wide family macro & $+12.44$ & $-1.87$ & $+10.57$ \\
+\quad 95\% interval & $[10.09, 15.55]$ & $[-6.41, 2.58]$ & $[6.63, 14.20]$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Note.} Entries are paired effects across ten seeds at nominal 5\% FPR. The confirmatory family comprises the first three contrasts. The other rows explore alternative summaries of unseen-family recall. Rounding is applied after computing the decomposition.
+\end{minipage}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\caption{Federation-Wide Recall and the Primary FedAvg Decomposition}
+\label{fig:primary}
+\includegraphics[width=.95\linewidth]{figures/ctk-primary.pdf}
+\tablenote{Local uses its peer-present fit subset. The other arm levels use FedAvg, including the full-exposure reference shown here. Paired differences use the same target-client macro population and nominal 5\% FPR. Whiskers show 95\% BCa intervals.}
+\end{figure}
+
+FedAvg reached 67.64\% under full exposure, when target-family examples could also enter the target's training data. This condition supplies a reference level for the observed learning protocol. The same experiment with centralized learning yielded a CTK estimate of +13.10 pp [10.29, 16.70] and a total gain of +15.17 pp [9.69, 19.21]. Comparing these results locates the exposure phenomenon in pooled learning as well as federated optimization. Within a learner, comparing peer presence with joint absence controls the opportunity to collaborate and the number of training rows. The residual encompasses whatever changes between local and family-absent collaborative learning, including the use of other client distributions.
+
+Own-domain evaluation changes the interpretation. The FedAvg exposure contrast was +10.85 pp, but the residual was $-7.60$ pp, leaving a total benefit of +3.26 pp. The smaller own-domain total gain bears directly on the decision to score only an individual client's local stream. A client can benefit from relevant exposure and still face a substantial loss from collaboration with absent families. The family-macro exposure estimate of +12.44 pp gives equal weight to the eligible target-family cells. The corresponding micro-pooled estimate was +6.58 pp [4.64, 8.65], reflecting the influence of families with many test examples.
+
+The natural-scarcity sensitivity retained any target-domain family examples already available for sampling when the target had at most 5\% of the family's fit rows. In this setting, federation-wide CTK was +11.19 pp [9.46, 12.59] and pooling was +9.66 pp [6.64, 12.71], giving +20.85 pp total [16.68, 23.87]. Each effect was positive in ten seeds. The own-domain exposure estimate was +9.79 pp [6.92, 12.51], accompanied by negative pooling of $-4.66$ pp [$-6.71$, $-2.11$]. The joint-absence arm can remove scarce examples from the target as well as its peers. This exposure contrast therefore includes any change in the target's own fit exposure. Across the released denominator audit, the federation-wide comparison includes 99 contributing seed-by-target-family cells under natural scarcity and 70 under controlled exposure. The stronger residual in the naturally scarce setting reflects the complete design and evaluation population, with the scarcity rule being one of the differences.
+
+\subsection{Attribution, Replacement, and Calibration}
+
+Family-label permutation preserves the marginal frequency of eligible labels and disrupts their observed association with malware features. Applied to the construction of the exposure arms, it tests whether arbitrary group assignments of similar sizes generate an apparent CTK gain. In the original seed set the resulting FedAvg federation-wide contrast was +0.30 pp [$-0.36$, 1.02]. The prospective permutation on a fresh ten seeds gave $-0.21$ pp [$-0.83$, 0.51], within the study's equivalence band of $\pm$3 pp. Figure~\ref{fig:controls} places this control beside studies retaining coherent family labels.
+
+The prospective wrong-family placebo begins with the absent arm and offers peer exposure to eligible, nonfocal malware families. It tests whether adding a coherent set of other malware can achieve the improvement associated with adding the designated families. With the primary and replication sets pooled within each of ten seeds, the placebo effect was $-0.54$ pp [$-1.36$, 0.20] and the peer-present advantage over placebo was +10.04 pp [8.35, 12.28], positive in every seed. The latter advantage was +14.45 pp in the primary set and +5.82 pp in the replication set. Placebo samples could be reallocated across peers under the matching rules, so the placebo probes the specificity of the exposure benefit with some differences in placement.
+
+\begin{figure}[tbp]
+\centering
+\caption{Negative Controls and Matched Replacement for Family Exposure}
+\label{fig:controls}
+\includegraphics[width=.95\linewidth]{figures/ctk-controls.pdf}
+\tablenote{The comparisons use a nominal 5\% FPR. The shaded region shows the \(\pm 3\) pp practical band. Permutation uses client-macro recall. Placebo and matched replacement use family-macro effects. Whiskers show paired 95\% BCa intervals from each design.}
+\end{figure}
+
+Matched replacement addresses a separate concern about which samples fill the training slots when the selected families are absent. The diagnostic keeps the peer-present training lists as a template. It replaces only positions occupied by selected families, holding the client, binary label and number of samples fixed. Replacement prioritizes the original sample month, with same-label fallback where the available candidates run out. Under this constraint, the federation-wide FedAvg effect reached +11.60 pp [9.97, 13.55] in the primary family set and +5.73 pp [4.00, 7.99] in the replication set. The pooled exposure effect was +8.61 pp [7.46, 10.00], with a positive difference in every seed. The pooled summary averages eligible family-pair recalls across both family sets within each seed. Feature composition and optimization trajectories can still differ. The persistence of the exposure gain strengthens the interpretation of the assigned family examples as an important source of the benefit.
+
+The selection of a threshold for each arm can also affect the contrast. Using stored scores from the primary study, the mean of 70 FedAvg family-pair differences was +12.44 pp at arm-specific calibration and +12.77 pp when recall was read at equal FPR by interpolation on the test ROC curves. Applying the same absent-arm threshold to both arms gave +17.33 pp, together with a +1.61 pp mean paired difference in realized FPR. A shared numeric threshold can represent different points on two score distributions. The exposure signal persists at matched empirical FPR, with the latter comparison serving as a diagnostic because it uses test negatives to locate the operating point.
+
+Two further checks help delimit interpretation. Excluding only the focal family while retaining the other exposure assignments yielded a federation-wide peer-minus-focal-absence effect of +10.70 pp [8.33, 13.82]. Focal-absence recall exceeded joint-absence recall by +1.26 pp [0.09, 2.75] across the paired summaries. The exposure effect therefore depends in part on what else the collaborative detector can learn. In the prospective robust-aggregation study, the mean, trimmed mean and coordinate median gave +9.50, +9.16 and +13.76 pp CTK across the pooled family sets. These comparisons vary the update combination rule under ordinary training conditions. Together with the placebo and replacement results, they support a role for the identity of the exposed malware families while leaving the effects of representation, training composition and calibration in the estimand.
+
+\subsection{Learning Strategies and Competing Detection Objectives}
+
+Table~\ref{tab:strategy-outcomes} compares peer-present models with the local baseline on detection objectives that can diverge. Centralized learning achieved the highest federation-wide recall of the displayed peer-present models. Blending attained the highest own-domain and nonhidden-malware recall among those models. FedAvg improved the worst-client federation-wide recall by +14.88 pp [8.76, 22.64] over local training. This measure takes the minimum for each arm, allowing the identity of the worst client to change. Anchoring the comparison to the local worst client as a post-confirmatory check gave a total gain of +16.05 pp [9.25, 25.90]. Variability in these outcomes motivates treating own-domain, worst-client and federation-wide objectives as distinct when comparing training strategies.
+
+\begin{table}[htbp]
+\centering
+\caption{Performance by Learning Strategy in the Primary Study}
+\label{tab:strategy-outcomes}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Recall (\%)} & \multicolumn{2}{c@{}}{Test FPR (\%)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+Learner & Fed. & Own & Worst & Known & Mean & Worst \\
+\midrule
+Local & 50.90 & 50.67 & 28.92 & 73.06 & 4.99 & 6.35 \\
+FedAvg & 64.36 & 53.93 & 43.79 & 69.46 & 5.09 & 6.60 \\
+FedProx & 64.55 & 55.98 & 37.90 & 72.13 & 5.09 & 6.52 \\
+FedAvg fine-tuning & 62.16 & 51.64 & 40.35 & 69.33 & 5.03 & 6.34 \\
+Blend & 63.66 & 57.21 & 37.63 & 74.77 & 5.12 & 6.60 \\
+Centralized & 66.07 & 56.27 & 41.42 & 72.92 & 5.10 & 6.52 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Note.} Collaborative models are evaluated in the peer-present condition, at nominal 5\% FPR. Fed. is federation-wide unseen recall, Own is own-domain unseen recall, and Worst in the recall group is the minimum client recall on the federation-wide unseen population. Known denotes recall on own-domain nonhidden malware. Worst FPR takes the maximum over clients within each seed before averaging across seeds.
+\end{minipage}
+\end{table}
+
+The improvement on unseen families coincided with a loss on nonhidden malware. FedAvg reduced known-malware recall from 73.06\% to 69.46\%, a paired change of $-3.61$ pp [$-4.50$, $-2.85$]. The loss appeared in all ten seeds and exceeded the campaign's 2 pp practical tolerance for mean change. Combining own-domain unseen and nonhidden malware counts within each client, overall client-macro recall also fell by $-3.39$ pp [$-4.18$, $-2.69$]. Test FPR changed +0.11 pp [$-0.10$, 0.26] on average, and worst-client FPR changed +0.25 pp [$-0.06$, 0.54]. Changes in missed-malware rates merit attention even when the aggregate false-alert budget is broadly maintained.
+
+Figure~\ref{fig:tradeoff} shows why a decision based solely on unseen recall would select for a different objective. FedProx reduced the loss in known-malware recall to $-0.93$ pp [$-1.78$, $-0.17$] and produced a +13.20 pp CTK estimate. Fine-tuning yielded a smaller CTK of +8.20 pp and known-malware loss of $-3.74$ pp [$-5.31$, $-2.82$]. Equal-weight blending improved known recall by +1.70 pp [1.23, 2.17], with CTK of +9.73 pp. A separate local-heavy blend, using 75\% local score weight, improved known recall by +1.81 pp in its own paired comparison and improved worst-client unseen recall by +4.59 pp. These observations characterize strategy-specific outcomes at one operating point. Selection of the blend weight depends on how an application values unseen recall, known recall, and false positives.
+
+\begin{figure}[tbp]
+\centering
+\caption{Recall Trade-Offs for Learning Strategies Relative to Local Training}
+\label{fig:tradeoff}
+\includegraphics[width=.95\linewidth]{figures/ctk-tradeoff.pdf}
+\tablenote{Collaborative models use the peer-present arm. Whiskers show paired 95\% BCa intervals from controlled exposure at nominal 5\% FPR. Worst-client recall takes the minimum across eligible federation-wide targets in each arm.}
+\end{figure}
+
+
+Standard discrimination metrics add further context. In a post-confirmatory check of FedAvg peer-present against local, overall AUROC fell by .0117 and average precision fell by .0201 while federation-wide unseen recall improved. In nine of ten seeds each aggregate score failed to register a targeted gain of at least 3 pp under the study's masking criterion. The targeted gain also coincided with lower overall own-domain recall. Each metric answers a different question about the test distribution, which makes joint reporting important.
+
+\subsection{Client and Family Heterogeneity}
+
+Client-level federation-wide exposure gains ranged from +7.58 pp at AppChina to +32.03 pp at Play late, with +8.35 pp at Anzhi and +9.18 pp at Play early. Play late contributed six seeds and averaged 107 unseen trials per contributing seed for own-domain evaluation. This lower support matters when interpreting the strength of its response. Anzhi and AppChina had own-domain total estimates of $-2.80$ and $-0.40$ pp, respectively, with both intervals spanning zero. Anzhi's nonhidden recall was 6.93 pp lower under the peer-present FedAvg detector. The federation-wide mean can therefore coexist with an operating cost that is material to a particular client.
+
+Figure~\ref{fig:heterogeneity} illustrates how exposure responses diverge by target domain and malware family. Under the same FedAvg protocol, revmob gained +33.38 pp [25.22, 44.57], despite a residual pooling loss of $-8.45$ pp. Leadbolt gained +27.75 pp [22.72, 32.86], with a small positive residual of +1.05 pp. Dowgin's exposure contrast was +0.14 pp [$-2.17$, 1.75], while the residual was +11.23 pp. Dowgin reached 76.68\% recall with all selected families absent and 85.22\% with full exposure. The one-family exclusion shows that the near-zero joint estimate can conceal a positive focal contrast. Dowgin's peer-minus-focal-absence effect was +3.62 pp, alongside a $-3.48$ pp focal-absence-minus-joint-absence difference. These data support heterogeneous response patterns and leave the underlying family-specific behaviors unresolved.
+
+\begin{figure}[tbp]
+\centering
+\caption{Complementary Exposure Gain by Family and Target Client}
+\label{fig:heterogeneity}
+\includegraphics[width=.95\linewidth]{figures/ctk-heterogeneity.pdf}
+\tablenote{The two panels show descriptive estimates from the primary controlled-exposure setting at nominal 5\% FPR. Whiskers show paired 95\% BCa intervals. Contributing seeds vary by target client.}
+\end{figure}
+
+To quantify the balance of gains and losses, a cell-level reanalysis identified cases where exposure improved an outcome that had first been harmed by pooling. In the federation-wide family-macro analysis, repair accounted for +3.55 pp, gains beyond repair for +9.16 pp and harmful exposure for $-0.28$ pp. Repair constituted 28\% of the positive exposure benefit. In the own-domain cells it constituted 55\%. This accounting describes changes on the unseen-family test cells. The nonhidden-malware losses in Table~\ref{tab:strategy-outcomes} arise on a separate population.
+
+The prospective 32-family extension found a mean gain of +6.51 pp with a between-family standard deviation of 7.49 pp. The absolute point estimate reached at least 3 pp for 23 families, including contrasts in either direction. Distance to the nearest known-family feature centroid was positively associated with CTK (Spearman $\rho = .408$, 95\% interval [.088, .662]). Restricting the analysis to the 27 families eligible in every fresh seed weakened the association ($\rho = .294$, interval [$-.076$, .589]). The result motivates measuring novelty and training support jointly. It leaves substantial uncertainty about the strength of the association under different eligibility constraints.
+
+\subsection{Exact Peer Exposure Dose}
+
+The exact-dose study varies the number of selected family examples in the peers' training lists. Its controls compared levels of 0, 10, 25, 50, 100 and 200 examples, counted across all peers of the target. The construction leaves zero examples of the family in the target training list and keeps each client's training volume constant. The checks found no exposure-count mismatches in 70 primary-set or 77 replication-set seed-by-family pairs at any level. The zero-dose model and joint-absence comparator gave identical recall in the release, making zero exposure an interpretable origin for the curves in Figure~\ref{fig:dose}.
+
+\begin{figure}[tbp]
+\centering
+\caption{Recall Gain at Realized Peer Exposure Doses}
+\label{fig:dose}
+\includegraphics[width=.95\linewidth]{figures/ctk-dose.pdf}
+\tablenote{Effects are relative to zero exposure. The prospective study gives equal weight to eligible family pairs within each seed, with the two family sets pooled at nominal 5\% FPR. The cross at zero marks the common reference. Whiskers show paired 95\% BCa intervals.}
+\end{figure}
+
+On average, FedAvg gained +2.92 pp [2.31, 3.64] at ten peer examples, +4.90 pp [3.87, 5.89] at 25, and +12.48 pp [10.14, 14.91] at 100. The lowest tested nonzero dose had positive differences in all seeds, although its interval straddled the 3 pp practical benchmark. These intervals summarize seed variation under the study's eligibility rule and fixed-volume substitutions. They leave the minimum quantity for a practically relevant effect open. The mean FedAvg increment from 100 to 200 was +2.01 pp [$-0.06$, 4.06]. Centralized learning gained +4.61 pp [1.62, 7.21] over the same increment and reached +17.95 pp [15.09, 20.26] at 200, compared with FedAvg's +14.49 pp [11.26, 17.57]. Both increment estimates are exploratory. The tested range supports an increase in mean recall across the evaluated doses and leaves the existence or location of any plateau unresolved.
+
+Family-specific curves clarify why a single peer count is an incomplete planning criterion. At 200 examples, the primary-set gains for revmob and leadbolt were +50.80 and +34.96 pp, while the dowgin estimate was $-0.78$ pp. The differences may reflect the baseline opportunity for improvement or how the selected features distinguish each family. The experiment varies the number of examples while keeping the outcome definition fixed. The sample count records training rows, which may include related variants with overlapping features. Training-row counts leave the diversity of the added malware signal unresolved.
+
+\subsection{Sensitivity to Feature Representation}
+
+A representation can affect both the usefulness of added family samples and the detector's baseline performance in their absence. The prospective comparison reused the same application intersection and compared seed- and family-aligned effects against LAMDA static features. The priority group contains hiddad, gappusin and revmob, and the contrast group contains leadbolt, airpush and dowgin. These macro summaries give equal weight to the contributing families within each seed. Table~\ref{tab:representation-effects} reports differences in CTK relative to the aligned LAMDA reference. Positive values mean the alternative representation increased the peer-present minus absent-everywhere recall contrast.
+
+\begin{table}[htbp]
+\centering
+\caption{Differences in FedAvg CTK Relative to Aligned LAMDA Static Features}
+\label{tab:representation-effects}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Federation-wide (pp)} & Own-domain (pp) \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Representation & Priority & Contrast & Contrast \\
+\midrule
+McNdroid static & $+8.01$ & $-0.22$ & $+8.73$ \\
+\quad 95\% interval & $[3.56, 10.54]$ & $[-2.55, 1.53]$ & $[5.90, 11.61]$ \\
+Call graph & $+9.03$ & $+16.06$ & $+11.61$ \\
+\quad 95\% interval & $[5.53, 12.35]$ & $[11.97, 20.13]$ & $[5.01, 18.31]$ \\
+Report JSON & $-6.12$ & $-6.99$ & $-2.97$ \\
+\quad 95\% interval & $[-9.91, -3.87]$ & $[-10.06, -4.09]$ & $[-9.06, 6.04]$ \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Note.} Values are paired differences between CTK contrasts at nominal 5\% FPR. Each displayed comparison uses ten matched seeds. The group-level intervals are exploratory.
+\end{minipage}
+\end{table}
+
+Call graphs enlarged CTK in both reported populations for the contrast group. Full-exposure recall gives a complementary reading because the training arm permits direct learning from the target families. For centralized learning on that group, call graphs improved federation-wide full-exposure recall by +7.65 pp [4.28, 10.32] and reduced own-domain full-exposure recall by $-6.88$ pp [$-10.75$, $-1.74$]. This distinction matters for interpretation. An increase in CTK can arise from a larger gain in peer-present recall, from lower absent-arm recall, or from both. McNdroid static features produced different responses in the priority and contrast groups. The evaluated report-derived representation generally weakened federation-wide CTK and full-exposure recall on these matched populations.
+
+Diagnostics addressed whether the contrasts persisted when comparing recall at a common realized test FPR. At equal empirical FPR, call graphs increased the contrast-group federation-wide CTK by +16.42 pp [11.93, 21.94] relative to LAMDA, whereas McNdroid static gave +0.32 pp [$-1.07$, 1.18] and report JSON gave $-5.59$ pp [$-9.22$, $-2.37$]. These comparisons use the observed score rankings, including the test negatives. In the ordinary arm calibration, several central-model runs exceeded the aggregate tolerance at 5\%, with the highest client FPR above 13\% at Anzhi for each listed representation exception at this operating point. Feature-dependent differences persist at a common empirical FPR. Client-level calibration exceptions remain relevant to the expected alert burden under the ordinary protocol.
+
+\subsection{Chronological Evaluation}
+
+The January 2018 fit boundary and January 2019 calibration boundary yield two retained market domains, AppChina and combined Google Play, and eight target families with federation-wide test support. Four meet the separate family-level own-domain support criterion. Within this later test stream, the ten-permission model yielded a negative FedAvg exposure contrast on the federation-wide population. With local, absent-everywhere and peer-present recall of 17.09\%, 21.18\% and 17.37\%, respectively, the +4.09 pp residual [1.67, 6.67] coincided with CTK of $-3.81$ pp [$-5.76$, $-1.69$]. The net change was +0.28 pp [$-3.26$, 3.58]. The unadjusted signed-rank $p$ was .01367, and the exact sign-test $p$ was .10938 with two positive and eight negative seeds. Those readings reflect the relative magnitudes and directional counts of the effects, respectively. The post-hoc study estimates a negative mean under its specific permission-only protocol.
+
+On the eligible own-domain population, the CTK estimate was +2.80 pp [1.89, 3.82] and the total was +3.93 pp [2.55, 4.83]. The federation-wide family-macro contrast was $-2.16$ pp [$-3.13$, $-1.23$]. Known-malware recall increased by +0.92 pp [0.20, 1.89] relative to local, with unadjusted signed-rank $p = .10547$. Mean realized FPR increased by +0.62 pp [0.23, 1.13], reaching 5.12\%, and the mean worst-client FPR was 8.94\%. Centralization yielded a CTK estimate of $-5.06$ pp [$-7.05$, $-2.79$] and lower mean FPR than the local model. The results show how an apparently stable FedAvg total can contain sharply different exposure and pooling effects, with the direction of the exposure contribution varying by evaluation population.
+
+\begin{table}[htbp]
+\centering
+\caption{FedAvg Under Chronological and Grouped Random Reference Splits}
+\label{tab:chronological-effects}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Federation-wide unseen recall (pp)} & Known & Mean \\
+\cmidrule(lr){2-4}
+Representation and split & CTK & Pooling & Total & total & FPR total \\
+\midrule
+Permissions, chronological & $-3.81$ & $+4.09$ & $+0.28$ & $+0.92$ & $+0.62$ \\
+\quad CTK 95\% interval & $[-5.76, -1.69]$ & & & & \\
+Permissions, randomized & $-0.12$ & $-1.05$ & $-1.17$ & $-0.32$ & $+0.57$ \\
+\quad CTK 95\% interval & $[-0.51, 0.18]$ & & & & \\
+Wide static, chronological & $+13.94$ & $+3.00$ & $+16.94$ & $+0.45$ & $-0.71$ \\
+\quad CTK 95\% interval & $[11.48, 17.38]$ & & & & \\
+Wide static, randomized & $+24.68$ & $+4.00$ & $+28.68$ & $-1.26$ & $+0.01$ \\
+\quad CTK 95\% interval & $[20.38, 27.94]$ & & & & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Note.} All results are post-hoc diagnostics at nominal 5\% FPR, based on seeds 340--349. Known total and mean FPR total are peer-present minus local differences in percentage points. References preserve the source population and fixed target assignments while reassigning the grouped fit, calibration, and test roles.
+\end{minipage}
+\end{table}
+
+The paired comparisons in Table~\ref{tab:chronological-effects} and Figure~\ref{fig:temporal} expand the interpretation beyond one negative estimate. The wide-static representation gave +13.94 pp CTK in the same chronology and +24.68 pp with the grouped randomized reference. The paired chronological-minus-reference difference was $-3.69$ pp [$-5.64$, $-1.61$] for permissions and $-10.74$ pp [$-16.19$, $-5.80$] for the wide-static representation. Under the chronological split, the measured federation-wide exposure contrast was smaller in each feature track and remained positive in the wide track. The split comparison changes the assignments to fit, calibration and test and thus the family support and test composition. Between representations, the paired chronological comparison gives +17.75 pp [14.48, 21.75] more CTK for wide static on the same chronological rows. Its peer-present detector reached 6.95\% mean realized FPR, compared with 5.12\% for permissions. The observed recall difference therefore includes a difference in the realized operating point.
+
+\begin{figure}[tbp]
+\centering
+\caption{FedAvg Exposure Contrasts Under Chronological and Reference Splits}
+\label{fig:temporal}
+\includegraphics[width=.95\linewidth]{figures/ctk-temporal.pdf}
+\tablenote{The timeline shows the executed chronological windows. The grouped randomized references use the same eligible source population and target assignments within each representation. All comparisons are post-hoc diagnostics at nominal 5\% FPR. Whiskers show paired 95\% BCa intervals.}
+\end{figure}
+
+\subsection{Robustness Across Study Conditions}
+
+The original FedAvg federation-wide CTK contrast varied with the operating point. It was +7.85 pp [3.90, 12.87] at nominal 1\% FPR and +13.78 pp [11.67, 17.01] at 10\%. Alternate partition salts produced +11.20 to +12.90 pp at 5\%. The first-candidate partition diagnostic gave +12.67 pp [9.51, 15.59], a paired shift of +0.72 pp [$-0.66$, 2.07] from the support-selected partition. The difference is uncertain under this alternative grouping-based assignment. The result offers a direct check on the choice among candidate splits while retaining the same corpus and eligibility framework.
+
+Positive effects also remained under lower training budgets, tighter or looser family support, and package-only grouping. The linear FedAvg sensitivity gave +9.37 pp [7.54, 10.97], and centralized gradient-boosted trees gave +10.18 pp [7.59, 13.70]. The original replication-family-set FedAvg estimate was lower at +5.08 pp [2.28, 7.10]. Under micro pooling, deduplicating the primary test reduced the estimate from +6.58 to +5.40 pp [3.67, 7.00]. Removing the most prevalent test families gave +14.02 pp [10.99, 18.07]. This variation shows that benchmark conclusions depend on how much weight common families have in the selected metric. It provides a reason to present both cell-balanced and volume-weighted outcomes.
+
+The evidence answers the four questions at different levels. For RQ1, the exposure contrast accounts for the larger component of the measured primary federation-wide gain under this intervention, with the residual depending on the design and population. For RQ2, the differences among families, domains and learning strategies include cases of repair, strong benefit, and limited response even under matched exposure. For RQ3, unseen-family benefits coexist with costs in known-malware recall, while personalization changes the balance and realized FPR varies by client. For RQ4, the findings persist across several split, family and learner checks, strengthen with dose in the tested range on average, and depend on features and evaluation protocol. The chronological results demonstrate that the exposure contrast remains informative when aggregate collaboration yields little gain or when a different representation retains a clear benefit.
