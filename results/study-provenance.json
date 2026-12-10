@@ -1,0 +1,1252 @@
+{
+  "studies": [
+    {
+      "name": "permutation-control",
+      "mode": "permutation-control",
+      "seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "evidence_class": "prospective-study",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "family-permutation-control",
+          "fingerprint": "b4338ba7f3c7bb38a72c1b2e5acfdc9fcfceba6aa8b6c439fb3262f4639f2bda"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": null
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "permutation-control/run-index.parquet",
+          "digest": "7081f23d09478300cede21aae6d383889a17c794381b763c75e57864a3e8e5de",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "permutation-control/permutation-control-audit.parquet",
+          "digest": "03e896824066237f2e00d80ce0fbcaea07fa00fee916fdc734812e8c514ef461",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "permutation-control/paired-effects.parquet",
+          "digest": "71db575711490a51ec3e1e3df1877a9bd9cf79f17392f198963000bc524b432f",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "permutation-control/permutation-control-audit.csv",
+          "digest": "e8d0c637a176b87542113f2223927a24fb402a1f6e2221bb684939b4c3f00268",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "permutation-control/code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "prospective-study"
+        }
+      ]
+    },
+    {
+      "name": "large-family",
+      "mode": "design-studies",
+      "seeds": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309
+      ],
+      "evidence_class": "prospective-study",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "large-family-set-1",
+          "fingerprint": "cab4ab8d342abd2f9b506ecd8dd1019040d61887301758fce47a5f6894965c41"
+        },
+        {
+          "experiment": "large-family-set-2",
+          "fingerprint": "c1996eb10cfb6c38bece45824aedced3010b6230ba0add0b1c5eb5f5f46ae668"
+        },
+        {
+          "experiment": "large-family-set-3",
+          "fingerprint": "9f8527981a64466f34da43ca5d032473f26813ad1c53fd9a10da33be27019b08"
+        },
+        {
+          "experiment": "large-family-set-4",
+          "fingerprint": "3a37bb34d106c11df526baa1b71e4676212439d66a641b895889f5a768b90246"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": null
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "design-studies/run-index.parquet",
+          "digest": "327800c1c5ff2ca44cca0bc5716bc31b0cfd70e83fa16c1e05ea4d8aab1734e7",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/run-index.csv",
+          "digest": "561b2cf8b7727226367904597dd2277b8aad69b97fd9dbd9fde5059ad05383e1",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-ctk.parquet",
+          "digest": "7aa33bd03a46b01dc87243a2f332e41946072a4526c16524c36524e78ab85642",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-ctk.csv",
+          "digest": "ad4b0ccb5d460a4add23a67d0e907933bf13455d41082c36a0dbbe1c0fe706cc",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-seed-ctk.parquet",
+          "digest": "93c569925a30b00f43a9529e36aa9a3c9d7c933abda7ca6b7b8c7ae3c8afa11b",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-seed-ctk.csv",
+          "digest": "32032aa45d3c04055cd5891d0374a7fecd53e28d05533f129ce973eec2aaca39",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-summary.parquet",
+          "digest": "3879542617110fc83d7d96d7474d961aeef13b09b35246a4b8ca7050b07c7c21",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-summary.csv",
+          "digest": "9765e6e625af974d4158bc36e27ed252c7644b85b202f06474316a26d4cb8d21",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-selection.parquet",
+          "digest": "5efcbac119a37eda5767d47696bd61df16bc1f9e338910f16d8806d7b0bcdf4f",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-selection.csv",
+          "digest": "68f6c6a6619ac0bdfac742c915ed14bcee426d600bf454fb2c3a3382f9fa1ebe",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-eligibility-stability.parquet",
+          "digest": "9d9649ff0e0270b856b92fcc1bf1a73a87396a68fd12edd612f00caa6a5e9f0a",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-eligibility-stability.csv",
+          "digest": "7dc227065d74cf0a517d8aaabfe17cccf8b17e0dba3ef1a90ec122d6250467b1",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-eligibility-stability-seeds.parquet",
+          "digest": "bddcd7c83d4cd715a61b03d5ecebf754638671f70fb39c78bd0e929282519e85",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-eligibility-stability-seeds.csv",
+          "digest": "6f848c876dbdf4795806165ba6b4e00fcff13570d8c7c2d150f623a290549982",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-eligibility-stability-summary.parquet",
+          "digest": "ae3c1a1abe89324d534ae048a4c0cf4ece13190127c4b6a3dfc80d247ad9e7c8",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/large-family-eligibility-stability-summary.csv",
+          "digest": "a0b77ccee150fa96f12e73bfd70048744af989f4dea3b729f4ddc0037522c337",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "prospective-study"
+        }
+      ]
+    },
+    {
+      "name": "exact-dose",
+      "mode": "design-studies",
+      "seeds": [
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319
+      ],
+      "evidence_class": "prospective-study",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "exact-effective-dose-primary",
+          "fingerprint": "268097739e673e7e90f60e07279bbf146abd66661e5dabf9afaf303d64680893"
+        },
+        {
+          "experiment": "exact-effective-dose-replication",
+          "fingerprint": "df420992393cabf8d7a85c564dde6bddda9bc47304e9b19a0e9f884d66efa301"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": null
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "design-studies/exact-dose-run-index.parquet",
+          "digest": "fa4befdfe189ea3ba1f01794d87117e0b41b9231d2ef9d8eeda200157d0090c9",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-run-index.csv",
+          "digest": "a3474041b8c19cebd7981aaa34143b937aaef01ab7ab9bb71ca6636c9fad769c",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-seed-effects.parquet",
+          "digest": "125a79b8848e9ab07382efdca3120df7db61a616440f810b1d93dc815160859a",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-seed-effects.csv",
+          "digest": "7f28de552bf64741b0f3925cc6cbadbb1645628e8594c23ac09d9454daa475f7",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-effects.parquet",
+          "digest": "7deb118a490350e528dcd1c72abcb5f80b8a5d48848c250a0493aaf8a206f81e",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-effects.csv",
+          "digest": "99abb370f9921c60d9f153c22feb17fa16dcd594b004ee02585b6b685e148293",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-family-curves.parquet",
+          "digest": "b3e8d28422bd38cfe2837f39fe2fd178c235eb62d8e26a557a586645cdf53588",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-family-curves.csv",
+          "digest": "fb227371a363cb600bf4ca8cb56c475a1a1f1da9e3c8a0060ca179d461cf79a2",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-consistency.parquet",
+          "digest": "e30f46a21373e39ef39782be30d3614993610fca100ccb3e35ec3915fce62fb7",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/exact-dose-consistency.csv",
+          "digest": "d3a39ba2e5bd49c26dfec5c11cfc806806b8214e2417fe42333d4faf1c07de2a",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/dose-code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "prospective-study"
+        }
+      ]
+    },
+    {
+      "name": "placebo-controls",
+      "mode": "design-studies",
+      "seeds": [
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329
+      ],
+      "evidence_class": "prospective-study",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "placebo-robust-primary",
+          "fingerprint": "fb5d3c8886447f33709d5178ce91ebde53ac7b9022fcbb614bcd39078299abba"
+        },
+        {
+          "experiment": "placebo-robust-replication",
+          "fingerprint": "80fb17b193d2fb84299410dd7012d84e56df6a9bfb1a3cd85710c0b98765ec19"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": null
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "design-studies/controls-run-index.parquet",
+          "digest": "3996b971882670a01904e01b408150089c4f29be451e1f9a94089e1b685d223e",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-run-index.csv",
+          "digest": "c9e1a5b0db3152fa247a8ad8b5f328be94a65b714b14144a151e9aebce29af76",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-seed-effects.parquet",
+          "digest": "2796547b40f3d362f5ca384323596f8c0edf6f82b541cd7a5892e56c99d7ab81",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-seed-effects.csv",
+          "digest": "003a406413ff1d598eaa1b84f09bdb662447ea1dfbb9752115921b120e4da17a",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-effects.parquet",
+          "digest": "2f78e4c399caa8b995fef2828550e77aba0f42122aa6dd5af432739d59925505",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-effects.csv",
+          "digest": "742dfadef21a791a7b389187f0e0901867fd190ceb969b8c04674b127ee409d6",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-placebo-pairs.parquet",
+          "digest": "a30fe8cc58081dec37c75aa3b10ac653f84e277dba33fbac84f3a39e2fb71813",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-placebo-pairs.csv",
+          "digest": "a5fcd518c576d49b7bce8135f22aca112d7513a6fa786bcbe3bf49fd62faf307",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/controls-code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "prospective-study"
+        }
+      ]
+    },
+    {
+      "name": "matched-replacement",
+      "mode": "design-studies",
+      "seeds": [
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329
+      ],
+      "evidence_class": "post-hoc-diagnostic",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "matched-replacement-primary",
+          "fingerprint": "4ef4183ca25818e5963b7fc5c87ccf282741123179fb6be1452755f627b23dbb"
+        },
+        {
+          "experiment": "matched-replacement-replication",
+          "fingerprint": "b36f02e07c428abfe4ffef0e7093dabf6d5b99afce171cdba5f95b5ae2055a01"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": null
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "design-studies/controls-matched-replacement-run-index.parquet",
+          "digest": "08044d5ca67d90bab1b4722ce09e40fb17fd3d06c3562608910fb6890d6e90b8",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/controls-matched-replacement-run-index.csv",
+          "digest": "d2449030d37cfdab2d48beeb9d037cfc4183daa97f9edff49e8e3aeafdb1514c",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/controls-matched-replacement-seeds.parquet",
+          "digest": "b61a73e60babe257fa3377293c30e08e8850f18e9296f33666edcabec3bf118f",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/controls-matched-replacement-seeds.csv",
+          "digest": "8fb32d5ae92d2a6296e4557d626ef408d9d8265162ee67f9489da519dd13c614",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/controls-matched-replacement-effects.parquet",
+          "digest": "9067e37f8e4024e7fc30203227a54e5f0b4711e5080a29f58b6edf8e5e28d33b",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/controls-matched-replacement-effects.csv",
+          "digest": "2560e6cfd07cd6e8ca43fd7e02361ec0d994fedd76c7f71b44d25ec79eb3d0b5",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/controls-matched-replacement-calibration.parquet",
+          "digest": "fbd34d0e640d13d69b41195cbb130f69b00de864cadd2fbb415d277de5b6a867",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/controls-matched-replacement-calibration.csv",
+          "digest": "e02a09bcc379d33e333e2c15dbd69762eec759525073acf262be4806a3af1262",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/matched-replacement-code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "post-hoc-diagnostic"
+        }
+      ]
+    },
+    {
+      "name": "temporal",
+      "mode": "temporal",
+      "seeds": [
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349
+      ],
+      "evidence_class": "post-hoc-diagnostic",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "temporal-permissions",
+          "fingerprint": "df129849289110e0f02364b362fbec4d463709a25f38cda7fdc2744299b211e9"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": null
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "temporal/run-index.parquet",
+          "digest": "aa0a29b41b6ee4d1ec342ad2f4ac0115f896521abd7cf8cbe2ae415dbecf3c1a",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/run-index.csv",
+          "digest": "4091ee5bd8290c5fcc0ca6a2c6b01bd5094c29a9b825d9c0bc6d283d02205f01",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/arm-metrics.parquet",
+          "digest": "dd90dd290058910f6d89b844f285c5e2ec17fac5c2149e66da9ad2dde9209471",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/arm-metrics.csv",
+          "digest": "14073e9ebad28771d41586663b513963eb6241b781e9ea775e3d43939c4fd438",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-client-metrics.parquet",
+          "digest": "82673edfa7c1b85217e7424c900019c5941417440511e9f52d92e46111e0a5b5",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-client-metrics.csv",
+          "digest": "8f41ea04580572e3848eb01ac105db5a09154c939b094eeb86e9d54c4fce4b81",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-family-metrics.parquet",
+          "digest": "144ea16c9162280c37d64dd6acc1ec65dc1d46bf52f171de42e510ce633a8337",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-family-metrics.csv",
+          "digest": "bb8973d75b99f0408dd4d6a72a5f6d365f8f805bf84664b74c9eda60fcacf1e6",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-families.parquet",
+          "digest": "79c9facc11895d7d70690aa93b7e7fffb0928d4fc56565534106948e5766bacb",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-families.csv",
+          "digest": "076d125c8d253e5c1c9b72ab380926a88a603c1be3afea003c5992d5d5506b35",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-permission-features.parquet",
+          "digest": "b8dedf6febd286803186f34f77e1d0b240da0efbb4d82c76bde8ee1f051b5ea6",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-permission-features.csv",
+          "digest": "45aa0b2f61b2ee748e8468ebe679440cc8f782421d97d3b65b87c7197215ceca",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/collaboration-decomposition.parquet",
+          "digest": "edeb3696c9f3a60c12ec9ba1dff82e2b16e7c77d7f3a181c3de7f0836fe36d5c",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/collaboration-decomposition.csv",
+          "digest": "84bc98fc3d1c8d99df43a352f7c57f8052aa3e02df1eaa246280f975fbe28156",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/paired-effects.parquet",
+          "digest": "d786cc770633cb4ab58bf6c49ed7c8d549f2f8557cdf964e5379e2ef013439c9",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/paired-effects.csv",
+          "digest": "22d89f17006f6c84c6bc8ce24d9c5dd654dd2a5ddb0c41c1c69a9dc57e39a03e",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/inference-sensitivity.parquet",
+          "digest": "369bc973324afa96b727ecf5780b3b49a10de23b1632ed3cff1956b92029d4fb",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/inference-sensitivity.csv",
+          "digest": "50528b71c95ee5852a831eed61f135251cb5e27d0292ef38a8057a0a794a662a",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/family-rescue.parquet",
+          "digest": "fc792473f3d2cc4ec0175d436826954d72c4db0838670dfc6836a5f3fab67146",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/family-rescue.csv",
+          "digest": "4f08c6050a7f3781744d22499349ef7d251730b6595db6e5ddcbe2aa95ef6c39",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/anchored-worst-client.parquet",
+          "digest": "94ec118ac9da4dca639a4b0127274adb95c32501ab7ec7098f02b3ace5b08d8c",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/anchored-worst-client.csv",
+          "digest": "e37aee7fc1b4d9bd042ee7f7ed5c31ff51dc3fab3ff3a038453dafc4f2eaabf6",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/anchored-client-selection.parquet",
+          "digest": "5e7ca3879d447abca22f442e4587d690bfd669d73e977b165dc76a45bd39c834",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/anchored-client-selection.csv",
+          "digest": "05b2f3e26c6912f46aa80168ed9a72d216388ee5b0bd5d27d118b1be4ce59c65",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-known-malware-and-fpr-seeds.parquet",
+          "digest": "48f611fb32dca78873d03ec444e4a32ea73f6d8a687058ce3205f8d30bcae728",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-known-malware-and-fpr-seeds.csv",
+          "digest": "5700395e6f844e7f55da8eed31a3573e6b076cc2c0037c709bb0e681faa0f8a3",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-known-malware-and-fpr-tradeoff.parquet",
+          "digest": "4953b154e77ee9bd7d66bf2bb5d6426242e36d8f560088ba0da0012b4256abec",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-known-malware-and-fpr-tradeoff.csv",
+          "digest": "e0fd476f261fc809f28b1c497e1d509263792533c0e447e55f8e6aaf1c598f5e",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/operating-calibration.parquet",
+          "digest": "a3fe7a21d63df65c35b3dd83025a7c115a45d6efa54b9e512e2c6d52bd076ff8",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/operating-calibration.csv",
+          "digest": "181ec6fcae4c03a15f56e8466e442c45f1d62ba86fad4ef9168a484ed51944bc",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/operating-client-summary.parquet",
+          "digest": "8567e5c7ed194cf3691e83992ff3e6cef0da878949d7517139b21677d08caafc",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/operating-client-summary.csv",
+          "digest": "ceb8c266a61b8bce38ba5c0bf898b85e2d961404aa18475025569953ae981a47",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/training-convergence.parquet",
+          "digest": "6816f48cd78f0de07a7e2b2793e09735540bb12eac5e56ce2670bdb4df36198f",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/training-convergence.csv",
+          "digest": "12ef78810ddf60d86adbe620218138ba88a93f9f11f1cf5a9bb2985ab33c900b",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/temporal-code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "temporal/run-provenance.json",
+          "digest": "67459e9e4471c19ed3f2272c243a711c823b0823e4e0cee3c5f20f75b4bdfef4",
+          "evidence_class": "post-hoc-diagnostic"
+        }
+      ]
+    },
+    {
+      "name": "representation",
+      "mode": "design-studies",
+      "seeds": [
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339
+      ],
+      "evidence_class": "prospective-study",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "representation-lamda-static",
+          "fingerprint": "6f4c47a98262beed53db6a9a6c203a41e9a2c171489f24e19e20d43c987afbbc"
+        },
+        {
+          "experiment": "representation-mcndroid-static",
+          "fingerprint": "66ad81bb5856697030e8116edaa4b407179a0147589f1702c33da1689f43d905"
+        },
+        {
+          "experiment": "representation-call-graph",
+          "fingerprint": "5e475474182e0e2143194174f2df15e5da710237ea861048efc499270c84d039"
+        },
+        {
+          "experiment": "representation-report-json",
+          "fingerprint": "35226e7a60b4381acab9680477ebc9104e7b33428c42294bb2f522e99eea1522"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": "42c3e316f30ee03c3c1a3ae7cc1dca61385e2d6cede01e3dbdebe75a8ca01b70"
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "design-studies/representation-run-index.parquet",
+          "digest": "b5baf186b2d204a5ad937df7c5febe407b848c66a01305e4fb581439463fcf41",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-run-index.csv",
+          "digest": "9db36e11d94b31d2686bd2cb3d4e3eedb6f9a06d88f62e67a00c4d1ea6c3a771",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-seed-effects.parquet",
+          "digest": "1596e66ac1af57b6d33ee61f7af11f4f4c888c3ffbcfa5bb0c83bd60ac9e9fac",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-seed-effects.csv",
+          "digest": "801cff859ecc8d3f1eb0b3aa19ba69d5b86faa156e2abe33f9a270821c1bb6b5",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-effects.parquet",
+          "digest": "9b13915f6dee626a43136ffa5e62458c99a9fe7cc84e24d4ccf7485e2617415e",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-effects.csv",
+          "digest": "42d758d87c4e622a397478f92f849a19e56ffbfd3f7bc23c4d6f571ea62e19c9",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-levels.parquet",
+          "digest": "b302889b4fe91f232834907d823197f5ccbc271431f213aeee905194d9b1333e",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-levels.csv",
+          "digest": "2c56f888b60a9da16bfc7180b2838cb401e9dc46eb9404caf295cbe1879ad055",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-eligibility.parquet",
+          "digest": "7046d70c1deb6e4b54072b505478b9350092c3eedce16ba47c0a6358529ec96e",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-eligibility.csv",
+          "digest": "03766d842ac4545faa0f991ef1e7a575722dfb9de56f872f79a5cd0cfd268095",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/representation-code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "prospective-study"
+        }
+      ]
+    },
+    {
+      "name": "diagnostics",
+      "mode": "design-studies",
+      "seeds": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339
+      ],
+      "evidence_class": "post-hoc-diagnostic",
+      "config_fingerprint": "c3e664250faa2a998953390524d738a332b7289cb3317c414f00f7f5fd278341",
+      "run_fingerprints": [
+        {
+          "experiment": "large-family-set-1",
+          "fingerprint": "cab4ab8d342abd2f9b506ecd8dd1019040d61887301758fce47a5f6894965c41"
+        },
+        {
+          "experiment": "large-family-set-2",
+          "fingerprint": "c1996eb10cfb6c38bece45824aedced3010b6230ba0add0b1c5eb5f5f46ae668"
+        },
+        {
+          "experiment": "large-family-set-3",
+          "fingerprint": "9f8527981a64466f34da43ca5d032473f26813ad1c53fd9a10da33be27019b08"
+        },
+        {
+          "experiment": "large-family-set-4",
+          "fingerprint": "3a37bb34d106c11df526baa1b71e4676212439d66a641b895889f5a768b90246"
+        },
+        {
+          "experiment": "exact-effective-dose-primary",
+          "fingerprint": "268097739e673e7e90f60e07279bbf146abd66661e5dabf9afaf303d64680893"
+        },
+        {
+          "experiment": "exact-effective-dose-replication",
+          "fingerprint": "df420992393cabf8d7a85c564dde6bddda9bc47304e9b19a0e9f884d66efa301"
+        },
+        {
+          "experiment": "placebo-robust-primary",
+          "fingerprint": "fb5d3c8886447f33709d5178ce91ebde53ac7b9022fcbb614bcd39078299abba"
+        },
+        {
+          "experiment": "placebo-robust-replication",
+          "fingerprint": "80fb17b193d2fb84299410dd7012d84e56df6a9bfb1a3cd85710c0b98765ec19"
+        },
+        {
+          "experiment": "representation-lamda-static",
+          "fingerprint": "6f4c47a98262beed53db6a9a6c203a41e9a2c171489f24e19e20d43c987afbbc"
+        },
+        {
+          "experiment": "representation-mcndroid-static",
+          "fingerprint": "66ad81bb5856697030e8116edaa4b407179a0147589f1702c33da1689f43d905"
+        },
+        {
+          "experiment": "representation-call-graph",
+          "fingerprint": "5e475474182e0e2143194174f2df15e5da710237ea861048efc499270c84d039"
+        },
+        {
+          "experiment": "representation-report-json",
+          "fingerprint": "35226e7a60b4381acab9680477ebc9104e7b33428c42294bb2f522e99eea1522"
+        }
+      ],
+      "data": {
+        "lamda": "e9908f9a50ba1068a362f9fc943017afed2bb05dbccaaa1579d093c1ead677a9",
+        "androzoo": "f0d118739757cf9135830e2f20f444fb28adb426fe4a3c3329178c7084a97904",
+        "mcndroid_inventory": "42c3e316f30ee03c3c1a3ae7cc1dca61385e2d6cede01e3dbdebe75a8ca01b70"
+      },
+      "code": {
+        "execution_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_revision": "9bf24e3d5e061e98cd6c961a836eb081fbbefd81",
+        "analysis_sources_clean": true
+      },
+      "artifacts": [
+        {
+          "name": "design-studies/diagnostics-run-index.parquet",
+          "digest": "0f3aa53148f3dffd0035f479842060b57d2cf1d9d6cfa1048e7a0fe1da285c6f",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/diagnostics-run-index.csv",
+          "digest": "46b3e483589331db5f65bed55ebd5307cc38ceeecb3ffe46a0a3247eaea62872",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-operating-targets.parquet",
+          "digest": "08af023ca37a15b2609dd91edab0ad968f01ca62f1adb8f8a345e03b161a1d4d",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-operating-targets.csv",
+          "digest": "4fac852774b20c51430f53e3ba958636c5d6ae9763695c7dd19bb83f7b9a2a88",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-score-health.parquet",
+          "digest": "29579152aad2486742af3e7909dd09dd3283d71a30e63288f926dc36eff27def",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-score-health.csv",
+          "digest": "4f70a3337ac8b4d4bac90d3ad2665b8c22e51e8254f004a4b3e7ad2b60373938",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-equal-fpr-effects.parquet",
+          "digest": "acc2c004dc536be30ead14e781e78618496db169f31d5d817e538a795387f70a",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-equal-fpr-effects.csv",
+          "digest": "b8cbeb7a380cf145a338a62c553858ee4400ebeba5ad26347be951e870f5fc43",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-fpr-sensitivity.parquet",
+          "digest": "554728eafd6d6dc5dd3e6cb76112f313b8eef43040b2044f8d68ddf215f7806a",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-representation-fpr-sensitivity.csv",
+          "digest": "a8d1d6f9e53d347abee9ace37e1718a73bf7e35723fec5633e05ff2961a50be7",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-fpr-exceptions.parquet",
+          "digest": "daf71bc9f26be6caadafa42886331fccdf44ba38020f2536b80537053e3143a0",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-fpr-exceptions.csv",
+          "digest": "85a2404b17d9916c6a595efe70ee02ff3512899847dc3f77af2a48dffa58339f",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-fpr-calibration.parquet",
+          "digest": "cd8b2c83a9c80cfcb22023fb3f33e9955d011a07dbf0014fe1008cb38718813c",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-fpr-calibration.csv",
+          "digest": "ba40b7f0fe10f86a62be3d2b4e01367d1520595698984f4169bf14e3ce6c0cbb",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-fpr-clients.parquet",
+          "digest": "cea2a09853651697673ad71bd8b8daa255385ab549769f2894ee0553fe8b60da",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-fpr-clients.csv",
+          "digest": "ae0ca001c27930dd55484e45ced8d807eb4b6ef97a3a4ffa978f6440bf51246a",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-training-convergence.parquet",
+          "digest": "d6da6b6cc30a86c258005e570fef8ed50c84b8b53da1f6a41073d4693990c685",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-training-convergence.csv",
+          "digest": "d5674672111d9cf189bef3a596014e31ebe644619fd506b19114cd388946e439",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-large-family-influence.parquet",
+          "digest": "43dfdd5df3307294c2f87cae91f25af5589b0cefc5c4697033583043ce7d99e0",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-large-family-influence.csv",
+          "digest": "33f6006e688fb9013173428c1b6e37d1ed99729887035fa1b4a9700875b1dfbd",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-large-family-stability.parquet",
+          "digest": "cd3cdef4af9a8e48de0592c1f4885bb795e752d6c2650ff73b21d98c9690ec18",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-large-family-stability.csv",
+          "digest": "a66d4889ba74cf8f46f6e95a1ae8e538a4b19ac0bc575b2441561b4873578aa5",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-ctk-by-dose.parquet",
+          "digest": "858ba3a9d02d39978bbb8b4a339d79cd09d9d91d96ee421ba70a8beeff336f92",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-ctk-by-dose.csv",
+          "digest": "7ca57ea636457733b5a516e02890df824cad8814c3f82f6b87f7934de593dcb3",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-increments.parquet",
+          "digest": "8fa7992a129be4bd33038e512934541eb2d4863493e1fed340af694a9a320044",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-increments.csv",
+          "digest": "23a5c5814f4f2ecdce4828acdb4e61d9d03a20361bb97321afd18500f43b5297",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-family-curves.parquet",
+          "digest": "fd197f462bf51e5c5a0de34a9b4601fd9642ee374bbbb31178ac2078ed2dc639",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-family-curves.csv",
+          "digest": "26c3fffc9c82ebd672b5551fd009f0c334697e6e6a4c8a2705902439deee8126",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-family-summary.parquet",
+          "digest": "c480912b1bce418adbf5cd9152b102498e461c9ee38a569b9afb96aad01ec0b6",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-family-summary.csv",
+          "digest": "f9d981c1d4fa8e618889d9fc95dc2168081c518159ab9e3a569e00f01ab15e0f",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-family-associations.parquet",
+          "digest": "984db7290c2b2a39488d6273cc95e0ab038b776171b2829876ba5673bc010b77",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-family-associations.csv",
+          "digest": "be5b374786817eb985ae99df343df34d95f18545dad8b538b22a96c6e21ae4ba",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-client-curves.parquet",
+          "digest": "5eb833c33ccf2011d7166f310fece3beb7590e1751a991cad758fcbb03aebdef",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-client-curves.csv",
+          "digest": "28cd95802238e80d0a8e20f4025a87e2acb52aec799e42361bb0dd74f8e5732f",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-model-fits.parquet",
+          "digest": "5d996a0b3d0494aeceafbbd8d8afa336ab450828e9d9564e05d486be569fe812",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-model-fits.csv",
+          "digest": "b5f8671b3be755d59c19e9d03043198c508e4b6d81f4dafae37196105ac2533f",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-heterogeneity.parquet",
+          "digest": "e0c3b22179c48480617cb40e70329f15f87db29fa7255178aa6ec648d8ef98e4",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-dose-heterogeneity.csv",
+          "digest": "d3e03e5af22c99917cfc057e9be262b183645e536bb12386b7fc8a8dc89aea7d",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-strata.parquet",
+          "digest": "af467ebab74fb72f00a5f8d5f23f08b2a5d8cc54351fa2e5c54b7897d9497d09",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-strata.csv",
+          "digest": "79b1b693b4c81d2989071837a8c7ddfb530c3c9797ab309d1d49a28ff32f7efd",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-clients.parquet",
+          "digest": "a897d71b61988587811ceb29f7a9e609636a1b7fc6701f2c2aec152c95922b2f",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-clients.csv",
+          "digest": "78b49ea3f79fb35485a1fc27b8ffab062fd4f252553774a218dea1da2d250cd1",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-reallocation.parquet",
+          "digest": "b29f9b18874c19ff932abd9caf29be5f74fbd18efcc3ff5e4cc3ffc8c0ae53c9",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-reallocation.csv",
+          "digest": "d57764d6211b85a4d9908d52cb5313a8ba817c8e6ce3624cc4d53ca0bf3b28b1",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-reallocation-slope.parquet",
+          "digest": "a03d5ad26b7c771a75053b7baa81d5568d991ec27796c52248fc0d1f3c6b46cf",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-reallocation-slope.csv",
+          "digest": "c46a19585fe89f1f45d5b3593af3731952263d26cf393f7e1d8b9c161fbb92a6",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-associations.parquet",
+          "digest": "5af56f1e299ce29edd64c00c16e4f8ab2e16752b93a82e1a9422376d9ecbad48",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-associations.csv",
+          "digest": "ef8536b723c0817a169d37dcd6dfcd5b2f66526d22b4b557f49dcc657b5992b0",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-placebo-pairs.parquet",
+          "digest": "f9d76ace8a54cf0e05222428ee781b14e62f88b01da1a41152d941ea2248b768",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-placebo-pairs.csv",
+          "digest": "2a8e92ca918150e6cb9ae477cc959b1ebbb06c20b1f69c8588116244d84b4b54",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-families.parquet",
+          "digest": "1729034d2866a4b69b50f936b67f93933883a0c8ad8c130e61b7732d85bbdc54",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-families.csv",
+          "digest": "9543909490f1e9a5799a0d2c1dcb38112382b63aefdcb83df98ff1961fbac502",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-support-levels.parquet",
+          "digest": "a093857b90bbad468316651b2e043fcfb688bff5a4c8d811f24274dd4c1b8555",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-support-levels.csv",
+          "digest": "0cd6470874c36e32e26e92fff4e54aa5fed453ee1a4bbbd404602c90f943bd71",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-support.parquet",
+          "digest": "cd735ae7696c505e74e4f01d5906917cd2955d49c8f3572151dbdb8bf159a066",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-controls-support.csv",
+          "digest": "f83f5411321849a827102b0ca8a54dc6fc5cb428e70d572f22e0522414f48f0c",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-cells.parquet",
+          "digest": "6889ffe45c6438951dd4a9cb4e2d1774dcd48a86333061f25a3b47457f8e847a",
+          "evidence_class": "post-confirmatory-reanalysis"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-cells.csv",
+          "digest": "cb90a0f67f257008388809ce83c53c023d76abd3036566a0c23ca973e6147104",
+          "evidence_class": "post-confirmatory-reanalysis"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-family-taxonomy.parquet",
+          "digest": "2afe4577e3e0d4e57bc9a36ccc2af0d3a36446598e028e30304048d945652076",
+          "evidence_class": "post-confirmatory-reanalysis"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-family-taxonomy.csv",
+          "digest": "c8ff5148a7e1f6630750325836bd74d25bd8c9eb11bd869e4f2fa94531da7027",
+          "evidence_class": "post-confirmatory-reanalysis"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-family-ctk.parquet",
+          "digest": "814110dddf15a17dc5660627cc97ef99ddc299badc51fa9b363d4959f41ab6b3",
+          "evidence_class": "post-confirmatory-reanalysis"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-family-ctk.csv",
+          "digest": "0e941bfb41e42cd246d9652a6273e6ebc4c35b488cbc3cbbd7205d46a38bf8c4",
+          "evidence_class": "post-confirmatory-reanalysis"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-large-family-ctk.parquet",
+          "digest": "0a30a677baad87bab3fd22db7bc67c220b8b41d9612f6bdfbaead98b92417bdb",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-large-family-ctk.csv",
+          "digest": "cb29030e3f0b6903b82943da4cad1f4bccf0077d69fe239e011dec2f3bec8bbc",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-large-family-taxonomy.parquet",
+          "digest": "c13af96c920b488e8003231c9b08f16110eb9499898d892abb25713e5f5faa19",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-large-family-taxonomy.csv",
+          "digest": "dfa7bdd8893e5daeb01144c26f0c4da737b28f200da75a2e9e0be5632dee956b",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-rank-concordance.parquet",
+          "digest": "9835e1794a0c582fa457bf6f77d9f47caa60f1cac4d41931d9c1dcd0b39e7439",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-rank-concordance.csv",
+          "digest": "8706a975d6d5ad4476a599c614e35accff6f154abf8d237ac3272abe7ee77285",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-large-family-associations.parquet",
+          "digest": "706d8d1e6b446fc1c8b7c932a19a69806122a9ae3eda8202a0ecef7ed376cd91",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/diagnostic-synthesis-large-family-associations.csv",
+          "digest": "d61460b362a3c6bee65263d5037e66969710dab62f090e9c8d38ba02ce3b87f6",
+          "evidence_class": "post-hoc-diagnostic"
+        },
+        {
+          "name": "design-studies/run-provenance.json",
+          "digest": "6233263a2c2550dbab208bedf5544fe0ff2838f277849bb2fd48030a31b54254",
+          "evidence_class": "prospective-study"
+        },
+        {
+          "name": "design-studies/diagnostics-code.json",
+          "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+          "evidence_class": "post-hoc-diagnostic"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "mode": "permutation-control",
+  "files": [
+    {
+      "name": "permutation-control/run-index.parquet",
+      "digest": "7081f23d09478300cede21aae6d383889a17c794381b763c75e57864a3e8e5de",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "permutation-control/permutation-control-audit.parquet",
+      "digest": "03e896824066237f2e00d80ce0fbcaea07fa00fee916fdc734812e8c514ef461",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "permutation-control/paired-effects.parquet",
+      "digest": "71db575711490a51ec3e1e3df1877a9bd9cf79f17392f198963000bc524b432f",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "permutation-control/permutation-control-audit.csv",
+      "digest": "e8d0c637a176b87542113f2223927a24fb402a1f6e2221bb684939b4c3f00268",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "permutation-control/code.json",
+      "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+      "evidence_class": "prospective-study"
+    }
+  ]
+}

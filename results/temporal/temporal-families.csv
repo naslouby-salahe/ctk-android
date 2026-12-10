@@ -1,0 +1,9 @@
+family,client,target_fit_rows,total_fit_rows,peer_fit_rows,federation_test_rows,target_test_rows,temporal_absent_budget_valid,temporal_selected_families,temporal_requested_families,temporal_evaluable,temporal_own_evaluable,evidence_class
+airpush,appchina,1565,7529,5964,146,63,true,8,8,true,true,post-hoc-diagnostic
+gappusin,play.google.com,143,4103,3960,153,1,true,8,8,true,false,post-hoc-diagnostic
+adwo,play.google.com,88,2770,2682,68,2,true,8,8,true,false,post-hoc-diagnostic
+kuguo,play.google.com,55,2697,2642,146,3,true,8,8,true,false,post-hoc-diagnostic
+leadbolt,appchina,328,2587,2259,130,37,true,8,8,true,true,post-hoc-diagnostic
+revmob,appchina,24,1989,1965,84,45,true,8,8,true,true,post-hoc-diagnostic
+youmi,play.google.com,110,1928,1818,256,10,true,8,8,true,false,post-hoc-diagnostic
+smsreg,play.google.com,142,1297,1155,1338,76,true,8,8,true,true,post-hoc-diagnostic

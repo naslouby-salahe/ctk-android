@@ -1,0 +1,115 @@
+{
+  "mode": "confirmatory",
+  "files": [
+    {
+      "name": "evidence-statistics/evidence-levels.parquet",
+      "digest": "c0a2768c6f262001e1457af7efcd24956311cdd0db23c8bb83719446cadf2487",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-levels.csv",
+      "digest": "ce9faad8ca0358bef819c975d0cbcad5975d423310d745a6121fc47b0a9c8643",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-effects.parquet",
+      "digest": "9011cf9b9adf1fabc9d16002246938bef11fabce8ba6f817bc6e4f35ff65235b",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-effects.csv",
+      "digest": "660b68224795ab7ad7e31e81fd80b0a697db3e3132cd1a60e4aa3b4e57050efe",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-inference.parquet",
+      "digest": "b976e452eeb580c3619a2898b13862da9a26f3a99f7755cd99cf494e5fedd139",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-inference.csv",
+      "digest": "5a06060d581cbcd32608048146b95bcc9328dd536b67227135b4fb1d2b5834f3",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-learner-contrasts.parquet",
+      "digest": "1ffe069149b8d622eea1dee5a4b297758688738c581f8971121f536c336e4aea",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-learner-contrasts.csv",
+      "digest": "a29e3337cc783d54ccabd1e7f08916bb314c0706afb52dbb70f2ab344da6fb9e",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-experiment-contrasts.parquet",
+      "digest": "22e13c4d0dc99cb9e158c800c26a80c6a91b07c4c97cd7179bf247e9ac7b9396",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-experiment-contrasts.csv",
+      "digest": "08508c8d1b74f035d2d875af580c4324e0003b2c3521fe2c56491b1f73aeea40",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-denominators.parquet",
+      "digest": "bf43d6056a807a6897bf1dfcb72c30b22ce9bfa42e84d18ffb8b9b5635b4e420",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-denominators.csv",
+      "digest": "0dc926ce099b480381f181d6675e79330426fbcfa89ec70b837a6a170622c794",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-family-removal.parquet",
+      "digest": "da33656586e4c46afe732d2146889a256b60245514d0f6a3e966b5f92c1459bc",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-family-removal.csv",
+      "digest": "bac3853ff39a026373e20aeb35bd806b3484f2ed63cb5f6c9d4b0833b9971c19",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-focal-levels.parquet",
+      "digest": "a587e01fe56f6d650ca068e84eb7bff6c525d6c3eac004e1ef453031bde7b401",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-focal-levels.csv",
+      "digest": "1761f33535d160e51bd72244a63f245a00aff781b0805cd4ed1b4516f3eb6ba7",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-focal-effects.parquet",
+      "digest": "c711492fb1a5023ce508e59d1cc216d995759a03978b60b1fac27f777c47febd",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-focal-effects.csv",
+      "digest": "3086d3d02abc9eb2c766b21e7347a0927356ccb5d60b57366cd573192ec97ea0",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-operating.parquet",
+      "digest": "1963369470516ea12b2c871798823f71e2cdfe7a530c36690cf2b4502150c770",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-operating.csv",
+      "digest": "0e56b7dd64801d660ce36cc7e494fba03d059306acbd5f5c012462a2c91d07f3",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-calibration-sensitivity.parquet",
+      "digest": "f60d96d1c5ca227a4df4d5e6b7114db02b6cb96046dcb5dcc4673a583552ece6",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "evidence-statistics/evidence-calibration-sensitivity.csv",
+      "digest": "8162c19a5439c2e0af31f5cb91adc3b74ffd6b7c0af5f308b4cbb69dce87a4fd",
+      "evidence_class": "post-hoc-diagnostic"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "mode": "temporal",
+  "files": [
+    {
+      "name": "temporal/run-index.parquet",
+      "digest": "aa0a29b41b6ee4d1ec342ad2f4ac0115f896521abd7cf8cbe2ae415dbecf3c1a",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/run-index.csv",
+      "digest": "4091ee5bd8290c5fcc0ca6a2c6b01bd5094c29a9b825d9c0bc6d283d02205f01",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/arm-metrics.parquet",
+      "digest": "dd90dd290058910f6d89b844f285c5e2ec17fac5c2149e66da9ad2dde9209471",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/arm-metrics.csv",
+      "digest": "14073e9ebad28771d41586663b513963eb6241b781e9ea775e3d43939c4fd438",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-client-metrics.parquet",
+      "digest": "82673edfa7c1b85217e7424c900019c5941417440511e9f52d92e46111e0a5b5",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-client-metrics.csv",
+      "digest": "8f41ea04580572e3848eb01ac105db5a09154c939b094eeb86e9d54c4fce4b81",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-family-metrics.parquet",
+      "digest": "144ea16c9162280c37d64dd6acc1ec65dc1d46bf52f171de42e510ce633a8337",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-family-metrics.csv",
+      "digest": "bb8973d75b99f0408dd4d6a72a5f6d365f8f805bf84664b74c9eda60fcacf1e6",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-families.parquet",
+      "digest": "79c9facc11895d7d70690aa93b7e7fffb0928d4fc56565534106948e5766bacb",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-families.csv",
+      "digest": "076d125c8d253e5c1c9b72ab380926a88a603c1be3afea003c5992d5d5506b35",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-permission-features.parquet",
+      "digest": "b8dedf6febd286803186f34f77e1d0b240da0efbb4d82c76bde8ee1f051b5ea6",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-permission-features.csv",
+      "digest": "45aa0b2f61b2ee748e8468ebe679440cc8f782421d97d3b65b87c7197215ceca",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/collaboration-decomposition.parquet",
+      "digest": "edeb3696c9f3a60c12ec9ba1dff82e2b16e7c77d7f3a181c3de7f0836fe36d5c",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/collaboration-decomposition.csv",
+      "digest": "84bc98fc3d1c8d99df43a352f7c57f8052aa3e02df1eaa246280f975fbe28156",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/paired-effects.parquet",
+      "digest": "d786cc770633cb4ab58bf6c49ed7c8d549f2f8557cdf964e5379e2ef013439c9",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/paired-effects.csv",
+      "digest": "22d89f17006f6c84c6bc8ce24d9c5dd654dd2a5ddb0c41c1c69a9dc57e39a03e",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/inference-sensitivity.parquet",
+      "digest": "369bc973324afa96b727ecf5780b3b49a10de23b1632ed3cff1956b92029d4fb",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/inference-sensitivity.csv",
+      "digest": "50528b71c95ee5852a831eed61f135251cb5e27d0292ef38a8057a0a794a662a",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/family-rescue.parquet",
+      "digest": "fc792473f3d2cc4ec0175d436826954d72c4db0838670dfc6836a5f3fab67146",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/family-rescue.csv",
+      "digest": "4f08c6050a7f3781744d22499349ef7d251730b6595db6e5ddcbe2aa95ef6c39",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/anchored-worst-client.parquet",
+      "digest": "94ec118ac9da4dca639a4b0127274adb95c32501ab7ec7098f02b3ace5b08d8c",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/anchored-worst-client.csv",
+      "digest": "e37aee7fc1b4d9bd042ee7f7ed5c31ff51dc3fab3ff3a038453dafc4f2eaabf6",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/anchored-client-selection.parquet",
+      "digest": "5e7ca3879d447abca22f442e4587d690bfd669d73e977b165dc76a45bd39c834",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/anchored-client-selection.csv",
+      "digest": "05b2f3e26c6912f46aa80168ed9a72d216388ee5b0bd5d27d118b1be4ce59c65",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-known-malware-and-fpr-seeds.parquet",
+      "digest": "48f611fb32dca78873d03ec444e4a32ea73f6d8a687058ce3205f8d30bcae728",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-known-malware-and-fpr-seeds.csv",
+      "digest": "5700395e6f844e7f55da8eed31a3573e6b076cc2c0037c709bb0e681faa0f8a3",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-known-malware-and-fpr-tradeoff.parquet",
+      "digest": "4953b154e77ee9bd7d66bf2bb5d6426242e36d8f560088ba0da0012b4256abec",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-known-malware-and-fpr-tradeoff.csv",
+      "digest": "e0fd476f261fc809f28b1c497e1d509263792533c0e447e55f8e6aaf1c598f5e",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/operating-calibration.parquet",
+      "digest": "a3fe7a21d63df65c35b3dd83025a7c115a45d6efa54b9e512e2c6d52bd076ff8",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/operating-calibration.csv",
+      "digest": "181ec6fcae4c03a15f56e8466e442c45f1d62ba86fad4ef9168a484ed51944bc",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/operating-client-summary.parquet",
+      "digest": "8567e5c7ed194cf3691e83992ff3e6cef0da878949d7517139b21677d08caafc",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/operating-client-summary.csv",
+      "digest": "ceb8c266a61b8bce38ba5c0bf898b85e2d961404aa18475025569953ae981a47",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/training-convergence.parquet",
+      "digest": "6816f48cd78f0de07a7e2b2793e09735540bb12eac5e56ce2670bdb4df36198f",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/training-convergence.csv",
+      "digest": "12ef78810ddf60d86adbe620218138ba88a93f9f11f1cf5a9bb2985ab33c900b",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/temporal-code.json",
+      "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "temporal/run-provenance.json",
+      "digest": "67459e9e4471c19ed3f2272c243a711c823b0823e4e0cee3c5f20f75b4bdfef4",
+      "evidence_class": "post-hoc-diagnostic"
+    }
+  ]
+}

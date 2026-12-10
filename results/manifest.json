@@ -1,0 +1,455 @@
+{
+  "mode": "confirmatory",
+  "files": [
+    {
+      "name": "evidence/run-index.parquet",
+      "digest": "08324d7d625da36a7710910fad57c76c7a83674612e47ae7ca6e5b7459b6fbf3",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/arm-metrics.parquet",
+      "digest": "8a01689d7ee994c35c594bcfcf1a13d6c64ab6abed7d2630723e00fe028dcf3c",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/collaboration-decomposition.parquet",
+      "digest": "8a6606b0b7880a9afda7e18a304a46e27574586281487dacf370cb5d96ac0c36",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/family-rescue.parquet",
+      "digest": "4bfd505ceedfde367dff0791942060d3cc8ac34f2d6aba152a1a1c4af3ab0aa6",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/peer-dose-response.parquet",
+      "digest": "686935f391b6e1e4460f82337e1a68e38b56dfa15ad29d8baaa17ba318bb7e24",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/feature-novelty.parquet",
+      "digest": "c7d7b7d2655cf1965b85f52b0532e1d860504b29a3b7f0a79b9539e4aac3c11f",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/robustness.parquet",
+      "digest": "a2df8db56839136bedcbcafbcc7ecb0f70812954d1ff43f5cbb95f38ae3bfd63",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/client-ctk-analysis.parquet",
+      "digest": "38d46f2656e722862c3873caf25d366f7142b80ee7030e421bd19e90ff7c8eac",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/family-client-ctk.parquet",
+      "digest": "cb74d6188d5cac51ef860821a491713156740100b2f5519af4b4bb7d12c30943",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/ctk-variance-components.parquet",
+      "digest": "2890340ea968d845a373760f7def8150d09859f624c6bcbeb84dbbf18ec3dcd9",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/family-associations.parquet",
+      "digest": "cccca80705dca82861df93185fc302dc31d8903dad394f5ea7ce71a85b0596ec",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/anchored-worst-client.parquet",
+      "digest": "abaeaf28a27c9737e95126d7c100abf8d7780506834baa6473b294f315296494",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/anchored-client-selection.parquet",
+      "digest": "8dead9c68b2b493f7f7fcb7e519d908958879af234e6fb4560518c2306bdd531",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/federated-arm-tradeoff.parquet",
+      "digest": "1cac78acbfff37565d96795cbe6bf28d8687406cc66bdc849bba5fceccbfd28f",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/ctk-robustness-synthesis.parquet",
+      "digest": "107c23df1f268c10a6a4e37be788d1f6097704ef0df13c5e29918cd37175f4f3",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/family-mechanism-patterns.parquet",
+      "digest": "f24fcf4d3863f2076e42fd06460c1a0425098aab98f12f4311a12812ec1fc10b",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/natural-scarcity-comparison.parquet",
+      "digest": "9ec23beb1f1f93f5aecd608f081379242d7fd86ef92507ccfdd5a19fdec6be1d",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/permutation-control-audit.parquet",
+      "digest": "c0485925c6053007c902d43a1ed8fdf1e1402988c2afc7630fb37f4c3b1e395a",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/mechanism-headroom.parquet",
+      "digest": "6683c323fbfc20033dc45141b1c74143dc0e3e31cd258f2c2ab9f733c3321fe2",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/operating-point-fidelity.parquet",
+      "digest": "77ad95782e32bc1797e7cd6f2a4241235069d340d1027c53b6c76395341b7103",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/operating-calibration.parquet",
+      "digest": "a5fcf79c8f426ecc9e439fe925b11eff6ee83a363f0df2b8b09325c861886fdb",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/operating-client-summary.parquet",
+      "digest": "bd46cac7eda1436486959f3c80f1577425f8953347be48da2815c06055f209a4",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/training-convergence.parquet",
+      "digest": "e592ca949225e823c2f66cbde67947c90d6b66b5c3c6467416a893c163faac37",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "statistics/paired-effects.parquet",
+      "digest": "a433ddb7521a1cf6cb10bc397f9325809ed5d06521fa4210be5c5d3e1405047f",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "statistics/cluster-bootstrap.parquet",
+      "digest": "c183e9d33c8d704ac2c8a661d3efcddccd909897b06579bab94741b054ff665e",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "gates/seed-status.csv",
+      "digest": "bc2c30e2f0d08ee11f3c737c07a3cdb8540eb94ff2cf6ba931a5cfcad5ebef05",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/family-client-ctk.csv",
+      "digest": "eea750933f2fa3780aaa8713ab497b91fd12faed0cd6b9551c428a2d3b12fa09",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/ctk-variance-components.csv",
+      "digest": "57ccbf9957886ae2444b2f1d1ada2a2c35f1bc305330ea288eb32827f1bd825f",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/family-associations.csv",
+      "digest": "0bff09a522ec71905a85f791086f9daee302d2d5f14bcef3a8e1d1fff7905789",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/client-ctk-analysis.csv",
+      "digest": "dd90634af8664704e24874d63f4ea3d66243afc6ecd5dd1b9d42442115f4321d",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/anchored-worst-client.csv",
+      "digest": "ff1c36d688d2fa0d2138336ada17f0bfc86ba34d56a78443615d4a98a13e5afd",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/anchored-client-selection.csv",
+      "digest": "03be3867f1957c4b9b71a50313e4bb03a9e1e631b7a41f16356739f80ed864ea",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/federated-arm-tradeoff.csv",
+      "digest": "be3cb96f647852e463fb6f96fbaa83235b1c5357f71cc16fdd8d14edf5ec4309",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/ctk-robustness-synthesis.csv",
+      "digest": "2e8732f2a44e844e932f53030b73a8a47135c7bc4591839a89216ecc8321b29f",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/family-mechanism-patterns.csv",
+      "digest": "a8724035ba8bc8845f6473eb042e63ef9b74febd573246e55bbaf1b040f4944b",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/natural-scarcity-comparison.csv",
+      "digest": "cf11d7e13edaf73e14737171524a0520e57f11d03200982565d76e4529314216",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/permutation-control-audit.csv",
+      "digest": "72dcb56cf747231d6b104b1c46eab687dd9055116041aea366358a1eb7592edb",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/mechanism-headroom.csv",
+      "digest": "df634e2393f9823de3519ce367d593756dc4a583d7ea8308533d35ef3d249b78",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/operating-point-fidelity.csv",
+      "digest": "5f3b77ee6fa265db90d35b517f3038948a168280842b4865911a4558c1ecf3f6",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/dataset-client-audit.csv",
+      "digest": "0aaf14a51f612805a4ed66a48261261d8c07f5f6b5090a6426d03383828d65e0",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/primary-arm-comparison.csv",
+      "digest": "1931326ddb2fea54c0a094d32065fc4d362283aba571ed9e3cbef2a6614aa171",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/collaboration-decomposition.csv",
+      "digest": "6da28f3bd46c701aa91bba5f7f7ce9c8e157b987b04e19f723eaa8ff643b1f58",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/peer-dose-response.csv",
+      "digest": "1f9d08c6cdb4ea5781152b3b3063bbf9c36ed64bc18f4d1b0fea147d519377ba",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/family-level.csv",
+      "digest": "25394518db1665274182562b8c66dfe3566f0b83692d2803b61b23ffafe86eaf",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "tables/robustness.csv",
+      "digest": "2e8d235a6bf4fe43d7795b5803ebe8e90a90ba135d6482f6c73da49c2d73d240",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/collaboration-decomposition.pdf",
+      "digest": "ed6983d0e028b40d2eb65fe84d29d0be7413301124c72884323bb68097e9249c",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/collaboration-decomposition.png",
+      "digest": "0e9abfd7c491d74fd501fd72088625c559c043e8768522919aba3cf70f61efde",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/mean-versus-worst-client.pdf",
+      "digest": "232bed19f0475378f5fd1d1cf2339d967ef3e8bd4126f000b124f666c1b0885d",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/mean-versus-worst-client.png",
+      "digest": "8d25e2520a8a6bf8bc671268047e0f77ab4e8e5c597dc0b24d836ff242dc313b",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/own-domain-versus-federation-wide.pdf",
+      "digest": "8208cd4514db98e1534dee693aaeccffbfa45eb3ff4c33cdbe702fd3ae7cfdf6",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/own-domain-versus-federation-wide.png",
+      "digest": "e5ec0a4680627ce9b16406d3aa0466b558a37fd326ecc15743e9ee981e32ae7e",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/peer-dose-response.pdf",
+      "digest": "f962afa8a439d297ef29f7f3f18402a0380af19c50fcc752e965b5b4d4f6b665",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/peer-dose-response.png",
+      "digest": "97be6ac2289e0dba3aa394902e92929f58242f3a8036ab5801a7122f5ad95d82",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/family-rescue-map.pdf",
+      "digest": "11c57a32375f4b29f99c6dc71420e81583e272d76f3687404028d25f4da45439",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/family-rescue-map.png",
+      "digest": "c2b0995bb8572f9dc1cece9fa286c544f0fb33357843c6c32190c2d1a3938037",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/feature-novelty-versus-ctk-gain.pdf",
+      "digest": "1a92cbe7faaaebdab6e41153b90b1cdc052a69f5977fabc2f35c4108433ac247",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/feature-novelty-versus-ctk-gain.png",
+      "digest": "4bdf84bfc80e95963893ce9649f7e83deb3984c808542d4dd391b888c49a58f7",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/known-versus-unseen-tradeoff.pdf",
+      "digest": "80c1f1dabecb455fea7616c604f42f71a191caaf192201e6bc8261d2c24090f8",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/known-versus-unseen-tradeoff.png",
+      "digest": "44d303293e1f187cf492d918efd176d4fa33e277ffaa421c16d557114020a27a",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/client-ctk-analysis.pdf",
+      "digest": "25826ecca5f2a4d43a978763c1024643a66c710b0a4508293faf2c8aeeae9a24",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/client-ctk-analysis.png",
+      "digest": "34955d3558d62298700788f8d9a1e6af8387744bdf4e5fa263802b5b3a709d7f",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/ctk-robustness-forest.pdf",
+      "digest": "8039185c8fff7dde064e2bad8d058cba08b7c3a945c1daeda0d93fce3e2e011e",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/ctk-robustness-forest.png",
+      "digest": "aa70256acadc14f17797651a160614869f1b60d1411328aa1a995f404507b39a",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/federated-arm-tradeoff.pdf",
+      "digest": "25ff4b12bbcf7367dd5c5f3fcfb13e24b409aa7336829f5c76d86e550a60d96b",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/federated-arm-tradeoff.png",
+      "digest": "c548f516dd37b563c456f8f579ab249b3a6f2f0440a8044275962ee8ecadb938",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/natural-versus-controlled.pdf",
+      "digest": "6a6f6588471b98a7ceea0501a5536ddd7527f95c1e9a38068236fb558fd09e8d",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "figures/natural-versus-controlled.png",
+      "digest": "03f43c3bd392d983c7f025ef88e8ecf0c836a10c00c895b6f9c7407fe601b96e",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "provenance/source-data.json",
+      "digest": "f73ae9b5bc916b1a8b8c0ae5497eeda0d98866379f8bee46788475a60615b67a",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "provenance/protocol.json",
+      "digest": "f9d6399674b8f15e531bebb9c8482d583866b5af6984534310ca128debf83f48",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "provenance/environment.json",
+      "digest": "06525f864e25eeb1a4684cde425b446d25422763a4936903ba0e33a339583efc",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "provenance/code.json",
+      "digest": "e0026d70ad8e543eb4801cbb01742ac445f462398d8a0eb565e22aa4007385f6",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "provenance/run-provenance.json",
+      "digest": "15bdb864b9ecf2ff5e30c31b566a9d24b024a9a4acf9fae3017821519ce1aa5e",
+      "evidence_class": "mixed-confirmatory-seeds"
+    },
+    {
+      "name": "evidence/ctk-heterogeneity-components.parquet",
+      "digest": "715545d4bb5900b9102136502830c2c858b53ff5acf2f9f582b045b2fc187553",
+      "evidence_class": "post-confirmatory-reanalysis"
+    },
+    {
+      "name": "tables/ctk-heterogeneity-components.csv",
+      "digest": "cf0182b745c1672371eec728a07eeaeda5da60bdbf1551bf619c60dc8d8f8539",
+      "evidence_class": "post-confirmatory-reanalysis"
+    },
+    {
+      "name": "evidence/aggregate-metric-masking.parquet",
+      "digest": "c4f0cc2e25afdf48b32969b208593f2b8b74f7ebcf96f4b4013058e85d0e6312",
+      "evidence_class": "post-confirmatory-reanalysis"
+    },
+    {
+      "name": "tables/aggregate-metric-masking.csv",
+      "digest": "b5c6b3783610bba1cb4e0c608de9cf208e2427c47ea39b64006dd07da28526db",
+      "evidence_class": "post-confirmatory-reanalysis"
+    },
+    {
+      "name": "evidence/negative-transfer-decomposition.parquet",
+      "digest": "eb816118b3fff0a400561d45c7333f1064717847361daa53ea53a9cfca95392d",
+      "evidence_class": "post-confirmatory-reanalysis"
+    },
+    {
+      "name": "tables/negative-transfer-decomposition.csv",
+      "digest": "6b52f29b6aac0d80b03b4a733c2b68c9bd8a657b39b46473863dc2ce3a18c0c7",
+      "evidence_class": "post-confirmatory-reanalysis"
+    },
+    {
+      "name": "figures/exact-dose-response.pdf",
+      "digest": "84d7e1fa0f573dbca97ed0681b2736767852f0f1c63fccad693af2220bb345c3",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/exact-dose-response.png",
+      "digest": "d6f66a0c2ef9b891552bbb63ec6c0ed26b7cb3e0de26f8a222b7585383d3abd1",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/placebo-negative-controls.pdf",
+      "digest": "c2b6490be57a76fbf453953c7cd918ba2067dd28391763a0d0e383348cb0224d",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/placebo-negative-controls.png",
+      "digest": "e11bb2ba96073681685805367a8fe78beebcb189f8eae63375560949b6945026",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/robust-aggregation-controls.pdf",
+      "digest": "dedee5cb53ec9ab622d28ecd224d6dfdfaa23f2a674f892961dbf9f68a5220d3",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/robust-aggregation-controls.png",
+      "digest": "01ecdffe090b8f7111c933168590b5132a56b074ae285d19dd2ecd26137d872e",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/large-family-ctk-heterogeneity.pdf",
+      "digest": "f24de1fdb7bbbdf2f5b5d0811809b57bef727d2a6d32a901262d16a8bba5ab99",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/large-family-ctk-heterogeneity.png",
+      "digest": "782ac821662da4cba4946062eef8619462386f7546d7dd826c798ce05435e1ef",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/representation-comparison.pdf",
+      "digest": "d20f68f0266c692dd336dca388d980cf0775b6323196e9f55eb838ca375f6df7",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/representation-comparison.png",
+      "digest": "234ba3261af5822e02fa7ceac8a76d38587a666d3e94f4a6c71af6005771b898",
+      "evidence_class": "prospective-study"
+    },
+    {
+      "name": "figures/fpr-client-diagnostics.pdf",
+      "digest": "e63a2df79d48c2aa4e77b3072497da59d651564c86b292a2372745888647d5df",
+      "evidence_class": "post-hoc-diagnostic"
+    },
+    {
+      "name": "figures/fpr-client-diagnostics.png",
+      "digest": "b0e296ad218cc8a7dd005e344e9cf3ce1f66400e41368d6dd3a9ba705e8370d8",
+      "evidence_class": "post-hoc-diagnostic"
+    }
+  ]
+}
