@@ -1,0 +1,31 @@
+\section*{Key Terms and Definitions}
+
+\noindent\textbf{Complementary Threat Knowledge (CTK).}
+The change in recall obtained by restoring selected malware-family examples at peers, relative to collaborative training with those families absent throughout the federation, for a stated evaluation population and calibration procedure.
+
+\noindent\textbf{Controlled Exposure.}
+A fit-data intervention that governs which clients can use designated families while preserving specified constraints such as training volume and the held-out scoring population.
+
+\noindent\textbf{Federated Learning.}
+Collaborative optimization in which clients train on local examples and a coordinating process combines their model parameters or updates.
+
+\noindent\textbf{Locally Unseen Malware Family.}
+A source-labeled group of malicious applications with no eligible training example at the evaluated target under the stipulated exclusion condition.
+
+\noindent\textbf{Residual Collaboration Gain.}
+The recall difference between the collaborative arm with all selected families excluded and the matched local reference. The difference includes effects of other fit data and of the collaborative learning procedure.
+
+\noindent\textbf{Own-Domain Recall.}
+The share of qualifying target-family test applications detected in the target client's own domain, aggregated over eligible targets where appropriate.
+
+\noindent\textbf{Federation-Wide Unseen Recall.}
+Recall obtained when a target detector scores test examples of its assigned families from across the federation. The primary analysis weights eligible target-client recalls equally within each seed.
+
+\noindent\textbf{Effective Peer Dose.}
+The number of selected family examples actually included in peer fit subsets after eligibility, exposure constraints, and sampling have been applied.
+
+\noindent\textbf{False-Positive Rate.}
+The fraction of benign applications flagged by the decision rule. The nominal value guides threshold calibration. The realized value is measured on separate benign test rows.
+
+\noindent\textbf{Negative Transfer.}
+A deterioration of a specified outcome after collaboration or exposure relative to its stated baseline, such as reduced recall on the target's nonhidden test malware.
