@@ -15,61 +15,65 @@ Temporal ordering further conditions confidence in a holdout result. TESSERACT s
 
 \subsection{Federated Learning Under Uneven Threat Coverage}
 
-FedAvg alternates local training and weighted averaging of model parameters \parencite{McMahan2017}. The updates are influenced by the local data distribution and the amount of optimization performed before aggregation. FedProx adds a term that penalizes moving far from the distributed global parameters during local fitting \parencite{Li2020}. FedBN retains client-specific batch normalization to address a form of feature shift across sites \parencite{Li2021}. Both illustrate interventions that target mechanisms other than the availability of examples of a particular threat. Drift-aware federated models address yet another mechanism. M2FD triggers retraining on evidence of distribution change, while FL-MalDrift investigates strategies for asynchronous local drift \parencite{Augello2025,Patel2026}.
+FedAvg alternates local training and weighted averaging of model parameters \parencite{McMahan2017}. The updates are influenced by the local data distribution and the amount of optimization performed before aggregation. FedProx adds a term that penalizes moving far from the distributed global parameters during local fitting \parencite{Li2020}. FedBN retains client-specific batch normalization to address a form of feature shift across sites \parencite{Li2021}. Both illustrate ways to adjust learning under heterogeneity independently of any focal-family exposure intervention.
 
 Missing support is a specific form of heterogeneity. A client may contain many examples of each binary outcome while containing no examples of a particular subgroup. The literature on missing supervised classes explains why convergence does not in itself establish good performance on rare outcomes \parencite{Shao2026}. Its theoretical setting differs from withholding Android malware families inside a single positive class. In CTK, the model can draw on predictive features from other families, leaving the size and sign of any exposure gain to empirical measurement.
 
-Published Android federation studies study different facets of this problem. Lee's experiments compare FedAvg under IID, non-IID, and unbalanced client allocations of Android apps \parencite{Lee2023}. FedHGCDroid combines statistical and graph representations and adapts learning for heterogeneous clients \parencite{Jiang2022}. \textcite{Ciaramella2026} evaluate APK-derived image classifiers with federated and centralized training, comparing architectures while controlling aspects of the dataset and splits. Droidware addresses security hardening in distributed Android detection \parencite{Prasad2026}. These contributions inform model design and the study of heterogeneous performance. The published performance measures answer different questions from estimating the marginal contribution of exposure to an assigned family.
+Android studies have evaluated several forms of client heterogeneity. \textcite{Lee2023} compares FedAvg under IID, non-IID, and unbalanced client allocations. FedHGCDroid combines statistical and graph representations and adapts learning for heterogeneous malware classification \parencite{Jiang2022}. \textcite{Ciaramella2026} evaluate APK-derived image classifiers with federated and centralized training, including a centralized comparator using the same data, split, and architectures. Droidware's publisher preview describes a security-hardened Android federation with static feature modeling and an evaluation of robustness to malicious updates \parencite{Prasad2026}. The available publisher preview supports those scope claims. Confirmation of the exposure and temporal protocols would require the complete article.
 
-The absence of raw-data exchange and the strength of a privacy assurance also address different questions. LiM makes concrete choices about information disclosure and specifies adversaries in its privacy analysis \parencite{Galvez2021}. Bi et al.\ investigate family-based non-IID allocations for Android apps in addition to security and utility questions for cross-device and cross-silo settings \parencite{Bi2024}. Work on federated IoT botnet detection provides examples of attack-level holdout in another measurement domain \parencite{Popoola2022}. Their conclusions depend on the data observable at the participant, the unit of evaluation, and the threat assumptions. The results of a federation that shares model updates cannot establish privacy or robustness without examining relevant disclosure or attack outcomes.
+Adaptive studies ask how a federation responds once its data distribution changes. M2FD evaluates incoming chronological chunks before updating and compares drift-triggered adaptation with recurring and initial-only training. It reports accuracy, F1, and how often the model is updated \parencite[Sections~4--5]{Augello2025}. FL-MalDrift varies the timing and severity of client drift and examines the response of different federated strategies \parencite{Patel2026}. These studies motivate testing exposure contrasts across time. Their reported drift comparisons address model adaptation over a changing stream. CTK's chronological analysis instead measures a focal-family exposure contrast on a retrospective, time-ordered holdout.
+
+LiM makes concrete choices about information disclosure and specifies adversaries in its privacy analysis \parencite{Galvez2021}. \textcite{Bi2024} investigate family-based non-IID allocations for Android apps alongside security and utility questions for cross-device and cross-silo settings. Their allocation experiments establish a precedent for controlling which families clients see. A CTK comparison uses a fixed evaluation subgroup defined by training absence at a target and measures how predictions on that subgroup respond when peers receive relevant examples. These studies' privacy and security results remain specific to their evaluated threat models.
 
 \subsection{Comparing Exposure Designs}
 
-CELEST is a direct precedent for studying the value of threats already observed by a peer. It varies the malware traffic available to two university networks and evaluates local and federated PR-AUC for threats unseen at a network \parencite[Table~III]{Ongun2025}. CyberForce also varies availability, including conditions in which a malware type is absent from the entire federation. It evaluates an IoT agent's selection of mitigation actions \parencite[Tables~IX--X]{Feng2025}. Both provide evidence of collaboration under limited exposure. CELEST's performance endpoint is an area under a ranking curve, while CyberForce measures decisions by an adaptive mitigation agent. The comparison in Table~\ref{tab:related-work} puts these outcomes alongside Android work on retraining and heterogeneous data allocations. It identifies the experimental contrast each study estimates so that performance values across tasks are not compared directly.
+CELEST is a direct precedent for studying threats observed by a peer but absent from local training \parencite{Ongun2025}. In the authors' controlled comparison, two university networks train on different malware traffic types selected from Mirai, Gafgyt, and data-exfiltration malware. Each network evaluates the type assigned to the other network. The authors split each type 80/20 for training and testing, then report local and federated precision--recall AUC for each network as well as global-model false-positive rates at 90\% recall. The focal type is always available at one peer in that comparison. The reported contrast therefore combines access to that type with other changes arising from training collaboratively.
+
+CyberForce directly varies how many IoT agents lack training exposure to an attack \parencite{Feng2025}. The weak-heterogeneity tests range from a minority of agents lacking one attack type to every agent lacking it, with correct mitigation-action accuracy on the omitted attack as the outcome. Related-attack scenarios also examine whether a global policy can benefit from exposure to similar attacks and plot global and local policy performance. A common episode schedule controls the amount of local optimization, while attack availability governs the training experience. The all-agent absence arm is a substantive precedent for CTK's federation-wide omission. Table~\ref{tab:related-work} identifies where the exposure designs and their endpoints differ.
 
 \begin{table}[!htbp]
-\caption{Comparative Design and Outcomes in Related Security Studies}
+\caption{Exposure Designs in CELEST, CyberForce, and CTK-Android}
 \label{tab:related-work}
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
 \toprule
-Study & Domain and clients & Experimental comparison & Outcome and contrast \\
+Design dimension & CELEST \parencite{Ongun2025} & CyberForce \parencite{Feng2025} & CTK-Android \\
 \midrule
-CELEST \parencite{Ongun2025} &
-HTTP events from university networks. Subnet-level clients in scaling tests. &
-Different malware traffic types at two networks, then local versus federated training. &
-PR-AUC for locally unseen traffic. Federation-wide absence was outside the reported comparison. \\
+Local absence &
+Each network omits the traffic type assigned to the other. &
+A selected fraction of IoT agents lacks the attack type in training. &
+The target client lacks the assigned family in both federated arms. \\
 \addlinespace
-CyberForce \parencite{Feng2025} &
-IoT testbed with reinforcement-learning agents. &
-Varies the share of agents lacking an attack type, including all-agent absence. Also evaluates aggregation choices. &
-Correct mitigation-action accuracy under missing attacks. Recall at a calibrated binary screen is inapplicable to that decision task. \\
+Federation-wide absence &
+Outside the peer-exposure comparison. &
+Included at 100\% attack-type omission. &
+Paired with peer presence on the same test cases. \\
 \addlinespace
-M2FD \parencite{Augello2025} &
-Simulated mobile clients receiving examples from chronologically ordered data. &
-Tests each incoming chunk before updating. Compares drift-triggered, periodic, and initial-only retraining. &
-Accuracy, F1, and number of updates. Focal-family withholding is outside the reported comparison. \\
+Training budget &
+Common split fraction per threat type. Matched total fit volumes are unreported. &
+Common episode schedule. Matched replacement of focal training exposure is unreported. &
+Fixed per-client fit budgets and a stricter matched-replacement analysis. \\
 \addlinespace
-\textcite{Ciaramella2026} &
-Android APK-derived images in experimental client partitions. &
-Compares IID and non-IID learning and includes a matched-dataset centralized comparator. &
-Classifier performance by model and distribution. No focal-family exposure contrast is reported. \\
+Endpoint and gain &
+Local versus federated PR-AUC by network. Federated FPR at fixed recall. &
+Mitigation-action accuracy on omitted attacks across exposure and aggregation settings. &
+APK recall at client-calibrated thresholds. Exposure and residual gains defined separately. \\
 \addlinespace
-Droidware \parencite{Prasad2026} &
-Distributed Android malware detection. &
-Security hardening is the stated aim. Detailed exposure and time protocols could not be verified from the accessible source. &
-Only the study scope is compared here. \\
+Attribution controls &
+Rotates focal traffic types. Family-placebo tests are unreported. &
+Tests related-attack absence. Family-placebo tests are unreported. &
+Label permutation and a wrong-family placebo, with replacement and calibration checks. \\
 \addlinespace
-CTK-Android &
-Constructed Android market-and-era clients. &
-Same selected test families across local, absent-everywhere, peer-present, and full-exposure conditions. Paired exposure contrasts with specified training budgets. &
-Unseen-family recall at calibrated operating points. Also tracks nonhidden-malware recall, false positives, and client-level outcomes. \\
+Time and client outcomes &
+Network-specific outcomes and separate time-separated deployment tests. &
+Local and global policy curves in related-attack tests. Chronological holdout is outside this experiment. &
+Retrospective chronological holdout, nonhidden recall, realized FPR, and worst-client outcomes. \\
 \bottomrule
 \end{tabularx}
-\tablenote{PR-AUC is the area under the precision--recall curve. The study outcomes summarize different prediction tasks and populations.}
+\tablenote{The comparison refers to the authors' full-text manuscripts (CELEST, Section~IV-B and Table~III; CyberForce, Section~V-B, Tables~IX--X, and Figures~4--5). PR-AUC is the area under the precision--recall curve. FPR is the false-positive rate. Mitigation-action accuracy is a policy endpoint for which a calibrated binary screen is inapplicable.}
 \end{table}
 
-Leave-one-family-out evaluation measures generalization to a family excluded from training \parencite{Ishfaq2026}. A matched arm that restores exposure only at peers adds a measurement of how making relevant examples available changes detection under collaboration.
+Leave-one-family-out studies reinforce the need to separate local absence from absence everywhere. \textcite{Ishfaq2026} measure generalization to malware families excluded from training, and \textcite{Popoola2022} examine detection of withheld botnet attacks in IoT. These protocols ask how well a model generalizes from the available training threats. A paired peer-present arm asks a second question about the same focal subgroup once peers receive examples of it.
 
-The open measurement question is how much of a local-versus-federated gain on a prespecified threat subgroup is associated with changing its exposure at peers. An example confined to one market can be unseen to the client while closely resembling locally known malware. Joint training with no examples of the selected family can already help or harm decisions on that family. Keeping the learners and evaluation sets aligned across exposure conditions provides a way to measure this residual contribution alongside the exposure-associated change. A fixed nominal operating point further ties the comparison to an action the detector has to take, while realized false positives show whether the targets are achieved. The following framework defines these quantities and uses negative controls and learning comparisons to assess the credibility and limits of the attribution.
+Together, these studies establish that local absence is measurable, peer exposure can help, and useful recognition or mitigation can sometimes persist under federation-wide absence. For binary APK screening, CTK-Android links these ideas through three measurements on the same eligible focal cases. The local arm establishes how much of the family the target can detect on its own. The absent-everywhere arm measures what collaboration changes without focal-family examples, and the peer-present arm measures the additional change when those examples enter peer fit sets. Keeping the collaborative protocol and fit budgets fixed gives the exposure contrast a concrete interpretation, while attribution controls test how sensitive it is to the training composition and operating point. Reporting recall on nonhidden malware and by client then shows whether that exposure benefit comes with a loss elsewhere.

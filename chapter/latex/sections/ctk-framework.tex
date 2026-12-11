@@ -1,7 +1,7 @@
 \section{Complementary Threat Knowledge Framework}
 \label{sec:framework}
 
-Pooling can change detection even when every peer lacks a target's families. CTK-Android varies family exposure within a paired design to estimate that contribution alongside residual collaboration. Assignment is by target--family pair, and primary inference is by paired run.
+Consider a hypothetical screening model with 50\% recall for one locally unseen family. Collaborative training raises recall to 55\% when the family is absent everywhere and to 65\% when peers have examples. The move from 50\% to 55\% gives a residual collaboration gain of 5 percentage points. The additional 10 points measure complementary exposure. Together they account for the 15-point gain over local training. These illustrative values use the same evaluation family and population in all three arms. The study applies this comparison to paired runs in which a client can be assigned several families.
 
 \subsection{Targets, Peers, and Exposure Conditions}
 
@@ -9,7 +9,7 @@ Let \(\mathcal C\) be the client domains. In run \(s\), let \(\mathcal H_{s,c}\)
 
 Table~\ref{tab:exposure-arms} specifies eligible fit rows. Pairing fixes the client roles, target assignments and test populations. Each arm uses scores on the same client-specific benign calibration rows to derive its threshold.
 
-\begin{table}[tbp]
+\begin{table}[!htbp]
 \caption{Training Exposure Conditions for a Paired Run}
 \label{tab:exposure-arms}
 \centering
@@ -25,17 +25,17 @@ Full exposure & Allow assigned families in all client fit pools & Benchmark with
 \end{tabularx}
 \end{table}
 
-Figure~\ref{fig:exposure} follows the intervention from selection and exclusion through to the calibrated scores.
+Figure~\ref{fig:exposure} follows one target--family assignment. The two collaborative comparison arms use the same target fit sample for this illustration. The family appears at an eligible peer only in the peer-present comparison arm, and the full-exposure panel shows where it can enter when all restrictions are lifted.
 
-\begin{figure}[tbp]
+\begin{figure}[!htbp]
 \centering
 \caption{Controlled Exposure and Paired Evaluation}
 \label{fig:exposure}
 \includegraphics[width=\linewidth]{figures/ctk-exposure.pdf}
-\tablenote{Family exclusions operate on client fit pools before applying the training budget. Each target's held-out benign scores set the threshold applied to the common test population.}
+\tablenote{Sample symbols and counts are illustrative. The sampler fills the fixed budgets from eligible fit rows after exclusion. A peer can contribute without selected-family examples. The full-exposure panel illustrates the central reference used for empirical headroom.}
 \end{figure}
 
-After exclusions the sampler fills the quota from the same seeded fit order. The added rows can change class and family composition. The matched-replacement study examines sensitivity to that change.
+The same seeded fit order fills the quotas after exclusions. With several assignments, a target's own sample can also change across collaborative arms because it may be a peer for another assigned family. Replacements can change class and family composition across the federation. The matched-replacement and focal-family analyses in Section~\ref{sec:results} examine the sensitivity of the exposure contrast to these features of the design.
 
 \subsection{Recall Contrasts}
 
@@ -47,7 +47,7 @@ r_{a,s,c}^{g}(\alpha) =
      {|T_{s,c}^{g}|}.
 \label{eq:target-recall}
 \end{equation}
-The run-level client-macro quantity \(R_{a,s}^{g}(\alpha)\) gives equal weight to targets meeting the support floor for scope \(g\). The primary metric uses federation-wide recall with a nonzero denominator. The own-domain summary uses a floor of 15 assigned-family test rows per target in the principal design. Fix \(g\) and \(\alpha\), and write \(L_s\) for local baseline recall, \(A_{m,s}\) for learner \(m\)'s absent-everywhere recall, and \(P_{m,s}\) for its peer-present recall under the same metric. The decomposition is
+The run-level client-macro quantity \(R_{a,s}^{g}(\alpha)\) is the arithmetic mean of \(r_{a,s,c}^{g}(\alpha)\) over targets meeting the support floor for scope \(g\). For the primary federation-wide endpoint, a target contributes when \(T_{s,c}^{g}\) is nonempty. For the principal own-domain endpoint, a target contributes when it has at least 15 assigned-family test rows. These denominators and eligible target sets are shared by the paired arms. Fix \(g\) and \(\alpha\), and write \(L_s\) for local baseline recall, \(A_{m,s}\) for learner \(m\)'s absent-everywhere recall, and \(P_{m,s}\) for its peer-present recall under the same metric. The decomposition is
 \begin{align}
 \Delta^{\mathrm{CTK}}_{m,s} &= P_{m,s} - A_{m,s}, \label{eq:ctk}\\
 \Delta^{\mathrm{pool}}_{m,s} &= A_{m,s} - L_s, \label{eq:pooling}\\
@@ -57,4 +57,4 @@ The run-level client-macro quantity \(R_{a,s}^{g}(\alpha)\) gives equal weight t
 \end{align}
 The reported mean differences average paired run-level differences across seeds and express them in percentage points. The central full-exposure arm gives a separate reference \(F_s\) for the same metric. Its difference from \(L_s\) measures empirical headroom under the full-exposure design. It remains a trained model evaluated on finite data, so there is no mathematical ordering between \(F_s\) and any of the other arm recalls.
 
-The pooling term captures what collaboration in the absence arm achieves relative to local training. It can reflect broader support for features shared across families, diversity among benign samples, differences in the fitting procedure, and threshold shifts. Equation~\ref{eq:ctk} measures the additional performance associated with adding the designated exposure pattern to the collaborative protocol. An isolated mechanism of transferring family information would require separately fixing or identifying the effects of replacement composition, optimization and recalibration. The study varies replacement and calibration in supporting analyses and checks whether exposure to inappropriate families reproduces the effect. Each control addresses a particular alternative explanation. Their joint interpretation depends on the populations, exposure rules and operating points at which the comparisons were made.
+The pooling term captures what the absence arm achieves relative to the local baseline, including differences in which other fit rows are available, how the model is optimized, and where its threshold falls. Equation~\ref{eq:ctk} measures the incremental effect of changing the family-exposure rules within the collaborative protocol. The contrast includes changes in replacement composition, the fitted model, and the calibrated threshold that result from that intervention. The controls separately probe the sensitivity of the estimate to some of these factors.

@@ -76,13 +76,13 @@ All ten paired differences were positive for every displayed row. The dose tests
 
 ## RQ4 · Feature representations and sensitivity
 
-**Aligned representation study.** `src/ctk_android/data/representations.py` builds the common SHA-256 intersection of LAMDA rows and the available McNdroid static, call-graph and report inputs. It applies the same retained metadata, identity mapping and common row order. Replay with seeds 330–339, compare same `seed, family, population` in `analysis/design_effects.py` `_paired`. Use `results/design-studies/representation-effects.csv`, `alpha=0.05`, `measure=fedavg-ctk` for differences in CTK from the aligned LAMDA reference. Priority includes hiddad, gappusin and revmob. Contrast includes leadbolt, airpush and dowgin. Adwo is reported separately. Frmy is ineligible in all ten seeds in `representation-eligibility.csv`. Available own-domain pairs can reduce a group to nine contributing seeds. Group rows average paired family effects within each seed using supported cells.
+**Aligned representation study.** `src/ctk_android/data/representations.py` builds the common SHA-256 intersection of LAMDA rows and the available McNdroid static, call-graph and report inputs. It applies the same retained metadata, identity mapping and common row order. Replay with seeds 330–339, compare same `seed, family, population` in `analysis/design_effects.py` `_paired`. Use `results/design-studies/representation-effects.csv`, `alpha=0.05`, `measure=fedavg-ctk` for differences in CTK from the aligned LAMDA reference. Priority includes hiddad, gappusin and revmob. Contrast includes leadbolt, airpush and dowgin. Adwo is reported separately. Frmy is ineligible in all ten seeds in `representation-eligibility.csv`. The own-domain priority group has nine contributing seeds for all three alternatives because seed 338 has no qualifying own-domain priority pair. The other group-by-scope combinations have ten seeds. Group rows average paired family effects within each seed using supported cells.
 
-| Representation | Federation priority-macro ΔCTK pp [interval] | Federation contrast-macro ΔCTK pp [interval] | Own-domain contrast-macro ΔCTK pp [interval] |
-|---|---|---|---|
-| McNdroid static | +8.01 [3.56, 10.54] | −0.22 [−2.55, 1.53] | +8.73 [5.90, 11.61] |
-| Call graph | +9.03 [5.53, 12.35] | +16.06 [11.97, 20.13] | +11.61 [5.01, 18.31] |
-| Report JSON | −6.12 [−9.91, −3.87] | −6.99 [−10.06, −4.09] | −2.97 [−9.06, 6.04] |
+| Representation | Federation priority-macro ΔCTK pp [interval] | Federation contrast-macro ΔCTK pp [interval] | Own-domain priority-macro ΔCTK pp [interval] | Own-domain contrast-macro ΔCTK pp [interval] |
+|---|---|---|---|---|
+| McNdroid static | +8.01 [3.56, 10.54] | −0.22 [−2.55, 1.53] | +7.99 [0.95, 14.81] | +8.73 [5.90, 11.61] |
+| Call graph | +9.03 [5.53, 12.35] | +16.06 [11.97, 20.13] | +9.31 [4.17, 14.71] | +11.61 [5.01, 18.31] |
+| Report JSON | −6.12 [−9.91, −3.87] | −6.99 [−10.06, −4.09] | −7.33 [−14.56, −2.53] | −2.97 [−9.06, 6.04] |
 
 Prospective runs, with exploratory group-level intervals. The multiple-comparison adjustment in `holm_rows` covers federation-wide central full-exposure recall contrasts for individual priority families. For example, in the central full-exposure contrast group, call graphs improve federation-wide recall +7.65 [4.28, 10.32] pp and reduce own-domain recall −6.88 [−10.75, −1.74] pp compared with LAMDA. Consult `measure=central-full-exposure-recall` for that outcome. A representation difference combines both the available signals and their encoding. CTK is a peer-minus-absent difference and can increase when the absent detector is worse.
 
