@@ -1,43 +1,40 @@
 # CTK-Android working manuscript verification
 
-The reconstructed [LaTeX chapter](../latex/main.tex) and its [31-page PDF](../latex/main.pdf) are ready for author review. The working PDF carries the existing author names. The eventual submission and its publication-policy compliance remain separate decisions for the authors. The current [contributor guidelines](https://www.igi-global.com/publish/contributor-resources/before-you-write/) exclude fully AI-generated manuscripts. This working draft is an internal review artifact. The publisher requires an eventual Microsoft Word submission and uses double-anonymized review. [Official chapter call](https://www.igi-global.com/publish/call-for-papers/call-details/10325).
+The refined [LaTeX chapter](../latex/main.tex) and [compiled PDF](../latex/main.pdf) are ready for author-led stylistic and editorial review. The working PDF includes author names, restored affiliations, and an AI-assistance disclosure. Submission requires the authors to verify the disclosures and the publisher's AI-assistance policy, prepare the anonymized review copy, and transfer the chapter to Word. [Official chapter call](https://www.igi-global.com/publish/call-for-papers/call-details/10325) · [Contributor guidelines](https://www.igi-global.com/publish/contributor-resources/before-you-write/).
 
 ## Manuscript and format
 
 | Item | Verified result |
 | --- | --- |
-| Main source | main.tex, preamble.tex, twelve section files and one APA 7 bibliography. The historical LaTeX, PDF and DOCX remain available at their original paths. |
-| Word count | **11,874** across abstract, prose, references and key terms, against the call's 10,000-word minimum and the working target of 11,000–12,000. |
-| Words by component | Abstract **134**, main body **10,670**, rendered references **798**, Key Terms and Definitions **272**. |
-| Counting method | TeXcount 3.1.1 text counts for individual section files. The rendered bibliography was extracted by Poppler and counted by tokens, excluding heading and page numbers and rejoining words split at line wraps. The total excludes front matter, section headings, exhibit captions and equation tokens. Supplementary notes, display elements and headings do not determine minimum-length compliance. |
-| Title and abstract | Preferred title and subtitle contain 69 and 27 characters. The third-person abstract meets the 100–150-word requirement. |
-| Chapter apparatus | 9 numbered figures with callouts, 8 editable tables, 4 numbered equations, 10 key terms and 26 cited bibliography entries. |
-| References | Each of the 26 bibliography keys is cited and resolves in the APA 7 PDF. The [literature verification](literature-verification.md) and [reference inventory](../references_pdf/reference-inventory.csv) document source versions and access. The reference library contains 28 verified local PDFs, including seven additions. It records four access exceptions. |
-| Figure exports | Nine new vector PDFs and nine separate compressed TIFFs at 450 DPI and 2,970 pixels wide. Caption notes identify scope, operating point, units and uncertainty where applicable. The figures were checked in grayscale and at their manuscript dimensions. [Publisher image guide](https://www.igi-global.com/publish/contributor-resources/image-guide/). |
-| Compile | LaTeXmk, pdfTeX and Biber. The final logs contain no undefined citations, undefined cross-references, missing characters, warnings, or overfull/underfull boxes. Intermediates were kept outside the worktree. |
+| Source | The active source is `chapter/latex/main.tex`, with twelve section files and the APA 7 bibliography. |
+| Counts | **31 pages, 9 figures, 8 editable tables, 4 numbered equations, 26 cited references, and 11 key term definitions.** |
+| Word count | **13,507** across the counted chapter components, or **12,104** excluding headings, captions, tables and notes. Both exceed the call's 10,000-word minimum. |
+| Word-count breakdown | Main prose **10,885**, abstract **130**, table text/captions/notes **1,249**, references **797**, key terms **292**, and section headings **154**. |
+| Counting method | TeXcount 3.1.1 on the section sources, with float bodies temporarily isolated and counted separately. Reference words come from the rendered APA bibliography with wrapped words and URLs recombined. Front matter, the short disclosure, equation tokens and text embedded in figures are excluded. |
+| Title and abstract | The title and subtitle contain 69 and 27 characters. The third-person abstract satisfies the 100–150-word requirement. |
+| References | All 26 cited entries resolve. The inventory's 28 PDFs match their SHA-256 digests and page counts. Four cited editions have access exceptions, documented in the [inventory](../references_pdf/reference-inventory.csv) and [literature audit](literature-verification.md). |
+| Figures | Nine vector originals and matching single-page, LZW-compressed TIFFs. Each TIFF is 2,970 pixels wide at 450 DPI, providing at least 450 DPI at the manuscript's maximum 6.6-inch figure width. The symbols and line styles were inspected in grayscale. [Publisher image guide](https://www.igi-global.com/publish/contributor-resources/image-guide/). |
+| Build | LaTeXmk, pdfTeX and Biber. The final logs report no compilation errors, undefined citations or cross-references, missing characters, or overfull or underfull boxes. |
 
 ## Scientific and visual review
 
-The [reviewer-response matrix](reviewer-response.md) records the actions for all 22 numbered items, the three critical concerns and the report's other applicable suggestions. [Methods and reproducibility](methods-and-reproducibility.md) and [Results evidence](results-evidence.md) supply artifact selectors and analysis scope.
-
-| Review | Material finding and correction |
+| Review | Findings and revisions |
 | --- | --- |
-| First scientific review | Clarified the primary abstract comparator, own-domain denominator, natural-scarcity target exposure, focal-minus-joint absence comparison, the 2-point trade-off and operating gates, temporal eligibility screening and full-exposure reference. Revised the limits on label, mechanism and privacy claims. |
-| Independent second scientific review | Verified the scientific corrections across the revised methods, results and abstract. Rechecked the numerical cells and interval endpoints of all four Results tables and the four client cohort rows against the release. Rechecked APA output, citation coverage, exhibit callouts and layout. |
-| First full-page audit | Rendered the original 32-page working draft at 126 DPI. The old training-loop annotation intersected its arrow. The revised diagram separates them. Adjusted opening typography, figure notes, numeric labels, and reference spacing. |
-| Second full-page audit | Rendered and inspected all 31 pages of the revised draft at 140 DPI. Inspected figures separately in grayscale and rechecked captions, equations, reference list and page numbers. The final small corrections required recompilation. Image comparison identified five changed pages, which were re-rendered and visually checked. The other 26 page rasters were identical. |
+| First scientific pass | Compared the chapter with all ten pages of the original reviewer report and checked the closest exposure studies in their original manuscripts. Reframed originality around the paired three-arm Android recall decomposition. Distinguished CELEST's reciprocal local withholding from CyberForce's all-agent omission condition. Strengthened the matched-replacement, negative-control, client heterogeneity, and negative-transfer interpretations. |
+| Second scientific pass | Tested the revised interpretation against the released data, including seed-level decomposition arithmetic, natural-scarcity target exposure, the worst-client estimands, and empirical equal-FPR diagnostics. Checked all twelve cells in Table 7, including the previously omitted nine-seed own-domain priority group. Verified chronological effects and realized FPRs under all four protocols. Corrected the prose to describe an average own-domain recall loss, which is a different estimand from a raw count of missed apps. |
+| Visual audit | Inspected all 31 rendered pages and all nine figures in grayscale. Rebuilt the exposure, cohort and training diagrams, labeled the dose origin and moved the temporal figure alongside its interpretation. Fixed the clipped headroom label in Figure 1. A final raster comparison identified two changed pages, which were re-inspected. The remaining 29 page rasters were identical to the reviewed version. |
 
-The primary FedAvg decomposition remains conditional on the controlled corpus and fit intervention. Neither matched replacement nor post-hoc calibration adjustment establishes a single causal learning mechanism. Restricted temporal support, protocol variation and lack of external validation bound transportability. The known-malware recall loss persists and changes the performance evaluation. Privacy, communication and adversarial resilience require separate measurement.
+The [reviewer-response matrix](reviewer-response.md) covers the 22 numbered remarks, three major concerns, and off-table recommendations. Source selectors and provenance appear in [Methods and reproducibility](methods-and-reproducibility.md) and [Results evidence](results-evidence.md). The supported recall contrasts remain specific to the modeled intervention and the reconstructed corpus. Matched replacement and the calibration diagnostics leave the separate contributions of representation, optimization, and thresholds unidentified. The retrospective chronological analysis leaves external prospective transport untested. The test-derived equal-FPR analysis is a retrospective comparison of scores.
 
 ## Git and evidence boundaries
 
-Initial local and remote heads were paper **0551505e018d4efd5a09fe3fbecf1b6b49fa84a6** and main **36807f022c98d82137e18537a38ee8ae7908c64b**. Both heads were rechecked after reconstruction. The published evidence records execution and analysis revision **9bf24e3d5e061e98cd6c961a836eb081fbbefd81**. All 282 committed evidence-file digest entries were independently recomputed. The worktree's original source, historical PDF and original DOCX hashes match intake. Only chapter manuscript, editorial material, figure assets and the reference library were added or revised. Training, data processing and evidence generation were never run during the reconstruction.
+The starting worktree was clean on `paper` at **520f737b53956eae6da02fc3503d5965792cb23e**. Local and remote-tracking `main` point to **36807f022c98d82137e18537a38ee8ae7908c64b**. The evidence release records execution and analysis revision **9bf24e3d5e061e98cd6c961a836eb081fbbefd81**. All 282 release manifest digest entries matched the existing evidence. The original DOCX SHA-256 remains `aad7817e835d10c98d5ea63585f2c787ac2caf26c1c368e3447f10d426994f96`. The diff is confined to the active chapter, figure assets, and existing audit notes. The original Word manuscript, historical LaTeX document, proposal, data, configurations, research code, and reported evidence were left untouched.
 
-For an isolated local rebuild, run from chapter/latex with TeX Live, latexmk, Biber and biblatex-apa installed:
+For an isolated local rebuild, run from `chapter/latex` with TeX Live, latexmk, Biber, and biblatex-apa installed:
 
 ```sh
 build_dir=$(mktemp -d)
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir="$build_dir" main.tex
 ```
 
-The resulting main.pdf is produced from the active modular chapter. The chapter figures can be regenerated with figures/rebuild_figures.py in an environment with Matplotlib and Pillow. The script reads finalized result CSVs and writes only chapter figure PDFs and TIFFs.
+The chapter figures can be regenerated with `figures/rebuild_figures.py` in an environment with Matplotlib and Pillow. It reads finalized result CSVs and writes the chapter's corresponding vector and TIFF assets.

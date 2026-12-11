@@ -1,31 +1,34 @@
 \section*{Key Terms and Definitions}
 
 \noindent\textbf{Complementary Threat Knowledge (CTK).}
-The change in recall obtained by restoring selected malware-family examples at peers, relative to collaborative training with those families absent throughout the federation, for a stated evaluation population and calibration procedure.
+The recall difference between collaborative training that permits selected family examples at peers and collaborative training with those families absent at all clients, under a specified evaluation and calibration procedure.
 
 \noindent\textbf{Controlled Exposure.}
-A fit-data intervention that governs which clients can use designated families while preserving specified constraints such as training volume and the held-out scoring population.
+A fit-data intervention that governs which clients can train on selected families while fixing the client fit budgets and held-out evaluation rows across conditions.
 
 \noindent\textbf{Federated Learning.}
 Collaborative optimization in which clients train on local examples and a coordinating process combines their model parameters or updates.
 
 \noindent\textbf{Locally Unseen Malware Family.}
-A source-labeled group of malicious applications with no eligible training example at the evaluated target under the stipulated exclusion condition.
+A labeled malware family excluded from a designated target client's training pool in the peer-present arm of the controlled-exposure design.
 
-\noindent\textbf{Residual Collaboration Gain.}
-The recall difference between the collaborative arm with all selected families excluded and the matched local reference. The difference includes effects of other fit data and of the collaborative learning procedure.
+\noindent\textbf{Residual Collaboration Gain (Pooling).}
+The recall difference between the collaborative arm with all selected families excluded and the matched local reference. It can reflect broader fit data, collaborative optimization and calibration.
 
-\noindent\textbf{Own-Domain Recall.}
-The share of qualifying target-family test applications detected in the target client's own domain, aggregated over eligible targets where appropriate.
+\noindent\textbf{Own-Domain Unseen Recall.}
+The share of test applications from a target's assigned families detected in that target's own domain. Client-macro recall gives equal weight to eligible target-client recalls.
 
 \noindent\textbf{Federation-Wide Unseen Recall.}
-Recall obtained when a target detector scores test examples of its assigned families from across the federation. The primary analysis weights eligible target-client recalls equally within each seed.
+Recall obtained when a target detector scores test examples of its assigned families from across the federation. The primary analysis gives equal weight to eligible target-client recalls within each seed.
+
+\noindent\textbf{Nonhidden Malware.}
+Own-domain test malware outside the families assigned for exclusion at that client. The population can include families absent by chance from the sampled fit set.
 
 \noindent\textbf{Effective Peer Dose.}
-The number of selected family examples actually included in peer fit subsets after eligibility, exposure constraints, and sampling have been applied.
+The number of training rows from an assigned family actually included in the fit samples of the target's peers.
 
 \noindent\textbf{False-Positive Rate.}
-The fraction of benign applications flagged by the decision rule. The nominal value guides threshold calibration. The realized value is measured on separate benign test rows.
+The fraction of benign applications flagged by the decision rule. The nominal rate guides threshold calibration. The realized rate is measured on held-out benign test rows.
 
 \noindent\textbf{Negative Transfer.}
-A deterioration of a specified outcome after collaboration or exposure relative to its stated baseline, such as reduced recall on the target's nonhidden test malware.
+A deterioration of a specified detection outcome after collaboration or exposure relative to its stated baseline.

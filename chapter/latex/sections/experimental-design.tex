@@ -9,7 +9,7 @@ The principal study used the LAMDA \texttt{var\_thresh\_0.01} release \parencite
 
 A row had to have a single recorded market to enter the principal cohort. The filter removed 72,592 multimarket rows and 103,624 single-market rows outside the three selected markets. The pipeline distinguished Google Play applications dated before June 2019 from applications dated from June 2019 onward. Anzhi and AppChina each formed one domain. These cohort definitions keep market membership unambiguous and represent both cross-market and within-market time differences. Table~\ref{tab:dataset} reports the resulting class distributions. The differences reflect the distributions of the selected cohorts.
 
-\begin{table}[tbp]
+\begin{table}[!htbp]
 \caption{Client Composition After Source Linkage and Market Filtering}
 \label{tab:dataset}
 \centering
@@ -28,7 +28,7 @@ Total & 832,165 & 257,564 & 574,601 & 30.95 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[tbp]
+\begin{figure}[!htbp]
 \centering
 \caption{Construction of the Primary Cohort and Evaluation Roles}
 \label{fig:cohort}
@@ -60,4 +60,4 @@ The representation study aligns four input types on the intersection of their av
 
 The chronological study used the LAMDA \texttt{year\_month} field to assign observed applications to time windows. LAMDA describes its dates as AndroZoo submission dates \parencite{Haque2026}. They serve as ordering proxies for the applications. Candidate client layouts and time windows were screened for fit, calibration and family evaluation support, including held-out test counts. The first feasible selected layout retained AppChina and merged the two Google Play cohorts. The screening used support counts before model fitting. Fit ended before January 2018, calibration covered 2018, and test began in January 2019. Components spanning time roles were quarantined along with invalid dates, preserving both chronological ordering and the original identity isolation. The two retained domains supplied 153,680 fit, 37,945 calibration and 319,040 test rows. The family list and target assignments came from fit support. After assignment, the study verified absence-arm budget feasibility and test support. All eight selected families met federation-wide support and four met the family-level own-domain criterion.
 
-The fixed-permission analysis used ten externally specified manifest permissions whose release-column mappings were verified. The wide static analysis used a 25,460-column release before positive-prevalence screening and standardization fitted on training rows. That wider input space inherits an upstream vocabulary drawn across years. Each representation also has a reference that randomly reassigns identity components within the same retained row universe. A reference retains the client and target definitions and uses the configured 60/20/20 proportions. It changes the rows allocated to each role and can change per-client support. These comparisons probe whether findings depend on exposure, chronology and representation when the applications under consideration are held fixed.
+The fixed-permission analysis used ten externally specified manifest permissions whose release-column mappings were verified. The identity groups use the broad input representation, so the same projected permission vector can occur in different roles. The wide static analysis used the LAMDA \texttt{var\_thresh\_0.0001} release, with 25,460 columns before positive-prevalence screening and standardization fitted on training rows. That wider input space inherits an upstream vocabulary drawn across years. Each representation also has a reference that randomly reassigns identity components within the same retained row universe. A reference retains the client and target definitions and uses the configured 60/20/20 proportions. It changes the rows allocated to each role and can change per-client support. Both protocols start from the same retained row universe. The different role allocations change the training and test populations, so their contrast measures protocol sensitivity and can also reflect those membership changes.

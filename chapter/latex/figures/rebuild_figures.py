@@ -35,7 +35,7 @@ WHITE = "#ffffff"
 GRID = "#d6dde0"
 
 plt.rcParams.update({
-    "font.family": ["Lato", "DejaVu Sans"],
+    "font.family": "DejaVu Sans",
     "font.size": 9.5,
     "axes.labelsize": 9.5,
     "axes.titlesize": 10.5,
@@ -112,81 +112,136 @@ def arrow(ax, x1, y1, x2, y2, **options):
     ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=properties)
 
 
-def exposure():
-    fig, ax = schematic(3.75)
-    box(ax, 2, 82, 47, 15, "Select a family and target",
-        "Use fit and held-out support to establish eligibility.", PALE_BLUE)
-    box(ax, 55, 82, 43, 15, "Fix the per-client fit volume",
-        "Start from the same seed-specific fit order.", PALE_BLUE)
-    arrow(ax, 49, 89.5, 55, 89.5)
-    arrow(ax, 76, 82, 76, 77.4)
+def sample(ax, x, y, kind):
+    marker, color, fill = {
+        "family": ("^", NAVY, NAVY),
+        "other": ("o", MUTED, WHITE),
+        "benign": ("s", MUTED, MUTED),
+        "excluded": ("^", NAVY, WHITE),
+        "replacement": ("o", MUTED, WHITE),
+    }[kind]
+    ax.plot(x, y, marker=marker, color=color, markerfacecolor=fill, markersize=6,
+            markeredgewidth=.85, linestyle="none", zorder=3)
+    if kind in {"excluded", "replacement"}:
+        ax.plot(x, y, marker="x" if kind == "excluded" else "+", color=INK,
+                markersize=5, markeredgewidth=.8, linestyle="none", zorder=4)
 
-    fractions = (4, 43, 63, 83)
-    for x, label in zip(fractions, ("Learning condition", "Target fit", "Peer fit", "Learner")):
-        ax.text(x, 73.4, label, weight="bold", size=9.5, va="center")
-    ax.hlines(69.6, 3, 97, color=MUTED, linewidth=.65)
-    rows = [
-        ("Local reference", "Exclude", "Unused", "Local only"),
-        ("Absent everywhere", "Exclude", "Exclude", "Collaborative"),
-        ("Peer present", "Exclude", "Allow", "Collaborative"),
-        ("Full exposure", "Allow", "Allow", "Collaborative"),
-    ]
-    for index, values in enumerate(rows):
-        y = 63 - 9.3 * index
-        if index in (1, 2):
-            ax.axhspan(y - 4, y + 4, xmin=.027, xmax=.973, color=PALE_BLUE, zorder=-1)
-        for x, label in zip(fractions, values):
-            ax.text(x, y, label, va="center", size=9.2)
-    ax.hlines(31.8, 3, 97, color=MUTED, linewidth=.65)
-    ax.text(50, 27, "Fill vacated slots from eligible fit rows. Hold the held-out test masks fixed.",
-            ha="center", va="center", size=9.1, color=MUTED)
-    arrow(ax, 50, 23.6, 50, 20)
-    box(ax, 2, 4, 47, 15, "Calibrate every target and arm",
-        "Use each target's benign calibration rows.")
-    box(ax, 55, 4, 43, 15, "Score the same family test rows",
-        "Compare peer, all-absent and local recall.")
-    arrow(ax, 49, 11.5, 55, 11.5)
+
+def exposure():
+    fig, ax = schematic(4.0)
+    ax.text(2, 96, "Assign one malware family to a target", weight="bold", size=10.4, va="center")
+    ax.text(2, 90, "Apply each exposure rule, then fill the same number of fit slots per client.",
+            color=MUTED, size=9, va="center")
+    specs = (
+        ("Local baseline", "Local model", (("replacement", "other", "benign"), (), ())),
+        ("Absent everywhere", "Collaborative model",
+         (("replacement", "other", "benign"), ("replacement", "other", "benign"),
+          ("other", "other", "benign"))),
+        ("Peer present", "Collaborative model",
+         (("replacement", "other", "benign"), ("family", "other", "benign"),
+          ("other", "other", "benign"))),
+        ("Full exposure", "Central reference",
+         (("family", "other", "benign"), ("family", "other", "benign"),
+          ("other", "other", "benign"))),
+    )
+    centers = (13, 37.7, 62.3, 87)
+    for center, (title, model, samples) in zip(centers, specs):
+        panel = FancyBboxPatch((center - 11.8, 49), 23.6, 36,
+                               boxstyle="round,pad=.15,rounding_size=1.1",
+                               facecolor=PALE_BLUE if title == "Peer present" else PALE,
+                               edgecolor=GRID, linewidth=.65)
+        ax.add_patch(panel)
+        ax.text(center, 80.5, title, ha="center", va="center", weight="bold", size=9.35)
+        for y, label, row_kinds in zip((72.8, 65.2, 57.6), ("Target", "Peer A", "Peer B"), samples):
+            ax.text(center - 9.7, y, label, va="center", size=8.55)
+            if row_kinds:
+                if row_kinds[0] == "replacement":
+                    sample(ax, center - .5, y, "excluded")
+                    arrow(ax, center + .9, y, center + 3.5, y,
+                          mutation_scale=6, shrinkA=0, shrinkB=0)
+                for x, kind in zip((center + 4.6, center + 7.1, center + 9.55), row_kinds):
+                    sample(ax, x, y, kind)
+            else:
+                ax.text(center + 6.6, y, "Unused", va="center", ha="center", color=MUTED, size=8.4)
+        arrow(ax, center, 49, center, 45, mutation_scale=8)
+        ax.text(center, 42, model, ha="center", va="center", size=8.65, weight="bold")
+    for x, kind, label in (
+        (3, "family", "Selected family"), (24, "other", "Other malware"),
+        (44.5, "benign", "Benign"), (59, "excluded", "Excluded"),
+        (76, "replacement", "Replacement"),
+    ):
+        sample(ax, x, 34.5, kind)
+        ax.text(x + 2, 34.5, label, ha="left", va="center", size=8.6)
+    box(ax, 2, 21, 96, 8.5,
+        "Calibrate each arm on target benign rows and test on the same family rows",
+        face=PALE)
+    for x0, x1, y, text in (
+        (13, 37.7, 14.5, "Pooling = absent − local"),
+        (37.7, 62.3, 14.5, "CTK = peer − absent"),
+        (13, 62.3, 4.3, "Total = peer − local"),
+    ):
+        arrow(ax, x0, y, x1, y, arrowstyle="|-|", shrinkA=0, shrinkB=0, mutation_scale=6,
+              color=NAVY if text.startswith("CTK") else MUTED)
+        ax.text((x0 + x1) / 2, y + 3.1, text, ha="center", va="center", size=8.5,
+                weight="bold" if text.startswith("CTK") else "normal")
+    ax.text(87, 13.5, "Empirical headroom\nreference", ha="center", va="center",
+            size=8.7, color=MUTED, linespacing=1.05)
     finish(fig, "ctk-exposure")
 
 
 def cohort():
-    fig, ax = schematic(3.58)
-    box(ax, 2, 81, 43, 15, "LAMDA static release", "925 binary inputs after encoding", PALE_BLUE)
-    box(ax, 55, 81, 43, 15, "AndroZoo metadata", "Package name and market information", PALE_BLUE)
-    arrow(ax, 23, 81, 37, 72)
-    arrow(ax, 77, 81, 63, 72)
-    box(ax, 15, 58, 70, 14, "Link and validate 1,008,381 records",
-        "Join by SHA-256 and check VirusTotal count agreement.")
-    arrow(ax, 50, 58, 50, 52)
-    box(ax, 15, 37, 70, 15, "Retain 832,165 records in four domains",
-        "Anzhi, AppChina, Google Play before June 2019, and Play from June 2019.", PALE_WARM)
-    arrow(ax, 50, 37, 50, 31)
-    box(ax, 15, 17, 70, 14, "Group identities across domains",
+    fig, ax = schematic(3.5)
+    box(ax, 7, 85, 40, 12, "LAMDA static release", "925 binary features after encoding", PALE_BLUE)
+    box(ax, 53, 85, 40, 12, "AndroZoo metadata", "Package names and market records", PALE_BLUE)
+    arrow(ax, 27, 85, 38, 80)
+    arrow(ax, 73, 85, 62, 80)
+    box(ax, 15, 67, 70, 13, "Link 1,008,381 records by SHA-256",
+        "Validate labels and check VirusTotal count agreement.")
+    arrow(ax, 50, 67, 50, 63)
+    box(ax, 15, 50, 70, 13, "Filter markets and form four client domains",
+        "Anzhi, AppChina, and Google Play split at June 2019", PALE_WARM)
+    arrow(ax, 50, 50, 50, 46)
+    box(ax, 15, 33, 70, 13, "Group identities across domains",
         "Keep transitive package and exact-vector matches together.")
     for x, label in ((23, "Fit 60%"), (50, "Calibrate 20%"), (77, "Test 20%")):
-        arrow(ax, 50, 17, x, 11)
-        box(ax, x - 11, 2, 22, 9, label, face=PALE_BLUE)
+        arrow(ax, 50, 33, x, 26.5)
+        box(ax, x - 11, 18, 22, 8.5, label, face=PALE_BLUE)
+    ax.hlines(13.9, 23, 77, color=MUTED, linewidth=.8)
+    for x in (23, 50, 77):
+        ax.vlines(x, 13.9, 17.6, color=MUTED, linewidth=.8)
+    arrow(ax, 50, 13.9, 50, 9.8)
+    box(ax, 15, 1, 70, 8.6, "Check support and assign target–family exposure")
     finish(fig, "ctk-cohort")
 
 
 def training():
-    fig, ax = schematic(3.45)
-    box(ax, 2, 76, 29, 18, "1. Broadcast", "Send the round's shared\nparameters to clients.", PALE_BLUE)
-    box(ax, 35.5, 76, 29, 18, "2. Fit on each client", "Train two local epochs\non selected fit data.", PALE_BLUE)
-    box(ax, 69, 76, 29, 18, "3. Aggregate", "Weight client parameters\nby selected fit count.", PALE_BLUE)
-    arrow(ax, 31, 85, 35.5, 85)
-    arrow(ax, 64.5, 85, 69, 85)
-    arrow(ax, 84, 75, 17, 75, connectionstyle="arc3,rad=-.2")
-    ax.text(50, 55.7, "Repeat for 20 synchronous rounds", ha="center", va="center",
-            color=MUTED, size=9)
-    arrow(ax, 85, 74, 85, 49)
-    box(ax, 57, 34, 41, 15, "Final shared score", "Evaluate directly or adapt per client.")
-    box(ax, 2, 34, 41, 15, "Separate local comparator",
-        "Fit a detector on each target's own fit rows.")
-    arrow(ax, 77, 34, 61, 24)
-    arrow(ax, 23, 34, 39, 24)
-    box(ax, 15, 4, 70, 20, "Calibrate separately, then test",
-        "Derive each arm's cutoff from benign calibration rows.\nApply it to held-out applications.", PALE_WARM)
+    fig, ax = schematic(3.5)
+    ax.text(2, 94, "Model training", size=10.4, weight="bold", va="center")
+    box(ax, 2, 66, 20, 15, "Server model", "Current parameters", PALE_BLUE)
+    for y, label in ((82, "Client 1"), (67, "Client 2"), (52, "Other clients")):
+        box(ax, 36, y, 24, 11, label, "Two local epochs")
+        arrow(ax, 22, 73.5, 36, y + 5.5)
+        arrow(ax, 60, y + 5.5, 75, 73.5)
+    box(ax, 75, 65.5, 23, 16, "Aggregate", "Weight by fit count", PALE_BLUE)
+    ax.plot([87, 87, 21], [82, 96.5, 96.5], color=MUTED, linewidth=.85)
+    arrow(ax, 21, 96.5, 21, 81.2, shrinkA=0)
+    ax.text(50, 96.5, "Repeat for 20 rounds", ha="center", va="center", size=8.9,
+            color=MUTED, bbox={"facecolor": WHITE, "edgecolor": "none", "pad": 2})
+    ax.text(28.1, 58.5, "Broadcast", ha="center", va="center", size=8.15, color=MUTED)
+    ax.text(67.8, 58.5, "Return states", ha="center", va="center", size=8.15, color=MUTED)
+    arrow(ax, 86.5, 65.5, 86.5, 50)
+    box(ax, 75, 40, 23, 10, "Final shared model", face=PALE_BLUE)
+    ax.hlines(37, 2, 98, color=GRID, linewidth=.8)
+    ax.text(2, 31, "Client-specific calibration and evaluation", weight="bold", size=10.4, va="center")
+    arrow(ax, 86.5, 40, 86.5, 24)
+    box(ax, 2, 5, 27, 19, "Calibration scores", "Use target benign rows.")
+    box(ax, 35.5, 5, 29, 19, "Client threshold", "Use the benign quantile.", PALE_WARM)
+    box(ax, 71, 5, 27, 19, "Held-out test rows", "Score and apply cutoff.")
+    arrow(ax, 29, 14.5, 35.5, 14.5)
+    arrow(ax, 64.5, 14.5, 71, 14.5)
+    # The final model provides the scores for both calibration and test.
+    ax.plot([86.5, 16], [26.5, 26.5], color=MUTED, linewidth=.8)
+    arrow(ax, 16, 26.5, 16, 24, shrinkA=0, mutation_scale=8)
     finish(fig, "ctk-training")
 
 
@@ -353,6 +408,9 @@ def dose():
         ax.axhline(3, color=MUTED, lw=.7, ls=":", zorder=2)
         ax.plot(0, 0, marker="x", color=MUTED, ms=5, linestyle="none", zorder=3)
         ax.set_xticks([10, 25, 50, 100, 200])
+        ax.annotate("0", xy=(0, -2), xytext=(-4, -7), textcoords="offset points",
+                    ha="center", va="top", size=8.5, annotation_clip=False)
+        ax.tick_params(axis="x", labelsize=8.5)
         ax.set_xlim(-4, 211)
         ax.set_ylim(-2, 24)
     axes[0].set_ylabel("Family-macro CTK (pp)")
