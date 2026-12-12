@@ -1,34 +1,34 @@
 \section*{Key Terms and Definitions}
 
 \noindent\textbf{Complementary Threat Knowledge (CTK).}
-The recall difference between collaborative training that permits selected family examples at peers and collaborative training with those families absent at all clients, under a specified evaluation and calibration procedure.
+The difference in recall achieved by collaborative training allowing selected families at peer clients versus no such families at any client, for a given evaluation and calibration method.
 
 \noindent\textbf{Controlled Exposure.}
-A fit-data intervention that governs which clients can train on selected families while fixing the client fit budgets and held-out evaluation rows across conditions.
+An intervention to control which clients may train on selected families, holding constant the fit budgets and rows held out for evaluation.
 
 \noindent\textbf{Federated Learning.}
-Collaborative optimization in which clients train on local examples and a coordinating process combines their model parameters or updates.
+Clients train on their own local data and a central process aggregates model weights or equivalent quantities.
 
 \noindent\textbf{Locally Unseen Malware Family.}
-A labeled malware family excluded from a designated target client's training pool in the peer-present arm of the controlled-exposure design.
+Any one of the labeled families withheld from the set of training data available to a particular target client in the peer-present condition.
 
 \noindent\textbf{Residual Collaboration Gain (Pooling).}
-The recall difference between the collaborative arm with all selected families excluded and the matched local reference. It can reflect broader fit data, collaborative optimization and calibration.
+The difference in recall achieved by collaborative training with no selected families at any client compared to the corresponding local-only baseline. It can reflect additional fit data and collaborative fit and calibration.
 
 \noindent\textbf{Own-Domain Unseen Recall.}
-The share of test applications from a target's assigned families detected in that target's own domain. Client-macro recall gives equal weight to eligible target-client recalls.
+The proportion of test applications belonging to families assigned to a target found in that target's own domain. All recalls for eligible targets and clients are weighted equally.
 
 \noindent\textbf{Federation-Wide Unseen Recall.}
-Recall obtained when a target detector scores test examples of its assigned families from across the federation. The primary analysis gives equal weight to eligible target-client recalls within each seed.
+Federation-wide unseen recall is the recall obtained over test rows from across the federation that belong to the target's pool of families. In the main analyses, all target clients eligible in a given seed are weighted equally.
 
 \noindent\textbf{Nonhidden Malware.}
-Own-domain test malware outside the families assigned for exclusion at that client. The population can include families absent by chance from the sampled fit set.
+Own-domain test malware not belonging to the set of assigned families, as determined at that client. The population can include some families not represented in the fit data sample.
 
 \noindent\textbf{Effective Peer Dose.}
-The number of training rows from an assigned family actually included in the fit samples of the target's peers.
+The number of training examples belonging to an assigned family which actually appear in one or more of the peer fit samples for the target.
 
 \noindent\textbf{False-Positive Rate.}
-The fraction of benign applications flagged by the decision rule. The nominal rate guides threshold calibration. The realized rate is measured on held-out benign test rows.
+Proportion of benign applications detected as positives. Used to set thresholds, the nominal value applies to the calibration data. The realized value applies to benign applications in the held-out test set.
 
 \noindent\textbf{Negative Transfer.}
-A deterioration of a specified detection outcome after collaboration or exposure relative to its stated baseline.
+Increased number of failures in a specified detection outcome after collaboration or exposure, compared with its stated baseline.
