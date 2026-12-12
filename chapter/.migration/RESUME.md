@@ -1,6 +1,5 @@
 # RESUME
-State: COMPLETE. Delivered chapter/CTK-Android_Chapter.docx sha256 65b747a45774da45fbf947001d7c7883cceb0417cd4935f915e604c04eae17ef (= staging/FINAL_CANDIDATE.docx = staging/pass7.docx).
-To rebuild: scripts/pipeline.sh NAME (ltx_ir → render_cites → build_docx → finalize → Word render → PNGs); tune floats: scripts/tune_floats.py; TIFFs: scripts/make_tiffs.py.
-Verify: scripts/manifest.py verify; audit_g1.py / audit_pdf_text.py / audit_g3g4_refs.py / audit_integrity.py / audit_compliance.py / audit_refs_inventory.py.
-Word render: scripts/word_render.sh IN.docx OUT.pdf (host MS Word via PowerShell COM, UNC paths).
-Nothing committed or pushed. Remaining work is author-side: see COMPLIANCE_CHECKLIST.md.
+State: CAMPAIGN 2 deliverable = chapter/CTK-Android_Chapter.docx (see campaign2/CAMPAIGN2_REPORT.md for sha256 and evidence). Pre-campaign backup: backups/CTK-Android_Chapter.pre_campaign2.docx (sha 65b747a4…).
+Rebuild (reproduces the delivered file): scripts/build_docx.py OUT.raw.docx && scripts/finalize_docx.py OUT.raw.docx OUT.docx  (inputs: staging/ir.json, staging/cites_rendered.json, staging/float_defer.json = campaign2/staging/float_defer.final.json). Do NOT rerun tune_floats.py without reviewing: the float config is part of the validated layout.
+Campaign-2 tools: campaign2/scripts/{dump_paras,diff_vs_baseline,refs_compare,compliance_report_c2}.py, campaign2/render/lo.sh (LibreOffice with user-local Writer overlay in /tmp/claude-1000/lo_full — rebuild: apt-get download libreoffice-writer libreoffice-math, dpkg -x, overlay on a copy of /usr/lib/libreoffice, fix fundamentalrc/registry paths).
+Word render: scripts/word_render.sh IN.docx OUT.pdf. Nothing committed or pushed.

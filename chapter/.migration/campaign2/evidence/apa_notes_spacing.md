@@ -1,0 +1,6 @@
+# APA 7 table/figure number, title, note formatting (fetched 2026-12-12 by web-fetch subagent)
+- apastyle.apa.org/style-grammar-guidelines/paper-format/line-spacing (upd. Jul 2022): "Double-space the table number, title, and notes." / "Double-space the figure number, title, and notes." Exceptions: table body (single/1.5/double), words inside figure images, footnotes, displayed equations. Applies to manuscripts submitted for publication.
+- .../paper-format/font: body 12-pt Times New Roman; "Use the same font throughout your paper"; exceptions only figure images (sans serif 8-14 pt), code, footnotes. No smaller size allowed for table/figure notes.
+- .../tables-figures/figures: number bold above title; title italic title case one double-spaced line below number; notes below figure.
+- tables pages not retrievable (HTTP 404 / empty body) -> table rules inferred from the figures page ("same overall setup") + line-spacing page (explicitly lists table notes).
+IGI override (image-guide.pdf, saved copy .migration/sources/image-guide-pdf.txt l.148-151,187): caption format "Figure 1. Caption here." / "Table 1. ..." -> single-line caption kept; IGI is silent on note size/spacing -> APA applies (12 pt, double).

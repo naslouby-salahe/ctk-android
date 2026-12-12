@@ -128,10 +128,11 @@ reset_style(H[1], 12, bold=True); para_fmt(H[1], WD_ALIGN_PARAGRAPH.CENTER, firs
 reset_style(H[2], 12, bold=True); para_fmt(H[2], WD_ALIGN_PARAGRAPH.LEFT, first=0, line=2.0, keep_next=True, keep_lines=True)
 reset_style(H[3], 12, bold=True, italic=True); para_fmt(H[3], WD_ALIGN_PARAGRAPH.LEFT, first=0, line=2.0, keep_next=True, keep_lines=True)
 abstract = mk('Abstract Text', 'Body Text No Indent'); reset_style(abstract, 12); para_fmt(abstract, first=0, line=2.0)
-cap_tab = mk('Table Caption'); reset_style(cap_tab, 12); para_fmt(cap_tab, first=0, line=1.0, before=12, after=6, keep_next=True, keep_lines=True)
-cap_fig = mk('Figure Caption'); reset_style(cap_fig, 12); para_fmt(cap_fig, first=0, line=1.0, before=12, after=6, keep_next=True, keep_lines=True)
+# Campaign 2: APA 7 line-spacing page: table/figure number, title and notes are double-spaced, same 12-pt font as body.
+cap_tab = mk('Table Caption'); reset_style(cap_tab, 12); para_fmt(cap_tab, first=0, line=2.0, before=0, after=0, keep_next=True, keep_lines=True)
+cap_fig = mk('Figure Caption'); reset_style(cap_fig, 12); para_fmt(cap_fig, first=0, line=2.0, before=0, after=0, keep_next=True, keep_lines=True)
 fig_p = mk('Figure'); reset_style(fig_p, 12); para_fmt(fig_p, WD_ALIGN_PARAGRAPH.CENTER, first=0, line=1.0, after=4, keep_next=True)
-note = mk('Table Note'); reset_style(note, 10); para_fmt(note, first=0, line=1.0, before=2, after=14, keep_lines=True)
+note = mk('Table Note'); reset_style(note, 12); para_fmt(note, first=0, line=2.0, before=6, after=0, keep_lines=True)
 tcell = mk('Table Text'); reset_style(tcell, 10); para_fmt(tcell, first=0, line=1.0, before=1, after=1)
 eq = mk('Equation'); reset_style(eq, 12); para_fmt(eq, WD_ALIGN_PARAGRAPH.LEFT, first=0, line=1.0, before=8, after=10, keep_lines=True)
 eq.paragraph_format.tab_stops.add_tab_stop(Inches(3.25), WD_TAB_ALIGNMENT.CENTER)
@@ -167,9 +168,21 @@ def add_omml(p, tex, display=False):
             if chr_ is not None: chr_.addnext(ll)
     p._p.append(el)
 
+HEAD_TITLE = {b['label']: ''.join(r.get('text', '') for r in b['runs']) for b in ir['blocks'] if b['type'] == 'heading' and b.get('label')}
+def resolve_section_refs(runs):
+    """Campaign 2: headings are unnumbered in the Word file, so 'Section 6' becomes the heading title ('Experimental Results')."""
+    out = [dict(r) for r in runs]
+    for i, r in enumerate(out):
+        if r['k'] == 'ref' and LABELS[r['label']][0] == 'Section':
+            prev = out[i - 1]
+            assert prev['k'] == 't' and re.search(r'Section[\s\u00a0]$', prev['text']), prev
+            prev['text'] = re.sub(r'Section[\s\u00a0]$', '', prev['text'])
+            out[i] = {'k': 't', 'text': HEAD_TITLE[r['label']]}
+    return out
+
 def render_runs(p, runs, base=None, size=None):
     base = base or {}
-    runs = absorb_math_punct(runs)
+    runs = resolve_section_refs(absorb_math_punct(runs))
     for r in runs:
         k = r['k']
         if k == 't':
@@ -267,19 +280,23 @@ def col_widths(tb, ncols):
     fixed = 0
     for i, c in enumerate(cols):
         if c['w']: widths[i] = c['w'] * TEXT_W; fixed += widths[i]
-        elif not c['X']: widths[i] = max(0.55, min(maxlen[i] * per_char + 0.16, 2.2)); fixed += widths[i]
+        elif not c['X']: widths[i] = max(0.55, min(maxlen[i] * per_char + 0.24, 2.2)); fixed += widths[i]
     xs = [i for i, c in enumerate(cols) if c['X']]
     if xs:
         rem = TEXT_W - fixed
-        wts = [max(maxlen[i], 8) for i in xs]; tot = sum(wts)
-        for i, wgt in zip(xs, wts): widths[i] = max(rem * wgt / tot, maxword[i] * per_char + 0.16)
+        wts = [1.0 for i in xs]; tot = sum(wts)   # tabularx: X columns share the remaining width equally (as in the LaTeX source)
+        for i, wgt in zip(xs, wts): widths[i] = max(rem * wgt / tot, maxword[i] * per_char + 0.24)
         s = sum(widths); widths = [w * TEXT_W / s for w in widths]
     elif not natural:
         s = sum(widths); widths = [w * TEXT_W / s for w in widths]
     return widths, natural
 
+# Campaign 2: roomier cell padding (was 20/60 twips) for readability
+CELL_PAD_V, CELL_PAD_H = 45, 100
+CMID_TRIM = 100   # twips, emulates LaTeX \\cmidrule(lr) kern so adjacent spanner rules do not run together
+
 def add_table(b):
-    tb = b['table']; rows = tb['rows']
+    tb = b['table']; rows = tb['rows']; tb_has_note = bool(b.get('note'))
     ncols = max(sum(c['span'] for c in r['cells']) for r in rows)
     t = doc.add_table(rows=len(rows), cols=ncols)
     t.autofit = False
@@ -291,7 +308,7 @@ def add_table(b):
     tw = OxmlElement('w:tblW'); tw.set(qn('w:w'), str(int(total * 1440))); tw.set(qn('w:type'), 'dxa'); tblPr.append(tw)
     # cell margins
     mar = OxmlElement('w:tblCellMar')
-    for side, w in (('top', 20), ('left', 60), ('bottom', 20), ('right', 60)):
+    for side, w in (('top', CELL_PAD_V), ('left', CELL_PAD_H), ('bottom', CELL_PAD_V), ('right', CELL_PAD_H)):
         e = OxmlElement('w:' + side); e.set(qn('w:w'), str(w)); e.set(qn('w:type'), 'dxa'); mar.append(e)
     tblPr.append(mar)
     # schema order of tblPr children
@@ -319,16 +336,39 @@ def add_table(b):
             p = cell.paragraphs[0]; p.style = styles['Table Text']
             p.alignment = {'l': WD_ALIGN_PARAGRAPH.LEFT, 'c': WD_ALIGN_PARAGRAPH.CENTER, 'r': WD_ALIGN_PARAGRAPH.RIGHT}[c['align']]
             if c['indent']: p.paragraph_format.left_indent = Inches(0.15)
-            if ri < len(rows) - 1: p.paragraph_format.keep_with_next = True
+            if ri < len(rows) - 1 or tb_has_note: p.paragraph_format.keep_with_next = True
             render_runs(p, c['runs'])
             # rules
             for rule in row['rules_before']:
                 if rule.startswith('\\toprule') or rule.startswith('\\midrule'): border(cell, 'top', 12 if rule.startswith('\\toprule') else 6)
-                m = re.match(r'\\cmidrule(?:\([^)]*\))?\{(\d+)-(\d+)\}', rule)
-                if m and int(m.group(1)) - 1 <= ci and ci + c['span'] - 1 <= int(m.group(2)) - 1: border(cell, 'top', 4)
+                pass   # cmidrules are drawn as trimmed paragraph borders on the spanner cell of the previous row (below)
             if ri == len(rows) - 1 and any(r.startswith('\\bottomrule') for r in tb['bottom_rules']): border(cell, 'bottom', 12)
             # the previous row's trailing rules (midrule after the row) are stored as rules_before of next row via pending_rule
             ci += c['span']
+    for ri, row in enumerate(rows):
+        for rule in row['rules_before']:
+            m = re.match(r'\\cmidrule(\(([lr]+)\))?\{(\d+)-(\d+)\}', rule)
+            if not m or ri == 0: continue
+            kern, a, b2 = (m.group(2) or ''), int(m.group(3)) - 1, int(m.group(4)) - 1
+            ci = 0; target = None
+            for c in rows[ri - 1]['cells']:
+                if ci == a and ci + c['span'] - 1 == b2: target = (ri - 1, ci); break
+                ci += c['span']
+            assert target, ('cmidrule without matching spanner', rule)
+            cell = t.cell(*target); pp = cell.paragraphs[0]
+            pPr = pp._p.get_or_add_pPr()
+            bd = OxmlElement('w:pBdr'); bt = OxmlElement('w:bottom')
+            for k_, v_ in (('val', 'single'), ('sz', '4'), ('space', '1'), ('color', '000000')): bt.set(qn('w:' + k_), v_)
+            bd.append(bt)
+            # schema order: pBdr after keepNext/keepLines/pageBreakBefore..., before spacing/ind/jc
+            anchor = None
+            for tag in ('w:shd', 'w:tabs', 'w:suppressAutoHyphens', 'w:spacing', 'w:ind', 'w:contextualSpacing', 'w:jc'):
+                anchor = pPr.find(qn(tag))
+                if anchor is not None: break
+            if anchor is not None: anchor.addprevious(bd)
+            else: pPr.append(bd)
+            pp.paragraph_format.left_indent = Emu(CMID_TRIM * 635) if 'l' in kern else None
+            pp.paragraph_format.right_indent = Emu(CMID_TRIM * 635) if 'r' in kern else None
     return t
 
 def clean_after_cmidrule_issue(rows): pass
@@ -346,8 +386,14 @@ def fig_png(img):
 def add_note(runs_, label='Note.'):
     p = new_p('Table Note'); add_text(p, label, i=True); p.add_run(' '); render_runs(p, runs_)
 
+CAPTION_LAYOUT = os.environ.get('CAPTION_LAYOUT', 'igi')   # 'igi' = single line 'Figure 1. Title' (IGI image guide); 'apa' = number line + title line
 def add_caption(kind, num, runs_):
-    p = new_p('Table Caption' if kind == 'Table' else 'Figure Caption')
+    st = 'Table Caption' if kind == 'Table' else 'Figure Caption'
+    if CAPTION_LAYOUT == 'apa':
+        p = new_p(st); add_text(p, f'{kind} {num}', b=True); p.paragraph_format.keep_with_next = True
+        p = new_p(st); render_runs(p, runs_, base={'i': True})
+        return p
+    p = new_p(st)
     add_text(p, f'{kind} {num}.', b=True); p.add_run(' '); render_runs(p, runs_, base={'i': True})
     return p
 
@@ -413,7 +459,7 @@ for bi, b in enumerate(ir['blocks']):
             p.paragraph_format.keep_with_next = True
             add_note(b['note'])
     elif t == 'bibliography':
-        p = new_p('Heading 1'); p.add_run('References')
+        p = new_p('Heading 1'); p.add_run('References'); p.paragraph_format.page_break_before = True   # Campaign 2: APA — References start on a new page
         for e in cr['refs']:
             p = new_p('Reference')
             for r in e['runs']: add_text(p, r['text'], i=r['i'])

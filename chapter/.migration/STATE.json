@@ -75,6 +75,66 @@
    "task": "ai_disclosure_removed_on_instruction",
    "at": "16:56:53",
    "note": "pass7 sha 65b747a4\u2026"
+  },
+  {
+   "task": "C2_apa_evidence",
+   "at": "17:09:11",
+   "note": "notes 12pt double; IGI single-line caption override (pending live confirm by agent)"
+  },
+  {
+   "task": "C2_build_a",
+   "at": "17:09:41",
+   "note": "build_docx.py patched (bar delimiters, caption/note spacing, section ref, refs page break); candidate campaign2/staging/c2a.docx"
+  },
+  {
+   "task": "C2_publisher_agent",
+   "at": "17:11:24",
+   "note": "publisher_recheck_agent.md: single-line captions IGI; no refs-new-page rule; no note rule; no ref cap"
+  },
+  {
+   "task": "C2_tiff_gray_verified",
+   "at": "17:12:10",
+   "note": "9 TIFF 3960px 600dpi RGB LZW, pixel-identical to embedded PNG, vector sources, gray composites viewed"
+  },
+  {
+   "task": "C2_pass1_visual_a_b_c",
+   "at": "17:14:34",
+   "note": "defects: Table6 note split p34/35 (minor); frmy is source family name (not defect). trying keep_lines notes + float retune"
+  },
+  {
+   "task": "C2_build_c",
+   "at": "17:15:09",
+   "note": "c2c.docx: keep_lines notes, float defer retuned (Table 6:1, Figure 7:3); baseline float_defer saved"
+  },
+  {
+   "task": "C2_candidate_c2d",
+   "at": "17:17:03",
+   "note": "c2d.docx sha 2eceeee1.. audits g1/g3g4/integrity/refs ok; Word 60pp, LO rendered; pass2 (LO) + pass3 (Word) pending"
+  },
+  {
+   "task": "C2_compliance_1_2",
+   "at": "17:18:02",
+   "note": "audit1 on c2a, audit2 on c2d (compliance_report_c2.py)"
+  },
+  {
+   "task": "C2_pass2_visual",
+   "at": "17:18:33",
+   "note": "LO full: no ship-blockers; minor: table note flush to bottom rule -> note before=6pt (c2e)"
+  },
+  {
+   "task": "C2_candidate_c2e",
+   "at": "17:19:40",
+   "note": "c2e sha f0f3e254: note before=6pt; audits clean; awaiting pass3 + compliance3"
+  },
+  {
+   "task": "C2_candidate_c2g",
+   "at": "17:40:47",
+   "note": "table padding 45/100, cmidrule trim, natural col width +0.24; c2g sha f..; needs final visual pass 4 + deliver"
+  },
+  {
+   "task": "C2_POLISH_DELIVERED",
+   "at": "17:46:24",
+   "note": "delivered c2h sha 311305932cf659e8fcd4c45a33e3683bd7fcec4a59edaca733d07aa2e4116992 (table polish); no commit"
   }
  ],
  "pending": [
@@ -92,5 +152,10 @@
  "blockers": [],
  "hashes": {},
  "log": [],
- "updated": "2026-12-12T16:56:53"
+ "updated": "2026-12-12T17:46:24",
+ "campaign2": {
+  "phase": "C2_COMPLETE",
+  "delivered_sha": "f0f3e254dd8441f95ce8feb28cfc1c43a44d6e05d40022149af469a86a37cfb1",
+  "report": "campaign2/CAMPAIGN2_REPORT.md"
+ }
 }
