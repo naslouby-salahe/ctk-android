@@ -1,0 +1,257 @@
+
+ Call for Chapters: Advances in Mobile Application Privacy and Security | IGI Global Scientific Publishing
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Explore Our Content
+ Books [/books/]
+ e-Book Collections [/e-resources/e-collections/e-book-collection/]
+ Open Access Journals [/journals/]
+ OnDemand [/e-resources/ondemand/]
+ Who We Serve
+ Libraries [/librarians/]
+ Researchers & Faculty [/researchers/]
+ Healthcare & Medical [/e-resources/clinical/]
+ Corporate & Government [/e-resources/business-medical-solutions/]
+ AI & Data Driven Organizations [/e-resources/xml-for-artificial-intelligence/]
+ Resources
+ Sign-Up [/newsletters/]
+ Newsroom [/newsroom/]
+ Catalogs [/catalogs/]
+ Title List Downloads [/distributors/books/title-list/]
+ Distribution Partners [/distributors/]
+ Webinars [/symposium/]
+ Whitepapers [/newsroom/white-paper?s=true/]
+ About Us [/about/]
+ Publish With Us [/publish/]
+ Publish with IGI Global Scientific Publishing
+ IGI Global Scientific Publishing Accomplishments [/publish/company-overview/]
+ Submitting a Project Proposal [/publish/submit-a-proposal/]
+ Peer Review Process [/publish/peer-review-process/]
+ Marketing and Distribution [/publish/marketing-distribution/]
+ Publishing Resources
+ eEditorial DiscoveryÂ® System [/submission/]
+ Open Access Publishing [/publish/contributor-resources/open-access/]
+ Open Access Funding Resources [/open-access-publishing/funding-resources/]
+ Ethics and Malpractice [/policies/ethics-and-malpractice/]
+ COPE Membership [/about/memberships/cope/]
+ Fair Use Policy [/policies/content-reuse/]
+ ORCID Integration [/orcid/]
+ Research Areas of Interest [/publish/research-areas/]
+ Submit a Project Proposal [/publish/submit-a-proposal/]
+ Call for Papers [/publish/call-for-papers/]
+ Abstracting and Indexing [/publish/contributor-resources/abstracting-and-indexing/]
+ Awards [/about/awards/]
+ Research Partnerships [/publish/partnerships/]
+ FAQ [/publish/faq/]
+ Contact Development Team [/publish/contact/]
+ Publishing Opportunities
+ Sign up to receive notifications on future publishing opportunities!
+ First name*:
+ *
+ Last name*:
+ *
+ E-mail*:
+ *
+ Job title:
+ University:
+ Department:
+ Research interests*:
+ *
+ Submit 
+ [javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions("ctl00$ctl00$cphMain$cphAside$ucPublish$btnSubmit", "", true, "PublishingOpportunities", "", false, true))]
+ Shortly You Will Be Redirected to Our Partner eContent Pro's Website
+ IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in English language copy editing. eContent Pro is 
+ pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 25% discount (automatically applied at checkout) on these services.
+ Learn More and Upload Your Manuscript
+ [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/editorial-services]
+ Call for Chapters: Advances in Mobile Application Privacy and Security
+ Propose a Chapter 
+ [/publish/call-for-papers/submit/10325]
+ Editors
+ Mohamed LACHGAR, Cadi Ayyad University, MoroccoOmar Achbarou, Cadi Ayyad University, Morocco
+ Call for Chapters
+ Proposals Submission Deadline: October 24, 2026
+ Full Chapters Due: January 16, 2027
+ Submission Date: January 16, 2027
+ Introduction
+ Mobile applications are now an essential part of daily life and support important services in banking, healthcare, education, transportation, e-government, commerce, social networking, and the Internet of Things. As mobile apps become more connected to cloud services, artificial intelligence, third-party SDKs, external APIs, and smart devices, they also face a growing number of security and privacy risks. These applications often handle sensitive information such as passwords, financial data, health records, biometric information, location data, and personal behavior. Weak authentication, insecure storage, vulnerable libraries, excessive permissions, unsafe communication, and privacy-invasive components can therefore create serious risks for users and organizations. Artificial intelligence is also changing the way mobile security is studied and managed. Machine learning, deep learning, large language models, and generative AI are being used for malware detection, vulnerability discovery, code analysis, privacy assessment, and automated security testing. At the same time, AI-enabled mobile applications introduce new challenges, including data leakage, insecure model integration, prompt-based attacks, and unsafe generated code. Advances in Mobile Application Privacy and Security will bring together recent research on secure mobile software engineering, privacy protection, vulnerability assessment, intelligent security analysis, software supply-chain security, and Mobile DevSecOps. The book will include theoretical studies, practical frameworks, tools, datasets, benchmarks, and real-world case studies covering Android, iOS, cross-platform, and emerging mobile ecosystems.
+ Objective
+ The main objective of this book is to provide an up-to-date research reference on mobile application security and privacy across the software lifecycle. It will explore current approaches to secure application design, vulnerability detection, privacy protection, runtime analysis, malware detection, risk assessment, and continuous security testing. Special attention will be given to the growing use of artificial intelligence, machine learning, generative AI, and large language models to improve and automate mobile security analysis. The book also aims to connect academic research with practical mobile security challenges by presenting validated methods, reproducible studies, frameworks, datasets, benchmarks, and real-world applications. By bringing together secure software engineering, privacy engineering, artificial intelligence, software supply-chain security, and DevSecOps, the book will highlight current challenges, present recent advances, and explore new research directions for developing secure, privacy-aware, resilient, and trustworthy mobile applications.
+ Target Audience
+ This book is intended for researchers, academics, PhD students, graduate students, and professionals working in mobile security, cybersecurity, software engineering, privacy, and artificial intelligence. It will also be useful for Android and iOS security researchers, mobile developers, penetration testers, malware analysts, DevSecOps engineers, privacy specialists, and security professionals involved in vulnerability assessment and secure application development. The book will be especially relevant to readers interested in practical and research-oriented approaches to protecting mobile applications, including secure coding, privacy protection, malware detection, automated security testing, AI-assisted analysis, and software supply-chain security. It may also serve as a reference for advanced university courses, doctoral research, cybersecurity laboratories, and professional training programs.
+ Recommended Topics
+ Recommended topics include, but are not limited to, the following:
+Android application security
+iOS application security
+Cross-platform and hybrid mobile application security
+Secure mobile software engineering
+Security-by-design and privacy-by-design
+Mobile application threat modeling
+Mobile vulnerability assessment
+Static application security testing
+Dynamic application security testing
+Hybrid and runtime security analysis
+Automated mobile security testing
+Mobile application penetration testing
+Mobile application reverse engineering
+Binary and bytecode analysis
+Runtime instrumentation and hooking
+Code obfuscation and anti-tampering techniques
+Root and jailbreak detection
+Mobile malware detection and classification
+Behavioral mobile malware analysis
+Machine learning and deep learning for mobile security
+Explainable AI for mobile security
+Generative AI for mobile application security
+Large language models for vulnerability detection and secure code analysis
+AI-assisted and agent-based mobile security testing
+Security and privacy of AI-enabled mobile applications
+Mobile application privacy analysis
+Privacy leak and sensitive-data exposure detection
+Information-flow and taint analysis
+Permission analysis and permission misuse
+Mobile tracking, fingerprinting, and user profiling
+Third-party SDK security and privacy
+Privacy-preserving mobile computing
+Federated learning security and privacy
+On-device AI security
+Secure mobile data storage
+Cryptography and mobile key management
+Authentication, authorization, and identity management
+Biometric authentication security
+Mobile API security
+OAuth, OpenID Connect, and token security
+REST, GraphQL, and gRPC security for mobile applications
+TLS/HTTPS security and certificate pinning
+Cloud-connected mobile application security
+Mobile and IoT security
+Mobile payment and fintech application security
+Mobile healthcare application security
+Secure software supply chains for mobile applications
+Third-party dependency and library security
+Software composition analysis
+Software Bill of Materials for mobile applications
+Mobile DevSecOps
+Security integration into mobile CI/CD pipelines
+Continuous mobile application security testing
+Security automation and orchestration
+Vulnerability scoring and intelligent risk prioritization
+Mobile security metrics and benchmarking
+Mobile security datasets and benchmarks
+Comparative studies of mobile security tools
+Empirical studies of mobile vulnerabilities
+Large-scale mobile application security studies
+OWASP mobile security standards and practices
+Mobile application privacy and regulatory compliance
+Novel frameworks and open-source mobile security tools
+Security of emerging mobile technologies
+Reproducible research in mobile application security
+Emerging threats and future directions in mobile privacy and security
+ Submission Procedure
+ Researchers and practitioners are invited to submit on or before October 24, 2026, 
+ a chapter proposal of 1,000 to 2,000 words clearly explaining the mission and concerns of his or her proposed chapter. Authors will be notified by 
+ November 7, 2026 about the status of their proposals and sent chapter guidelines.Full chapters 
+ of a minimum of 10,000 words (word count includes references and related readings) 
+ are expected to be submitted by January 16, 2027, and all interested authors must consult the 
+ guidelines for manuscript submissions at 
+ https://www.igi-global.com/publish/contributor-resources/before-you-write/
+ [https://igi-global.com/publish/contributor-resources/before-you-write/] prior to submission. All submitted chapters will be reviewed on a double-anonymized review basis. Contributors may also be requested to serve as reviewers for this project.
+ Note: There are no submission or acceptance fees for manuscripts submitted to this book publication, Advances in Mobile Application Privacy and Security. All manuscripts are accepted based on a double-anonymized peer 
+ review editorial process.
+ All proposals should be submitted through the eEditorial DiscoveryÂ® online submission manager.
+ Publisher
+ This book is scheduled to be published by IGI Global Scientific Publishing, an international academic publisher of the 
+ "Information Science Reference", "Medical Information Science Reference", "Business Science Reference", and "Engineering Science Reference" 
+ imprints. IGI Global Scientific Publishing specializes in publishing reference books, scholarly journals, and electronic databases 
+ featuring academic research on a variety of innovative topic areas including, but not limited to, education, social science, medicine and healthcare, 
+ business and management, information science and technology, engineering, public administration, library and information science, media and 
+ communication studies, and environmental science. For additional information regarding the publisher, please visit 
+ https://www.igi-global.com [https://www.igi-global.com]. This publication is anticipated to be released in 2027.
+ Indexing Information for Prospective Authors 
+ IGI Global Scientific Publishing meets the criteria for inclusion in major indexing services such as Scopus; however, it is important to note that all indexing decisions are made independently by these services. IGI Global Scientific Publishing books are selectively indexed by the indexing organization after publication. Indexing cannot be guaranteed for any book prior to publication, and the indexing organization has complete control over the final selection and timeline.
+ Important Dates
+ October 24, 2026: Proposal Submission Deadline
+ November 7, 2026: Notification of Acceptance
+ January 16, 2027: Full Chapter Submission
+ February 27, 2027: Review Results Returned
+ March 27, 2027: Final Acceptance Notification
+ April 3, 2027: Final Chapter Submission
+ Inquiries
+ Mohamed LACHGARCadi Ayyad Universitym.lachgar@uca.ac.maOmar AchbarouCadi Ayyad Universityo.achbarou@uca.ac.ma
+ Classifications
+ Computer Science and Information Technology; Security and Forensics
+ Propose a Chapter 
+ [/publish/call-for-papers/submit/10325]
+ Back to Call for Papers List [/publish/call-for-papers/]
+ Learn More
+ About IGI Global Scientific Publishing [/about/]
+ |
+ Partnerships & COPE Membership [/about/media/#partners]
+ |
+ Contact Us [/contact/]
+ |
+ Job Opportunities [/about/staff/job-opportunities/]
+ |
+ FAQ [/faq/]
+ |
+ Management Team [/about/media/#leadership]
+ Resources For
+ Librarians [/librarians/]
+ |
+ Authors/Editors [/publish/]
+ |
+ Distributors [/distributors/]
+ |
+ Instructors [/course-adoption/]
+ |
+ Translators [/about/rights-permissions/translation-rights/]
+ Media Center
+ Webinars [/symposium/]
+ |
+ Blogs [/newsroom/]
+ |
+ Catalogs [/catalogs/]
+ |
+ Newsletters [/newsletters/]
+ Policies
+ Privacy Policy [/about/rights-permissions/privacy-policy/]
+ |
+ Cookie & Tracking Notice [/cookies-agreement/]
+ |
+ Fair Use Policy [/about/rights-permissions/content-reuse/]
+ |
+ Accessibility [/accessibility/]
+ |
+ Ethics and Malpractice [/about/rights-permissions/ethics-malpractice/]
+ |
+ Rights & Permissions [/about/rights-permissions/]
+ Locations
+ Americas
+ 701 E. Chocolate Avenue, Hershey, PA 17033, USA (Headquarters)
+ 250 Broadway, Suite 620, New York, NY 10007, USA
+ Europe
+ 123 Pall Mall, London, England, SW1Y 5EA, UK
+ China
+ 212 Zhongguojin, Lvdizhongxin, Wangjing, Chaoyang District, Beijing 100102, P.R. China
+ Copyright © 1988-2026, IGI Global Scientific Publishing - All Rights Reserved
+ Select Currency
+ United States Dollars
+ Australian Dollars
+ Canadian Dollars
+ Euro
+ Pound Sterling
+ 

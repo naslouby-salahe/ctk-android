@@ -1,0 +1,96 @@
+{
+ "phase": "COMPLETE",
+ "completed": [
+  {
+   "task": "A_publisher_research",
+   "at": "15:35:10",
+   "note": "sources saved in .migration/sources"
+  },
+  {
+   "task": "source_manifest",
+   "at": "15:35:10",
+   "note": "SOURCE_MANIFEST.json created, 510 files; main.pdf == rebuilt PDF text (33pp)"
+  },
+  {
+   "task": "B_ir_and_cites",
+   "at": "15:38:33",
+   "note": "ir.json (182 blocks), cites_rendered.json via biblatex-apa (50 cites, 31 refs)"
+  },
+  {
+   "task": "C_build_v1",
+   "at": "15:41:09",
+   "note": "staging/v1.docx built"
+  },
+  {
+   "task": "C_build_candidate_pass1",
+   "at": "15:48:36",
+   "note": "staging/pass1.docx + Word render"
+  },
+  {
+   "task": "G_audits_scripts_written(g1,g2,g3g4,refs,compliance,integrity)",
+   "at": "16:05:08",
+   "note": "run on pass1/pass2: zero unexplained diffs after texttt fix"
+  },
+  {
+   "task": "C_build_candidate_pass3",
+   "at": "16:09:38",
+   "note": "tables widths, text-math, float tuning; staging/pass3.docx"
+  },
+  {
+   "task": "I_compliance_audit1_and_2_generated",
+   "at": "16:11:22",
+   "note": "evidence/compliance_audit1.md (pass1), compliance_audit2.md (pass3)"
+  },
+  {
+   "task": "H_visual_pass1_complete",
+   "at": "16:11:22",
+   "note": "evidence/visual_pass1_a.md, _b.md; defects fixed -> pass3"
+  },
+  {
+   "task": "pass5_final_candidate",
+   "at": "16:15:42",
+   "note": "sha 6fcaeaf3\u2026; audits g1-g4 integrity clean; visual 2 triaged"
+  },
+  {
+   "task": "CONTENT_FIDELITY_REPORT_written",
+   "at": "16:17:01",
+   "note": ""
+  },
+  {
+   "task": "H_visual_audit3_complete",
+   "at": "16:17:24",
+   "note": "visual_pass3_a/b: no ship-blocking defects"
+  },
+  {
+   "task": "I_compliance_checklist_written",
+   "at": "16:26:53",
+   "note": ""
+  },
+  {
+   "task": "J_delivered_and_verified",
+   "at": "16:30:19",
+   "note": "chapter/CTK-Android_Chapter.docx sha 5682f987088a25adab6eb8a43cafe00b8022d4321a70b2af9686d7d6fb4df27e"
+  },
+  {
+   "task": "ai_disclosure_removed_on_instruction",
+   "at": "16:56:53",
+   "note": "pass7 sha 65b747a4\u2026"
+  }
+ ],
+ "pending": [
+  "B_baseline",
+  "C_build",
+  "D_format",
+  "E_figs_tables_eq",
+  "F_refs",
+  "G_fidelity",
+  "H_visual",
+  "I_compliance",
+  "J_integrity",
+  "final_report"
+ ],
+ "blockers": [],
+ "hashes": {},
+ "log": [],
+ "updated": "2026-12-12T16:56:53"
+}

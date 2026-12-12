@@ -1,0 +1,325 @@
+{
+ "sha256": "5682f987088a25adab6eb8a43cafe00b8022d4321a70b2af9686d7d6fb4df27e",
+ "title": {
+  "text": "Complementary Threat Knowledge in Federated Android Malware Detection",
+  "chars": 69,
+  "subtitle": "A Controlled-Exposure Study",
+  "subtitle_chars": 27,
+  "title_case_issues": [],
+  "subtitle_case_issues": []
+ },
+ "abstract": {
+  "words": 125,
+  "first_person_tokens": []
+ },
+ "headings": {
+  "h1": [
+   "Abstract",
+   "Introduction",
+   "Background and Related Work",
+   "Complementary Threat Knowledge Framework",
+   "Datasets and Controlled-Exposure Study Design",
+   "Learning and Evaluation Protocol",
+   "Experimental Results",
+   "Discussion and Practical Implications",
+   "Threats to Validity",
+   "Future Research Directions",
+   "Conclusion",
+   "AI Assistance Disclosure",
+   "References",
+   "Key Terms and Definitions"
+  ],
+  "h2": [
+   "Research Questions",
+   "Contributions and Chapter Organization",
+   "Android Representations, Labels, and Evaluation",
+   "Federated Learning Under Uneven Threat Coverage",
+   "Comparing Exposure Designs",
+   "Targets, Peers, and Exposure Conditions",
+   "Recall Contrasts",
+   "Corpus and Client Construction",
+   "Identity Groups, Partitions, and Target Eligibility",
+   "Training Samples and Design Extensions",
+   "Chronological Evaluation",
+   "Learners and Training Schedule",
+   "Thresholds and Evaluation Populations",
+   "Paired Inference and Evidence Status",
+   "Reproducibility",
+   "Primary Decomposition and Natural Scarcity",
+   "Attribution, Replacement, and Calibration",
+   "Learning Strategies and Competing Detection Objectives",
+   "Client and Family Heterogeneity",
+   "Exact Peer Exposure Dose",
+   "Sensitivity to Feature Representation",
+   "Chronological Evaluation",
+   "Robustness Across Study Conditions",
+   "Interpreting Evidence of Family-Specific Benefit",
+   "Choosing Operating Outcomes for Clients",
+   "Using the Framework Under Drift",
+   "Construct and Internal Validity",
+   "Statistical and Temporal Validity",
+   "External and Operational Validity"
+  ],
+  "title_case_issues": {}
+ },
+ "word_counts": {
+  "whole_document_python": 15769,
+  "references_section": 937,
+  "key_terms_section": 326,
+  "abstract": 125,
+  "table_cell_words(included in whole)": 653,
+  "ig_minimum_with_references_and_related_readings": 10000
+ },
+ "key_terms": {
+  "count": 11,
+  "minimum": 7
+ },
+ "numbering": {
+  "tables": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "figures": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "tables_sequential": true,
+  "figures_sequential": true
+ },
+ "callouts": {
+  "Table 1": 1,
+  "Table 2": 1,
+  "Table 3": 1,
+  "Table 4": 1,
+  "Table 5": 1,
+  "Table 6": 2,
+  "Table 7": 1,
+  "Table 8": 1,
+  "Figure 1": 1,
+  "Figure 2": 1,
+  "Figure 3": 1,
+  "Figure 4": 1,
+  "Figure 5": 1,
+  "Figure 6": 1,
+  "Figure 7": 1,
+  "Figure 8": 1,
+  "Figure 9": 1
+ },
+ "directional_phrases": [],
+ "colour_words_in_captions_notes": [
+  "shaded"
+ ],
+ "first_person_in_body": [],
+ "layout": {
+  "page_in": [
+   8.5,
+   11.0
+  ],
+  "margins_in": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "styles": {
+  "Normal": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": null,
+   "italic": null,
+   "line_spacing": 2.0,
+   "first_indent_in": 0.5,
+   "align": "LEFT (0)"
+  },
+  "Heading 1": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": true,
+   "italic": null,
+   "line_spacing": 2.0,
+   "first_indent_in": 0.0,
+   "align": "CENTER (1)"
+  },
+  "Heading 2": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": true,
+   "italic": null,
+   "line_spacing": 2.0,
+   "first_indent_in": 0.0,
+   "align": "LEFT (0)"
+  },
+  "Heading 3": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": true,
+   "italic": true,
+   "line_spacing": 2.0,
+   "first_indent_in": 0.0,
+   "align": "LEFT (0)"
+  },
+  "Title": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": true,
+   "italic": null,
+   "line_spacing": 2.0,
+   "first_indent_in": 0.0,
+   "align": "CENTER (1)"
+  },
+  "Reference": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": null,
+   "italic": null,
+   "line_spacing": 2.0,
+   "first_indent_in": -0.5,
+   "align": "LEFT (0)"
+  },
+  "Table Caption": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": null,
+   "italic": null,
+   "line_spacing": 1.0,
+   "first_indent_in": 0.0,
+   "align": "LEFT (0)"
+  },
+  "Figure Caption": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": null,
+   "italic": null,
+   "line_spacing": 1.0,
+   "first_indent_in": 0.0,
+   "align": "LEFT (0)"
+  },
+  "Table Text": {
+   "font": "Times New Roman",
+   "size": 10.0,
+   "bold": null,
+   "italic": null,
+   "line_spacing": 1.0,
+   "first_indent_in": 0.0,
+   "align": "LEFT (0)"
+  },
+  "Table Note": {
+   "font": "Times New Roman",
+   "size": 10.0,
+   "bold": null,
+   "italic": null,
+   "line_spacing": 1.0,
+   "first_indent_in": 0.0,
+   "align": "LEFT (0)"
+  },
+  "Equation": {
+   "font": "Times New Roman",
+   "size": 12.0,
+   "bold": null,
+   "italic": null,
+   "line_spacing": 1.0,
+   "first_indent_in": 0.0,
+   "align": "LEFT (0)"
+  }
+ },
+ "docx_images_inches": [
+  [
+   6.5,
+   3.939
+  ],
+  [
+   6.5,
+   3.447
+  ],
+  [
+   6.5,
+   3.447
+  ],
+  [
+   6.5,
+   2.364
+  ],
+  [
+   6.5,
+   3.004
+  ],
+  [
+   6.5,
+   2.462
+  ],
+  [
+   6.5,
+   3.348
+  ],
+  [
+   6.5,
+   2.856
+  ],
+  [
+   6.5,
+   3.693
+  ]
+ ],
+ "equations": {
+  "display_paragraphs": 4,
+  "omml_objects": 13,
+  "images_used_for_equations": false
+ },
+ "hidden_artifacts": {
+  "<w:ins ": 0,
+  "<w:del ": 0,
+  "<w:commentRangeStart": 0,
+  "<w:vanish": 0,
+  "<w:fldSimple": 0,
+  "<w:footnoteReference": 0,
+  "<w:bookmarkStart": 0
+ },
+ "metadata": {
+  "creator_empty": true,
+  "lastModifiedBy_empty": true,
+  "parts": [
+   "[Content_Types].xml",
+   "_rels/.rels",
+   "docProps/app.xml",
+   "docProps/core.xml",
+   "word/_rels/document.xml.rels",
+   "word/document.xml",
+   "word/fontTable.xml",
+   "word/header1.xml",
+   "word/media/image1.png",
+   "word/media/image2.png",
+   "word/media/image3.png",
+   "word/media/image4.png",
+   "word/media/image5.png",
+   "word/media/image6.png",
+   "word/media/image7.png",
+   "word/media/image8.png",
+   "word/media/image9.png",
+   "word/numbering.xml",
+   "word/settings.xml",
+   "word/styles.xml",
+   "word/theme/theme1.xml",
+   "word/webSettings.xml"
+  ]
+ },
+ "identifying_text_paragraphs": [
+  "Salaheddine Naslouby1    Mohamed Lachgar2    Hamid Hrimech1",
+  "1 LAMSAD Laboratory, National School of Applied Sciences,Hassan First University, Berrechi",
+  "2 L2IS Laboratory, Higher Normal School,Cadi Ayyad University, Marrakech, Morocco",
+  "Code is available from https://github.com/naslouby-salahe/ctk-android, and relevant output"
+ ]
+}

@@ -1,0 +1,299 @@
+
+ Before You Write | IGI Global Scientific Publishing
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Explore Our Content
+ Books [/books/]
+ e-Book Collections [/e-resources/e-collections/e-book-collection/]
+ Open Access Journals [/journals/]
+ OnDemand [/e-resources/ondemand/]
+ Who We Serve
+ Libraries [/librarians/]
+ Researchers & Faculty [/researchers/]
+ Healthcare & Medical [/e-resources/clinical/]
+ Corporate & Government [/e-resources/business-medical-solutions/]
+ AI & Data Driven Organizations [/e-resources/xml-for-artificial-intelligence/]
+ Resources
+ Sign-Up [/newsletters/]
+ Newsroom [/newsroom/]
+ Catalogs [/catalogs/]
+ Title List Downloads [/distributors/books/title-list/]
+ Distribution Partners [/distributors/]
+ Webinars [/symposium/]
+ Whitepapers [/newsroom/white-paper?s=true/]
+ About Us [/about/]
+ Publish With Us [/publish/]
+ Home [/] > Publish [/publish/] > Contributor Resources [/publish/contributor-resources/] > Before You Write [/publish/contributor-resources/before-you-write/]
+ Before You Write
+ Publish with IGI Global Scientific Publishing
+ IGI Global Scientific Publishing Accomplishments [/publish/company-overview/]
+ Submitting a Project Proposal [/publish/submit-a-proposal/]
+ Peer Review Process [/publish/peer-review-process/]
+ Marketing and Distribution [/publish/marketing-distribution/]
+ Publishing Resources
+ eEditorial DiscoveryÂ® System [/submission/]
+ Open Access Publishing [/publish/contributor-resources/open-access/]
+ Open Access Funding Resources [/open-access-publishing/funding-resources/]
+ Ethics and Malpractice [/policies/ethics-and-malpractice/]
+ COPE Membership [/about/memberships/cope/]
+ Fair Use Policy [/policies/content-reuse/]
+ ORCID Integration [/orcid/]
+ Research Areas of Interest [/publish/research-areas/]
+ Submit a Project Proposal [/publish/submit-a-proposal/]
+ Call for Papers [/publish/call-for-papers/]
+ Abstracting and Indexing [/publish/contributor-resources/abstracting-and-indexing/]
+ Awards [/about/awards/]
+ Research Partnerships [/publish/partnerships/]
+ FAQ [/publish/faq/]
+ Contact Development Team [/publish/contact/]
+ Publishing Opportunities
+ Sign up to receive notifications on future publishing opportunities!
+ First name*:
+ *
+ Last name*:
+ *
+ E-mail*:
+ *
+ Job title:
+ University:
+ Department:
+ Research interests*:
+ *
+ Submit 
+ [javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions("ctl00$ctl00$cphMain$cphAside$ucPublish$btnSubmit", "", true, "PublishingOpportunities", "", false, true))]
+ Shortly You Will Be Redirected to Our Partner eContent Pro's Website
+ IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in English language copy editing. eContent Pro is 
+ pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 25% discount (automatically applied at checkout) on these services.
+ Learn More and Upload Your Manuscript
+ [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/editorial-services]
+ Download Word Doc
+ [javascript:__doPostBack('ctl00$ctl00$cphMain$cphSection$ucHtmlToPdf$lnkDownload','')]
+ Receive one-time update if document changes:
+ Before You Write
+ Details and Guidelines for Manuscript Submissions
+Please carefully follow the guidelines below as you write. Any manuscripts not meeting these guidelines will be returned to the author(s) for correction, which can cause significant delays in the publication of your work.
+ Required Word CountsEnsuring Research Integrity
+ Books
+ Manuscript Checklist
+ What IGI Global Scientific Publishing Does Not Accept
+ Encyclopedias
+ Manuscript Checklist
+ What IGI Global Scientific Publishing Does Not Accept
+ Journals
+ Manuscript Checklist
+ What IGI Global Scientific Publishing Does Not Accept
+TopRequired Word Counts
+Please ensure that your manuscript follows the word count requirements specific to your publication format: 
+ Minimum 8,000 words (Book chapter)
+ Minimum 7,000 words (Encyclopedia article)
+ Minimum 5,000 words (Journal article)
+TopEnsuring Research IntegrityÂ It is imperative that you follow the best ethical standards for your research and writing. IGI Global Scientific Publishing follows best ethical practices as laid out by the Committee on Publication Ethics (COPE), Retraction Watch, NISO, prominent indices including Web of the Science and Scopus, and other ethical organizations. As such, IGI Global Scientific Publishing conducts a final integrity review of each manuscript prior to publication. Should the manuscript be found to violate any ethical policies, it will be rejected.To avoid being rejected for an ethical violation, please ensure you avoid these common mistakes (for a full list of policies please view our Book Editorial Policy Here [https://www.igi-global.com/publish/contributor-resources/book-editorial-policy/]and our Journal Editorial Policy Here [https://www.igi-global.com/publish/contributor-resources/open-access-journal-editorial-policy/]):Â Plagiarism:Â Plagiarism is the intentional or unintentional use of another sourceâs intellectual property, and verbatim or paraphrased words without proper attribution to the original source. This means that text that is verbatim or poorly paraphrased from another source without citation cannot be accepted. Plagiarized manuscripts will be rejected.Self-Plagiarism is reusing work that the author already published previously including copying or paraphrasing large passages from their previous work without proper attribution to the original source. Work submitted for publication must show significant advances in the research conducted and should appropriately quote, cite, and attribute the earlier work for any prior research mentioned. The failure to disclose previously published work upon which the current work is based constitutes plagiarism, resulting in the manuscriptâs rejection.Â Â Originality Issues:Originality concerns arise when verbatim or poorly paraphrased text from another source, with citation, is used in abundance, leading to a manuscript that is essentially a rehash of otherâs ideas and theories, and questioning whether there is any original thought or added value the chapter provides to the already published literature in the field. Should the manuscript not be able to be adequately revised to ensure new and original thought, it will result in rejection.Â Salami slicing is the practice of splitting up the findings of one large study into multiple papers, oftentimes to quickly inflate the authorâs amount of published works. These fragmented papers are reporting on the same research population, methods, and research question with different findings in each piece. To avoid facing rejection of multiple manuscripts, authors should submit the research as one comprehensive and valuable manuscript.Â Simultaneous Submission/Duplicate SubmissionÂ Simultaneous submission is work submitted to IGI Global Scientific Publishing for publication that is under review, has been previously published, or has been accepted for publication elsewhere in whole or in part. Book chapters and journal articles may only be in active submission with one source (i.e., book chapters may only be under review by one (1) book at a time). This includes submissions within IGI Global Scientific Publishing publications and across other publisher publications. Manuscripts found to be simultaneously submitted will be rejected.AI Generated WorkÂ AI Assistance is the use of AI tools to assist authorsâ writing processes. IGI Global Scientific Publishing allows authors to use AI tools to support the analysis of data during the research process and improve the readability of the paper. Authors using AI to assist with these processes must provide an AI disclosure statement above the Reference section. Disclosures should state the AI tool used and how it was used. Authors may use the beta version of the GAIDet Declaration Generator [https://panbibliotekar.github.io/gaidet-declaration/index.html] to help form disclosure statements.AI Generation is the use of AI to fully generate manuscripts, figures, entire literature reviews, etc. Such work is not accepted by IGI Global Scientific Publishing and will lead to rejection.Â Reference Issues:Â Unverifiable References are references that cannot be proven to exist, oftentimes because they have been hallucinated or are comprised of so many inaccuracies that itâs impossible to find the source. Manuscripts that contain references that are unverifiable pollute the scholarly record with faux sources and cannot be published. Please do not use AI to assist with generating, formatting, adding, replacing, etc. references as it does not do so properly and puts you at risk for manuscript rejection. If using reference software, check each reference prior to submission to ensure no inaccuracies have been introduced.Â Irrelevant References are citations/references that do not align with the topic of the manuscript they are being used within, leading to questions on why they were included and what value/purpose they provide to the research.Citation Manipulation consists of an author intentionally adding citations to artificially inflate citation counts or impact factors for personal gain. IGI Global Scientific Publishing does not require authors to include citations to the publisherâs previous works or past research published by the editor of the book. Authors are not banned from referencing previously published research from IGI Global Scientific Publishing publications or the editor(s) of the book past published work, however, the excessive use of citations from these sources with the intent to increase the likelihood that a chapter will be accepted is not condoned.Citation Rings are formed by multiple authors wherein they excessively cite each otherâs works in order to purposely inflate each otherâs citation counts. Excessive citation of other authors works, especially if those works are irrelevant to the topic of the chapter, will result in the rejection of the manuscript. Excessive Self-Citation is the act of an author citing their own previously published work excessively with the sole intent to boost the citations of those previously published manuscripts. While self-citation is acceptable, self-cited works should be limited to those that are of the most value to the current research. Excessive self-citation, especially if those works are irrelevant to the topic of the chapter, will result in the rejection of the manuscript.Books
+All manuscripts must
+ be in scope of the book
+ be submitted in MicrosoftÂ® Word
+ be typewritten in English
+TopManuscript Checklist
+ Originality of manuscripts. Only ORIGINAL submissions will be accepted for publication. Manuscripts may not have been previously published or be submitted for publication elsewhere. 
+ Revised manuscripts. IGI Global Scientific Publishing will not publish a manuscript that is a ârevisedâ version of a manuscript that you published elsewhere. In order to be considered original, a manuscript must be at least 80% new material with no more than 200 consecutive words (properly cited) repeated verbatim from any previously published work.
+ Copyright. For those already familiar with IGI Global Scientific Publishing's publication process, please note that PDF copyright agreements are no longer accepted. As part of the manuscript submission process, you and your authors will be asked to sign the Authorâs Warranty and Transfer of Copyright Agreement digitally.
+ Peer review. All submissions must undergo a double-anonymized review process before being accepted for publication. Authors of book chapters will be expected to serve as reviewers for 2-3 chapters. Authors have a vested interest in ensuring the quality of all chapters within the publication, as improving the quality of the publication as a whole will also improve the reception of their own work within it.
+ General formatting. Please format your chapter following APA 7th edition guidelines.
+ Titles. Titles may be no longer than 100 characters. Subtitles, if included, may be no longer than 50 characters.
+ Note that all titles must be entered in title case. To put a title in title case, the first letter of each word should be capitalized unless that word is a preposition (position words such as âby,â âto,â or âatâ), conjunction (connecting words such as âandâ or âbutâ), or article (âa,â âan,â or âtheâ) fewer than four letters long. The only exceptions to this rule are that the first and last words of the title or subtitle are always capitalized, even if they are articles, prepositions, or conjunctions.
+ Titles may not be written in all capital letters (e.g., "CHAPTER TITLE" is incorrect; "Chapter Title" is correct)
+ Abstract (Executive Summary for Casebooks). Every chapter should include an abstract of 100-150 words that provides the reader with an overview of the chapter. Please write abstracts in third person.
+ Headings. Please format all headings to match APA 7th edition guidelines (Example [https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_headings_and_seriation.html]).
+ Images. All submitted images must follow the requirements outlined in IGI Global Scientific Publishingâs Image Formatting Guidelines [https://www.igi-global.com/publish/contributor-resources/image-guide/ ]. Any figures that do not meet these minimum specifications will be returned to the author(s) for correction. All figures must be submitted as separate files in .tif format. Please also note that it is the author's responsibility to obtain permission to use any image currently under copyright by a third party. Please see the image guide for more information.
+ Figure Captions. All images included in the chapter manuscript are to be accompanied by captions. These captions should briefly explain the image, study, results, etc. Figures should be numbered sequentially throughout the manuscript. 
+ Figure Callouts. All images included in the chapter manuscript must be called out in the body of the chapter to guide the readers to look at the figures to better present the research. 
+ Tables. All tables included in any submitted research manuscript can remain in the document. 
+ Table Captions. All tables included in the chapter manuscript are to be accompanied by captions. These captions should briefly explain the study, results, etc. Tables should also be numbered sequentially throughout the manuscript. 
+ Table Callouts. All tables included in the chapter manuscript must be referenced in the body of the chapter. 
+ Equations. If a symbol or equation can by typed directly into Microsoft Word, please do so. Otherwise, we require using MathType to format all equations. Authors can download a free trial version of MathType here: https://www.wiris.com/en/mathtype/ [https://www.wiris.com/en/mathtype/].
+ APA citations. Please ensure that all information in your manuscript that is taken from another source is substantiated with an in-text reference citation. The publisher will return your submission to you for correction if you do not properly format your references. For more information and examples on APA citations, please see IGI Global Scientific Publishingâs APA Citation Guidelines [http://www.igi-global.com/publish/contributor-resources/apa-citation-guidelines].
+ Self citation. Researchers may need to cite their previously published works in order to communicate an idea effectively in their present manuscript. While IGI Global Scientific Publishing encourages the use of self citations in these cases, it is important that a higher diversity of other citations should accompany the self citations in the manuscript. Learn More [https://www.igi-global.com/publish/contributor-resources/open-access-journal-editorial-policy/].
+ Additional Reading (book chapters only). If relevant, please provide a list of no more than 10 related references in APA style.
+ Key Terms and Definitions (book chapters only). All book chapters must include a list of 7+ key terms and definitions following the references and additional reading lists. Definitions must be written in the chapter authorâs own words. Please include these at the end of the paper.
+ Teaching notes. If you are writing a case study, please provide supplemental teaching notes as a separate document from your manuscript. These notes will be provided to readers interested in adopting your work as course material. Case Support Material Guidelines [https://www.igi-global.com/publish/contributor-resources/case-support-material-guidelines/]
+ APA and IGI Global Scientific Publishing house style. Please be advised that while APA 7 is requested for our internal operations, the published document will be formatted in IGI Global Scientific Publishing's house style, which does not exactly match APA 7. See other IGI Global Scientific Publishing publications for examples of how the published article/chapter will appear.
+ Author Corrections. 
+ After the manuscript is arrived by the development editor, alterations beyond minor corrections (especially grammatical and punctuation changes) are not permitted.
+ Changes that involve only matters of style will not be carried out by the typesetter, as we have introduced IGI Global Scientific Publishingâs house style.
+ Substantial changes in content (new results, corrected values) are not allowed.
+ Revised proofs will not be sent to the author.
+Note: IGI Global Scientific Publishing requires that all book chapter manuscripts be professionally copy edited prior to final submission. Copy editing may be performed by any editorial services provider; however, IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in professional English language copy editing. High-quality copy editing not only ensures your manuscript meets all publisher guidelines and industry standards but also enhances its grammar and clarity, increasing its chances of being indexed in leading academic databases. eContent Pro is pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 15% discount on these services. Click here [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/copyediting] to learn more and upload your manuscript; the exclusive 15% discount will automatically apply at checkout.
+TopWhat IGI Global Scientific Publishing Does Not Accept
+ Simultaneous Submissions. No manuscript may be submitted to two or more IGI Global Scientific Publishing publications at the same time. However, a manuscript rejected from one book or journal may be resubmitted to a different book or journal.
+ Plagiarism. IGI Global Scientific Publishing takes concerns of plagiarism very seriously. All manuscripts are checked for plagiarized passages prior to being accepted for publication. Please ensure that all information taken from outside sources is properly cited and that all thoughts are composed in your own words. All instances of plagiarism will be immediately returned to the authors for correction and may be cause for removal of the manuscript from the publication. Learn more [https://www.igi-global.com/policies/ethics-and-malpractice/] about IGI Global Scientific Publishing' Statement on Ethical Publishing Practices.
+ LaTex. LaTex files are NOT accepted because they are not compatible with IGI Global Scientific Publishingâs typesetting program. As an alternative, we require that you use MathType (see the âEquationsâ section).
+**Please note that all book chapter manuscripts MUST be submitted through the eEditorial DiscoveryÂ® online submission management system. Manuscripts submitted outside of the system will not be considered for publication.**
+TopEncyclopedias
+All manuscripts must
+ be in scope of the book
+ be submitted in MicrosoftÂ® Word
+ be typewritten in English
+TopManuscript Checklist
+ Originality of manuscripts. Only ORIGINAL submissions will be accepted for publication. Manuscripts may not have been previously published or be submitted for publication elsewhere. 
+ Revised manuscripts. IGI Global Scientific Publishing will not publish a manuscript that is a ârevisedâ version of a manuscript that you published elsewhere. In order to be considered original, a manuscript must be at least 80% new material with no more than 200 consecutive words (properly cited) repeated verbatim from any previously published work.
+ Copyright. For those already familiar with IGI Global Scientific Publishing's publication process, please note that PDF copyright agreements are no longer accepted. As part of the manuscript submission process, you and your authors will be asked to sign the Authorâs Warranty and Transfer of Copyright Agreement digitally.
+ Peer review. All submissions must undergo a double-anonymized review process before being accepted for publication. Authors will be expected to serve as reviewers for 2-3 articles. Authors have a vested interest in ensuring the quality of all articles within the publication, as improving the quality of the publication as a whole will also improve the reception of their own work within it.
+ General formatting. Please format your article following APA 7th edition guidelines.
+ Titles. Titles may be no longer than 70 characters and may not include subtitles.
+ Note that all titles must be entered in title case. To put a title in title case, the first letter of each word should be capitalized unless that word is a preposition (position words such as âby,â âto,â or âatâ), conjunction (connecting words such as âandâ or âbutâ), or article (âa,â âan,â or âtheâ) fewer than four letters long. The only exceptions to this rule are that the first and last words of the title are always capitalized, even if they are articles, prepositions, or conjunctions.
+ Titles may not be written in all capital letters (e.g., "ARTICLE TITLE" is incorrect; "Article Title" is correct)
+ Abstract. Every article should include an abstract of 100-150 words that provides the reader with an overview of the article. Please write abstracts in third person. These will not appear in print but will appear on the webpage.
+ Headings. Please format all headings to match APA 7th edition guidelines (Example [https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_headings_and_seriation.html]). 
+ If you are submitting to the Encyclopedia of Information Science and Technology, please make sure your headings include:
+ Introduction 
+ Background 
+ Focus of the Article 
+ Solutions and Recommendations
+ Future Research Directions 
+ Conclusion 
+ References 
+ Additional Reading
+ Key Terms and Definitions 
+ Please see lines 13 and 14 for more information on "Additional Readings" and "Key Terms and Definitions."
+ Images. All submitted images must follow the requirements outlined in IGI Global Scientific Publishingâs Image Formatting Guidelines [https://www.igi-global.com/publish/contributor-resources/image-guide/ ]. Any figures that do not meet these minimum specifications will be returned to the author(s) for correction. All figures must be submitted as separate files in .tif format. Please also note that it is the author's responsibility to obtain permission to use any image currently under copyright by a third party. Please see the image guide for more information.
+ Figure Captions. All images included in the article manuscript are to be accompanied by captions. These captions should briefly explain the image, study, results, etc. Figures should be numbered sequentially throughout the manuscript.
+ Figure Callouts. All images included in the article manuscript must be called out in the body of the article to guide the readers to look at the figures to better present the research.
+ Tables. All tables included in any submitted research manuscript can remain in the document. 
+ Table Captions. All tables included in the article manuscript are to be accompanied by captions. These captions should briefly explain the study, results, etc. Tables should also be numbered sequentially throughout the manuscript. 
+ Table Callouts. All tables included in the article manuscript must be referenced in the body of the article. 
+ Equations. If a symbol or equation can by typed directly into Microsoft Word, please do so. Otherwise, we require using MathType to format all equations. Authors can download a free trial version of MathType here: https://www.wiris.com/en/mathtype/ [https://www.wiris.com/en/mathtype/].
+ APA citations. Please ensure that all information in your manuscript that is taken from another source is substantiated with an in-text reference citation. The publisher will return your submission to you for correction if you do not properly format your references. For more information and examples on APA citations, please see IGI Global Scientific Publishingâs APA Citation Guidelines [http://www.igi-global.com/publish/contributor-resources/apa-citation-guidelines].
+ Self citation. Researchers may need to cite their previously published works in order to communicate an idea effectively in their present manuscript. While IGI Global Scientific Publishing encourages the use of self citations in these cases, it is important that a higher diversity of other citations should accompany the self citations in the manuscript. Learn More [https://www.igi-global.com/publish/contributor-resources/open-access-journal-editorial-policy/].
+ Additional Reading. If relevant, please provide a list of no more than 10 related references in APA style.
+ Key Terms and Definitions. All articles must include a list of 7+ key terms and definitions following the references and additional reading lists. Definitions must be written in the article authorâs own words. Please include these at the end of the article.
+ APA and IGI Global Scientific Publishing house style. Please be advised that while APA 7 is requested for our internal operations, the published document will be formatted in IGI Global Scientific Publishing's house style, which does not exactly match APA 7. See other IGI Global Scientific Publishing publications for examples of how the published article/chapter will appear.
+ IGI Global Scientific Publishing requires that all encyclopedia article manuscripts be professionally copy edited prior to final submission. Copy editing may be performed by any editorial services provider; however, IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in professional English language copy editing. High-quality copy editing not only ensures your manuscript meets all publisher guidelines and industry standards but also enhances its grammar and clarity, increasing its chances of being indexed in leading academic databases. eContent Pro is pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 15% discount on these services. Click here [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/copyediting] to learn more and upload your manuscript; the exclusive 15% discount will automatically apply at checkout.
+TopWhat IGI Global Scientific Publishing Does Not Accept
+ Simultaneous Submissions. No manuscript may be submitted to two or more IGI Global Scientific Publishing publications at the same time. However, a manuscript rejected from one book or journal may be resubmitted to a different book or journal.
+ Plagiarism. IGI Global Scientific Publishing takes concerns of plagiarism very seriously. All manuscripts are checked for plagiarized passages prior to being accepted for publication. Please ensure that all information taken from outside sources is properly cited and that all thoughts are composed in your own words. All instances of plagiarism will be immediately returned to the authors for correction and may be cause for removal of the manuscript from the publication. Learn more [https://www.igi-global.com/policies/ethics-and-malpractice/] about IGI Global Scientific Publishing' Statement on Ethical Publishing Practices.
+ LaTex. LaTex files are NOT accepted because they are not compatible with IGI Global Scientific Publishingâs typesetting program. As an alternative, we require that you use MathType (see the âEquationsâ section).
+**Please note that all encyclopedia article manuscripts MUST be submitted through eEditorial DiscoveryÂ®, IGI Global Scientific Publishing's online submission management system. Manuscripts submitted outside of the system will not be considered for publication.**
+TopJournals
+All manuscripts must
+ be in scope of the journal
+ be submitted in MicrosoftÂ® Word
+ be typewritten in English
+TopManuscript Checklist
+ Originality of manuscripts. Only ORIGINAL submissions will be accepted for publication. Manuscripts may not have been previously published or be submitted for publication elsewhere. 
+ Peer review. All submissions must undergo a double-anonymized review process before being accepted for publication. Peer reviewers who have a vested interest in ensuring the quality of all manuscripts within the publication, are improving the quality of the publication as a whole.
+ Revised manuscripts. IGI Global Scientific Publishing will not publish a manuscript that is a ârevisedâ version of a manuscript that have been published elsewhere. In order to be considered original, a manuscript must be at least 80% new material with no more than 200 consecutive words (properly cited) repeated verbatim from any previously published work.
+ Copyright. For those already familiar with IGI Global Scientific Publishing's publication process, please note that PDF copyright agreements are no longer accepted. As part of the manuscript submission process, you and your authors will be asked to sign the Authorâs Warranty and Transfer of Copyright Agreement digitally.
+ General formatting. Please format your article following APA 7th edition guidelines.
+ Titles. Titles may be no longer than 100 characters. Subtitles, if included, may be no longer than 50 characters.
+ Note that all titles must be entered in title case. To put a title in title case, the first letter of each word should be capitalized unless that word is a preposition (position words such as âby,â âto,â or âatâ), conjunction (connecting words such as âandâ or âbutâ), or article (âa,â âan,â or âtheâ) fewer than four letters long. The only exceptions to this rule are that the first and last words of the title or subtitle are always capitalized, even if they are articles, prepositions, or conjunctions
+ Titles may not be written in all capital letters (e.g., "ARTICLE TITLE" is incorrect; "Article Title" is correct)
+ Abstract. Every article should include an abstract of 100-150 words that provides the reader with an overview of the article. Please write abstracts in third person.
+Headings. Please format all headings to match APA 7th edition guidelines (Example [https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_headings_and_seriation.html]).
+ Images. All submitted images must follow the requirements outlined in IGI Global Scientific Publishingâs Image Formatting Guidelines [https://www.igi-global.com/publish/contributor-resources/image-guide/ ]. Any figures that do not meet these minimum specifications will be returned to the author(s) for correction. All figures must be submitted as separate files in .tif format. Please also note that it is the author's responsibility to obtain permission to use any image currently under copyright by a third party.
+ Figure Captions. All images included in the article manuscript are to be accompanied by captions. These captions should briefly explain the image, study, results, etc. Figures should also be numbered sequentially throughout the manuscript. 
+ Figure Callouts. All images included in the article manuscript must be called out in the body of the article.
+ Tables. All tables included in any submitted research manuscript can remain in the document.
+ Table Captions. All tables included in the article manuscript are to be accompanied by captions. These captions should briefly explain the study, results, etc. Tables should also be numbered sequentially throughout the manuscript. 
+ Table Callouts. All tables included in the article manuscript must be referenced in the body of the article.
+ Equations. If a symbol or equation can by typed directly into Microsoft Word, please do so. Otherwise, we require using MathType to format all equations. Authors can download a free trial version of MathType here: https://www.wiris.com/en/mathtype/ [https://www.wiris.com/en/mathtype/].
+ APA citations. Please ensure that all information in your manuscript that is taken from another source is substantiated with an in-text reference citation. The publisher will return your submission to you for correction if you do not properly format your references. For more information and examples on APA citations, please see IGI Global Scientific Publishingâs APA Citation Guidelines [http://www.igi-global.com/publish/contributor-resources/apa-citation-guidelines].
+ Competing Interests and Funding Statements. Authors are required to include a competing interests statement and funding information.
+ Competing Interests.
+ If there are competing interests, they should be disclosed in the following format:
+ "[Name] received a research grant from XX University."
+ "[Name] is a review on XX Journal."
+ If there are not competing interests, the statement should say:
+ "The authors of this publication declare there are no competing interests."
+ Funding.
+ If funding was received, it should be disclosed as follows:
+ "This research was supported by the Organization Name [grant number xxxxxx]."
+ If funding was not received, the statement should be formatted as follows:
+ "This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. Funding for this research was covered by the author(s) of the article."
+ Permission Forms. Please ensure that if any permission forms need to be filled out and supplied to the publisher.
+ Image Permission Form [https://igiprodst.blob.core.windows.net/public-publish/image-permission-form.docx]
+ Photograph Consent Form [https://igiprodst.blob.core.windows.net/public-publish/photograph-consent-form.docx]
+ Case Permission Form [https://igiprodst.blob.core.windows.net/public-publish/case-permission-form.docx]
+ Interview Release Form [https://igiprodst.blob.core.windows.net/public-publish/interview-release-form.docx]
+ APA and IGI Global Scientific Publishing house style. Please be advised that while APA 7 is requested for our internal operations, the published document will be formatted in IGI Global Scientific Publishing's house style, which does not exactly match APA 7. See other IGI Global Scientific Publishing publications for examples of how the published article/chapter will appear.
+If you need help formatting and styling your journal article manuscript for submission, IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in professional English language copy editing. High-quality copy editing not only ensures your manuscript meets all publisher guidelines and industry standards but also enhances its grammar and clarity. eContent Pro is pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 15% discount on these services. Click here [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/copyediting] to learn more and upload your manuscript; the exclusive 15% discount will automatically apply at checkout.
+Withdrawal policy. All manuscripts submitted to IGI Global Scientific Publishing academic journals should be submitted with the full intention to be published if accepted. Manuscripts can be withdrawn from consideration before the peer review process if need be. Articles that are withdrawn after the peer review process or acceptance from the journal are wastes the voluntary resources of the journal. Please see more information in IGI Global Scientific Publishingâs Editorial Policy [https://www.igi-global.com/publish/contributor-resources/open-access-journal-editorial-policy/] under âWithdraw Policy.â
+Redaction policy. Manuscripts that are formally published online for an IGI Global Scientific Publishing journal cannot be removed from the journal. IGI Global Scientific Publishing defines this type of request as a âredaction.â IGI Global Scientific Publishing will not be considering any redaction request that does not pertain to ethical negligence or unintentional research issues. Please see more information in IGI Global Scientific Publishingâs Editorial Policy [https://www.igi-global.com/publish/contributor-resources/open-access-journal-editorial-policy/] under âRedaction Policy.â.
+TopWhat IGI Global Scientific Publishing Does Not Accept
+ Simultaneous Submissions. No manuscript may be submitted to two or more IGI Global Scientific Publishing publications at the same time. However, a manuscript rejected from one book or journal may be resubmitted to a different book or journal.
+ Plagiarism. IGI Global Scientific Publishing takes concerns of plagiarism very seriously. All manuscripts are checked for plagiarized passages prior to being accepted for publication. Please ensure that all information taken from outside sources is properly cited and that all thoughts are composed in your own words. All instances of plagiarism will be immediately returned to the authors for correction and may be cause for removal of the manuscript from the publication. Learn more [https://www.igi-global.com/policies/ethics-and-malpractice/] about IGI Global Scientific Publishing's Statement on Ethical Publishing Practices.
+ Bracketed References. Do not include bracketed references in your article In-text citations must be included in the body of the article in APA format. Learn more [http://www.igi-global.com/publish/contributor-resources/apa-citation-guidelines/].
+ LaTex. LaTex files are NOT accepted because they are not compatible with IGI Global Scientific Publishingâs typesetting program. As an alternative, we require that you use MathType (see the âEquationsâ section).
+Ghostwritten Content IGI Global Scientific Publishing maintains a strict policy against the submission of ghostwritten content. All submitted article must be the original work of the listed authors, and any form of plagiarism, including undisclosed authorship or ghostwriting, is not permitted.
+Please note that all journal article manuscripts MUST be submitted through eEditorial DiscoveryÂ®, IGI Global Scientific Publishing's online submission management system, by the author. Manuscripts submitted outside of the system will not be considered for publication.
+ Last Updated November 24, 2026
+ Learn More
+ About IGI Global Scientific Publishing [/about/]
+ |
+ Partnerships & COPE Membership [/about/media/#partners]
+ |
+ Contact Us [/contact/]
+ |
+ Job Opportunities [/about/staff/job-opportunities/]
+ |
+ FAQ [/faq/]
+ |
+ Management Team [/about/media/#leadership]
+ Resources For
+ Librarians [/librarians/]
+ |
+ Authors/Editors [/publish/]
+ |
+ Distributors [/distributors/]
+ |
+ Instructors [/course-adoption/]
+ |
+ Translators [/about/rights-permissions/translation-rights/]
+ Media Center
+ Webinars [/symposium/]
+ |
+ Blogs [/newsroom/]
+ |
+ Catalogs [/catalogs/]
+ |
+ Newsletters [/newsletters/]
+ Policies
+ Privacy Policy [/about/rights-permissions/privacy-policy/]
+ |
+ Cookie & Tracking Notice [/cookies-agreement/]
+ |
+ Fair Use Policy [/about/rights-permissions/content-reuse/]
+ |
+ Accessibility [/accessibility/]
+ |
+ Ethics and Malpractice [/about/rights-permissions/ethics-malpractice/]
+ |
+ Rights & Permissions [/about/rights-permissions/]
+ Locations
+ Americas
+ 701 E. Chocolate Avenue, Hershey, PA 17033, USA (Headquarters)
+ 250 Broadway, Suite 620, New York, NY 10007, USA
+ Europe
+ 123 Pall Mall, London, England, SW1Y 5EA, UK
+ China
+ 212 Zhongguojin, Lvdizhongxin, Wangjing, Chaoyang District, Beijing 100102, P.R. China
+ Copyright © 1988-2026, IGI Global Scientific Publishing - All Rights Reserved
+ Select Currency
+ United States Dollars
+ Australian Dollars
+ Canadian Dollars
+ Euro
+ Pound Sterling
+ 

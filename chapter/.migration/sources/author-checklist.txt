@@ -1,0 +1,174 @@
+
+ Contributing Author Checklist | IGI Global Scientific Publishing
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Explore Our Content
+ Books [/books/]
+ e-Book Collections [/e-resources/e-collections/e-book-collection/]
+ Open Access Journals [/journals/]
+ OnDemand [/e-resources/ondemand/]
+ Who We Serve
+ Libraries [/librarians/]
+ Researchers & Faculty [/researchers/]
+ Healthcare & Medical [/e-resources/clinical/]
+ Corporate & Government [/e-resources/business-medical-solutions/]
+ AI & Data Driven Organizations [/e-resources/xml-for-artificial-intelligence/]
+ Resources
+ Sign-Up [/newsletters/]
+ Newsroom [/newsroom/]
+ Catalogs [/catalogs/]
+ Title List Downloads [/distributors/books/title-list/]
+ Distribution Partners [/distributors/]
+ Webinars [/symposium/]
+ Whitepapers [/newsroom/white-paper?s=true/]
+ About Us [/about/]
+ Publish With Us [/publish/]
+ Home [/] > Publish [/publish/] > Contributor Resources [/publish/contributor-resources/] > Contributing Author Checklist [/publish/contributor-resources/edited-book-author-checklist/]
+ Contributing Author Checklist
+ Publish with IGI Global Scientific Publishing
+ IGI Global Scientific Publishing Accomplishments [/publish/company-overview/]
+ Submitting a Project Proposal [/publish/submit-a-proposal/]
+ Peer Review Process [/publish/peer-review-process/]
+ Marketing and Distribution [/publish/marketing-distribution/]
+ Publishing Resources
+ eEditorial DiscoveryÂ® System [/submission/]
+ Open Access Publishing [/publish/contributor-resources/open-access/]
+ Open Access Funding Resources [/open-access-publishing/funding-resources/]
+ Ethics and Malpractice [/policies/ethics-and-malpractice/]
+ COPE Membership [/about/memberships/cope/]
+ Fair Use Policy [/policies/content-reuse/]
+ ORCID Integration [/orcid/]
+ Research Areas of Interest [/publish/research-areas/]
+ Submit a Project Proposal [/publish/submit-a-proposal/]
+ Call for Papers [/publish/call-for-papers/]
+ Abstracting and Indexing [/publish/contributor-resources/abstracting-and-indexing/]
+ Awards [/about/awards/]
+ Research Partnerships [/publish/partnerships/]
+ FAQ [/publish/faq/]
+ Contact Development Team [/publish/contact/]
+ Publishing Opportunities
+ Sign up to receive notifications on future publishing opportunities!
+ First name*:
+ *
+ Last name*:
+ *
+ E-mail*:
+ *
+ Job title:
+ University:
+ Department:
+ Research interests*:
+ *
+ Submit 
+ [javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions("ctl00$ctl00$cphMain$cphAside$ucPublish$btnSubmit", "", true, "PublishingOpportunities", "", false, true))]
+ Shortly You Will Be Redirected to Our Partner eContent Pro's Website
+ IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in English language copy editing. eContent Pro is 
+ pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 25% discount (automatically applied at checkout) on these services.
+ Learn More and Upload Your Manuscript
+ [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/editorial-services]
+ Download Word Doc
+ [javascript:__doPostBack('ctl00$ctl00$cphMain$cphSection$ucHtmlToPdf$lnkDownload','')]
+ Receive one-time update if document changes:
+ Contributing Author Checklist
+ Please carefully adhere to the following instructions provided by IGI Global Scientific Publishing for the preparation of your final submission for publication. Note that your attention to each detail is absolutely essential to help ensure the timely release of this publication. Manuscripts that do not follow these requirements will be returned to the author(s) for correction, which can cause significant delays in the publication of your work.
+Required Materials
+The following items must be submitted by no later than the deadline specified by the editor:
+Manuscript Items
+The following items are required for each final manuscript submission.
+ Electronic copy of your manuscript. Your final, revised manuscript will be submitted in .docx format in âStep 3. Documentsâ of the submission process. Upload your manuscript as the file type "Manuscript/Chapter" and ensure the the final version of the manuscript is marked "Primary." Manuscripts must follow all requirements outlined in the Before You Write [http://www.igi-global.com/publish/contributor-resources/before-you-write/] author guidelines.
+ The chapter must be a minimum of 10,000 words (word count includes references and related readings).
+All references and citations must follow the style of the American Psychological Association (APA). APA Citation Guidelines [http://www.igi-global.com/publish/contributor-resources/apa-citation-guidelines/]
+ All chapter manuscripts submitted to IGI Global Scientific Publishing books must be professionally copy edited prior to final submission. Copy editing may be performed by any editorial services provider; however, IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in English language copy editing. High-quality copy editing not only ensures your manuscript meets all publisher guidelines and industry standards but also enhances its grammar and clarity, increasing its chances of being indexed in leading academic databases. eContent Pro is pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 15% discount on these services. Click here [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/copyediting] to learn more and upload your manuscript; the exclusive 15% discount will automatically apply at checkout.
+ All equations must be formatted using MathType.
+All visual elements such as figures, tables, charts, etc. must be clear and legible.
+ The manuscript is free of plagiarism and all sources are properly and accurately cited. Click here to view the full IGI Global Scientific Publishing Statement on Ethical Publishing Practices.
+ Figures. All figures will be submitted as .tif files in âStep 4. Figuresâ of the submission process. Please ensure that all figures are correctly numbered and follow the requirements outlined in the IGI Global Scientific Publishing Image Formatting Guidelines [https://igiprodst.blob.core.windows.net/public-publish/image-guide.pdf]. The maximum file size for a figure is 100MB.
+ Support Materials (For case studies only). As a separate document accompanying your case, provide Questions and Answers, an Epilogue and Lessons Learned, and a List of Additional Sources. Teaching notes should be submitted as file type âOtherâ in âStep 3. Documents.â Case Support Material Guidelines [http://www.igi-global.com/publish/contributor-resources/case-support-material-guidelines/]
+ Data Sets. Authors are encouraged, but not required, to submit links to data sets with their chapters. Guidelines for the submission of data sets can be found here [http://www.igi-global.com/publish/contributor-resources/data-sets/].
+Important Note: Authors who use algorithms, equations, figures, flowcharts, or other technical or visual elements should provide a clear explanation of their purpose, function, and intended use within the manuscript.Â Author Items
+The following items must be completed by each contributing author. All author requirements will be submitted through eEditorial DiscoveryÂ®. For an updated link, please contact the manuscriptâs corresponding author or the projectâs editor.
+ Biographical sketch (100-150 words). Please note that bios should be written in a third-person narrative format and should include information on present and past affiliations, degrees and honors received, and research interests. A good example of a quality bio can be found here [http://www.igi-global.com/book/revolutionizing-development-library-information-professionals/77398#author-editor-biography].
+ Authorâs Warranty and Transfer of Copyright Agreement. The corresponding author must sign the copyright agreement digitally through the eEditorial DiscoveryÂ® web form.
+ Affiliation. Your affiliation will consist of the university or organization you were part of when composing the work or completing the research that led to your contribution.
+ Postal and email addresses. Please provide your complete postal and email addresses when verifying your personal information. Should your email address change at any time before your manuscript is published, it is important that you update your profile at https://www.igi-global.com/account/profile/ [/account/profile/]. We also kindly request that each author provide a phone number where they can be contacted in the event we are unable to reach them via email.
+Author Corrections
+ After the manuscript is arrived by the development editor, alterations beyond minor corrections (especially grammatical and punctuation changes) are not permitted.Changes that involve only matters of style will not be carried out by the typesetter, as we have introduced the IGI Global Scientific Publishing house style.Substantial changes in content (new results, corrected values, and changes of title and authorship) are not allowed without the approval of the projectâs editor.Revised proofs will not be sent to the author.
+Other Items
+These forms will not apply to every submission, but please familiarize yourself with these requirements and provide the requisite permission forms as needed.
+ If you have included in your manuscript any images for which the copyright is held by a third party (including screenshots, figures, charts, graphics, etc.) â Image Permission Form [https://igiprodst.blob.core.windows.net/public-publish/image-permission-form.docx]
+ If you include the photograph of an individual, particularly a child â Photograph Consent Form [https://igiprodst.blob.core.windows.net/public-publish/photograph-consent-form.docx]
+ If you include in your manuscript a case study written by an outside author â Case Permission Form [https://igiprodst.blob.core.windows.net/public-publish/case-permission-form.docx]
+ If you include the transcript of an interview in your manuscript â Interview Release Form [https://igiprodst.blob.core.windows.net/public-publish/interview-release-form.docx]
+ Last Updated November 24, 2026
+ Learn More
+ About IGI Global Scientific Publishing [/about/]
+ |
+ Partnerships & COPE Membership [/about/media/#partners]
+ |
+ Contact Us [/contact/]
+ |
+ Job Opportunities [/about/staff/job-opportunities/]
+ |
+ FAQ [/faq/]
+ |
+ Management Team [/about/media/#leadership]
+ Resources For
+ Librarians [/librarians/]
+ |
+ Authors/Editors [/publish/]
+ |
+ Distributors [/distributors/]
+ |
+ Instructors [/course-adoption/]
+ |
+ Translators [/about/rights-permissions/translation-rights/]
+ Media Center
+ Webinars [/symposium/]
+ |
+ Blogs [/newsroom/]
+ |
+ Catalogs [/catalogs/]
+ |
+ Newsletters [/newsletters/]
+ Policies
+ Privacy Policy [/about/rights-permissions/privacy-policy/]
+ |
+ Cookie & Tracking Notice [/cookies-agreement/]
+ |
+ Fair Use Policy [/about/rights-permissions/content-reuse/]
+ |
+ Accessibility [/accessibility/]
+ |
+ Ethics and Malpractice [/about/rights-permissions/ethics-malpractice/]
+ |
+ Rights & Permissions [/about/rights-permissions/]
+ Locations
+ Americas
+ 701 E. Chocolate Avenue, Hershey, PA 17033, USA (Headquarters)
+ 250 Broadway, Suite 620, New York, NY 10007, USA
+ Europe
+ 123 Pall Mall, London, England, SW1Y 5EA, UK
+ China
+ 212 Zhongguojin, Lvdizhongxin, Wangjing, Chaoyang District, Beijing 100102, P.R. China
+ Copyright © 1988-2026, IGI Global Scientific Publishing - All Rights Reserved
+ Select Currency
+ United States Dollars
+ Australian Dollars
+ Canadian Dollars
+ Euro
+ Pound Sterling
+ 
