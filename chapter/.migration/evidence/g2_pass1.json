@@ -1,0 +1,534 @@
+{
+ "chars_pdf": 90100,
+ "chars_docx": 90135,
+ "ratio": 0.9595916442422393,
+ "n_diffs": 55,
+ "diffs": [
+  {
+   "op": "insert",
+   "pdf": "ntsaresummarizedinTable1.Anumberofpreviouspapersha",
+   "pdf_only": "",
+   "docx_only": "Table1.ExposureDesignsinCELEST,CyberForce,andCTKAndroidDesigndimensionCELEST(Ongunetal.,2025)CyberForce(Fengetal.,2025)CTKAndroidLocalabsenceEachnetworkomitsthetraffictypeassignedtotheother.AselectedfractionofIoTagentslackstheattacktypeintraining.Thetargetclientlackstheassignedfamilyinbothfederatedarms.FederationwideabsenceOutsidethepeerexposurecomparison.Includedat100%attacktypeomission.Pairedwithpeerpresenceonthesametestcases.TrainingbudgetCommonsplitfractionperthreattype.Matchedtotalfitvolumesareunreported.Commonepisodeschedule.Matchedreplacementoffocaltrainingexposureisunreported.Fixedperclientfitbudgetsandastrictermatchedreplacementanalysis.EndpointandgainLocalversusfederatedPRAUCbynetwork.FederatedFPRatfixedrecall.Mitigationactionaccuracyonomittedattacksacrossexposureandaggregationsettings.APKrecallatclientcalibratedthresholds.Exposureandresidualgainsdefinedseparately.AttributioncontrolsRotatesfocaltraffictypes.Familyplacebotestsareunreported.Testsrelatedattackabsence.Familyplacebotestsareunreported.Labelpermutationandawrongfamilyplacebo,withreplacementandcalibrationchecks.TimeandclientoutcomesNetworkspecificoutcomesandseparatetimeseparateddeploymenttests.Localandglobalpolicycurvesinrelatedattacktests.Chronologicalholdoutisoutsidethisexperiment.Retrospectivechronologicalholdout,nonhiddenrecall,realizedFPR,andworstclientoutcomes.Note.Thecomparisonreferstotheauthors’fulltextmanuscripts(CELEST,SectionIVBandTableIII;CyberForce,SectionVB,TablesIX–X,andFigures4–5).PRAUCistheareaundertheprecision–recallcurve.FPRisthefalsepositiverate.Mitigationactionaccuracyisapolicyendpointforwhichacalibratedbinaryscreenisinapplicable.",
+   "ctx_docx": "ntsaresummarizedinTable1.Table1.ExposureDesignsinCELEST,CyberForce,andCTKAndroidDesigndimensionCELEST(Ongunetal.,2025)CyberForce(Fengetal.,2025)CTKAndroidLocalabsenceEachnetworkomitsthetraffictypeassignedtotheother.AselectedfractionofIoTagentslackstheattacktypeintraining.Thetargetclientlackstheassignedfamilyinbothfederatedarms.FederationwideabsenceOutsidethepeerexposurecomparison.Includedat100%attacktypeomission.Pairedwithpeerpresenceonthesametestcases.TrainingbudgetCommonsplitfractionperthreattype.Matchedtotalfitvolumesareunreported.Commonepisodeschedule.Matchedreplacementoffocaltrainingexposureisunreported.Fixedperclientfitbudgetsandastrictermatchedreplacementanalysis.EndpointandgainLocalversusfederatedPRAUCbynetwork.FederatedFPRatfixedrecall.Mitigationactionaccuracyonomittedattacksacrossexposureandaggregationsettings.APKrecallatclientcalibratedthresholds.Exposureandresidualgainsdefinedseparately.AttributioncontrolsRotatesfocaltraffictypes.Familyplacebotestsareunreported.Testsrelatedattackabsence.Familyplacebotestsareunreported.Labelpermutationandawrongfamilyplacebo,withreplacementandcalibrationchecks.TimeandclientoutcomesNetworkspecificoutcomesandseparatetimeseparateddeploymenttests.Localandglobalpolicycurvesinrelatedattacktests.Chronologicalholdoutisoutsidethisexperiment.Retrospectivechronologicalholdout,nonhiddenrecall,realizedFPR,andworstclientoutcomes.Note.Thecomparisonreferstotheauthors’fulltextmanuscripts(CELEST,SectionIVBandTableIII;CyberForce,SectionVB,TablesIX–X,andFigures4–5).PRAUCistheareaundertheprecision–recallcurve.FPRisthefalsepositiverate.Mitigationactionaccuracyisapolicyendpointforwhichacalibratedbinaryscreenisinapplicable.Anumberofpreviouspapersha"
+  },
+  {
+   "op": "delete",
+   "pdf": "catedmorethanonefamily.Table1ExposureDesignsinCELEST,CyberForce,andCTKAndroidDesigndimensionCELEST(Ongunetal.,2025)CyberForce(Fengetal.,2025)CTKAndroidLocalabsenceEachnetworkomitsthetraffictypeassignedtotheother.AselectedfractionofIoTagentslackstheattacktypeintraining.Thetargetclientlackstheassignedfamilyinbothfederatedarms.FederationwideabsenceOutsidethepeerexposurecomparison.Includedat100%attacktypeomission.Pairedwithpeerpresenceonthesametestcases.TrainingbudgetCommonsplitfractionperthreattype.Matchedtotalfitvolumesareunreported.Commonepisodeschedule.Matchedreplacementoffocaltrainingexposureisunreported.Fixedperclientfitbudgetsandastrictermatchedreplacementanalysis.EndpointandgainLocalversusfederatedPRAUCbynetwork.FederatedFPRatfixedrecall.Mitigationactionaccuracyonomittedattacksacrossexposureandaggregationsettings.APKrecallatclientcalibratedthresholds.Exposureandresidualgainsdefinedseparately.AttributioncontrolsRotatesfocaltraffictypes.Familyplacebotestsareunreported.Testsrelatedattackabsence.Familyplacebotestsareunreported.Labelpermutationandawrongfamilyplacebo,withreplacementandcalibrationchecks.TimeandclientoutcomesNetworkspecificoutcomesandseparatetimeseparateddeploymenttests.Localandglobalpolicycurvesinrelatedattacktests.Chronologicalholdoutisoutsidethisexperiment.Retrospectivechronologicalholdout,nonhiddenrecall,realizedFPR,andworstclientoutcomes.Note.Thecomparisonreferstotheauthors’fulltextmanuscripts(CELEST,SectionIVBandTableIII;CyberForce,SectionVB,TablesIX–X,andFigures4–5).PRAUCistheareaundertheprecision–recallcurve.FPRisthefalsepositiverate.Mitigationactionaccuracyisapolicyendpointforwhichacalibratedbinaryscreenisinapplicable.Targets,Peers,andExposureCo",
+   "pdf_only": "ble1ExposureDesignsinCELEST,CyberForce,andCTKAndroidDesigndimensionCELEST(Ongunetal.,2025)CyberForce(Fengetal.,2025)CTKAndroidLocalabsenceEachnetworkomitsthetraffictypeassignedtotheother.AselectedfractionofIoTagentslackstheattacktypeintraining.Thetargetclientlackstheassignedfamilyinbothfederatedarms.FederationwideabsenceOutsidethepeerexposurecomparison.Includedat100%attacktypeomission.Pairedwithpeerpresenceonthesametestcases.TrainingbudgetCommonsplitfractionperthreattype.Matchedtotalfitvolumesareunreported.Commonepisodeschedule.Matchedreplacementoffocaltrainingexposureisunreported.Fixedperclientfitbudgetsandastrictermatchedreplacementanalysis.EndpointandgainLocalversusfederatedPRAUCbynetwork.FederatedFPRatfixedrecall.Mitigationactionaccuracyonomittedattacksacrossexposureandaggregationsettings.APKrecallatclientcalibratedthresholds.Exposureandresidualgainsdefinedseparately.AttributioncontrolsRotatesfocaltraffictypes.Familyplacebotestsareunreported.Testsrelatedattackabsence.Familyplacebotestsareunreported.Labelpermutationandawrongfamilyplacebo,withreplacementandcalibrationchecks.TimeandclientoutcomesNetworkspecificoutcomesandseparatetimeseparateddeploymenttests.Localandglobalpolicycurvesinrelatedattacktests.Chronologicalholdoutisoutsidethisexperiment.Retrospectivechronologicalholdout,nonhiddenrecall,realizedFPR,andworstclientoutcomes.Note.Thecomparisonreferstotheauthors’fulltextmanuscripts(CELEST,SectionIVBandTableIII;CyberForce,SectionVB,TablesIX–X,andFigures4–5).PRAUCistheareaundertheprecision–recallcurve.FPRisthefalsepositiverate.Mitigationactionaccuracyisapolicyendpointforwhichacalibratedbinaryscreenisinapplicable.Ta",
+   "docx_only": "",
+   "ctx_docx": "catedmorethanonefamily.Targets,Peers,andExposureCo"
+  },
+  {
+   "op": "delete",
+   "pdf": "ntstodetermineathreshold.Figure1showsdetailsforasingletarget–familyassignment.Here,bothcollaborativecomparisonarmssharethesametargetfitsample.Thefamilyiseligibleforinclusionatpeersonlyinthepeerpresentarm,andthefullexposurepanelshowswhereitcanenter.Thesamesequenceofrandomseedsisusedtocompleteeachquotafollowinganyexclusions.Furthermore,foragiventargetclient,itsallocationoflocalexamplesmightdifferbetweenthetwocollaborativearms,ifitalsoservesasapeerforanotherassignedfamily.Suchreplacementsmaychangetheclassandfamilycompositionacrossthefederation.ThematchedreplacementandfocalfamilyanalysesinSection6examinehowsensitivetheexposurecontrastistothesefeaturesofthedesign.Table2TrainingExposureCon",
+   "pdf_only": "Figure1showsdetailsforasingletarget–familyassignment.Here,bothcollaborativecomparisonarmssharethesametargetfitsample.Thefamilyiseligibleforinclusionatpeersonlyinthepeerpresentarm,andthefullexposurepanelshowswhereitcanenter.Thesamesequenceofrandomseedsisusedtocompleteeachquotafollowinganyexclusions.Furthermore,foragiventargetclient,itsallocationoflocalexamplesmightdifferbetweenthetwocollaborativearms,ifitalsoservesasapeerforanotherassignedfamily.Suchreplacementsmaychangetheclassandfamilycompositionacrossthefederation.ThematchedreplacementandfocalfamilyanalysesinSection6examinehowsensitivetheexposurecontrastistothesefeaturesofthedesign.",
+   "docx_only": "",
+   "ctx_docx": "ntstodetermineathreshold.Table2.TrainingExposureCo"
+  },
+  {
+   "op": "insert",
+   "pdf": "eaturesofthedesign.Table2TrainingExposureCondition",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "etermineathreshold.Table2.TrainingExposureCondition"
+  },
+  {
+   "op": "insert",
+   "pdf": "rexposurepermittedFigure1ControlledExposureandPair",
+   "pdf_only": "",
+   "docx_only": "showsdetailsforasingletarget–familyassignment.Here,bothcollaborativecomparisonarmssharethesametargetfitsample.Thefamilyiseligibleforinclusionatpeersonlyinthepeerpresentarm,andthefullexposurepanelshowswhereitcanenter.Figure1.",
+   "ctx_docx": "rexposurepermittedFigure1showsdetailsforasingletarget–familyassignment.Here,bothcollaborativecomparisonarmssharethesametargetfitsample.Thefamilyiseligibleforinclusionatpeersonlyinthepeerpresentarm,andthefullexposurepanelshowswhereitcanenter.Figure1.ControlledExposureandPair"
+  },
+  {
+   "op": "insert",
+   "pdf": "usedforempiricalheadroom.RecallContrastsForeachtar",
+   "pdf_only": "",
+   "docx_only": "Thesamesequenceofrandomseedsisusedtocompleteeachquotafollowinganyexclusions.Furthermore,foragiventargetclient,itsallocationoflocalexamplesmightdifferbetweenthetwocollaborativearms,ifitalsoservesasapeerforanotherassignedfamily.Suchreplacementsmaychangetheclassandfamilycompositionacrossthefederation.ThematchedreplacementandfocalfamilyanalysesinSection6examinehowsensitivetheexposurecontrastistothesefeaturesofthedesign.",
+   "ctx_docx": "usedforempiricalheadroom.Thesamesequenceofrandomseedsisusedtocompleteeachquotafollowinganyexclusions.Furthermore,foragiventargetclient,itsallocationoflocalexamplesmightdifferbetweenthetwocollaborativearms,ifitalsoservesasapeerforanotherassignedfamily.Suchreplacementsmaychangetheclassandfamilycompositionacrossthefederation.ThematchedreplacementandfocalfamilyanalysesinSection6examinehowsensitivetheexposurecontrastistothesefeaturesofthedesign.RecallContrastsForeachtar"
+  },
+  {
+   "op": "delete",
+   "pdf": "stsForeachtargetcinruns,Tgs,cdenotesalltestinstance",
+   "pdf_only": "g",
+   "docx_only": "",
+   "ctx_docx": "stsForeachtargetcinruns,Ts,cgdenotesalltestinstanc"
+  },
+  {
+   "op": "insert",
+   "pdf": "oreachtargetcinruns,Tgs,cdenotesalltestinstancesof",
+   "pdf_only": "",
+   "docx_only": "g",
+   "ctx_docx": "Foreachtargetcinruns,Ts,cgdenotesalltestinstancesof"
+  },
+  {
+   "op": "delete",
+   "pdf": "ecallachievedattargetcisrga,s,c(α)=Íx∈Tgs,c1{za,s,c",
+   "pdf_only": "g",
+   "docx_only": "",
+   "ctx_docx": "ecallachievedattargetcisra,s,cg(α)=∑1x∈Ts,cg{za,s,"
+  },
+  {
+   "op": "insert",
+   "pdf": "chievedattargetcisrga,s,c(α)=Íx∈Tgs,c1{za,s,c(x)>τ",
+   "pdf_only": "",
+   "docx_only": "g",
+   "ctx_docx": "achievedattargetcisra,s,cg(α)=∑1x∈Ts,cg{za,s,c(x)>τ"
+  },
+  {
+   "op": "replace",
+   "pdf": "vedattargetcisrga,s,c(α)=Íx∈Tgs,c1{za,s,c(x)>τa,s,c",
+   "pdf_only": "Í",
+   "docx_only": "∑1",
+   "ctx_docx": "vedattargetcisra,s,cg(α)=∑1x∈Ts,cg{za,s,c(x)>τa,s,c("
+  },
+  {
+   "op": "delete",
+   "pdf": "ttargetcisrga,s,c(α)=Íx∈Tgs,c1{za,s,c(x)>τa,s,c(α)}",
+   "pdf_only": "g",
+   "docx_only": "",
+   "ctx_docx": "targetcisra,s,cg(α)=∑1x∈Ts,cg{za,s,c(x)>τa,s,c(α)}"
+  },
+  {
+   "op": "replace",
+   "pdf": "getcisrga,s,c(α)=Íx∈Tgs,c1{za,s,c(x)>τa,s,c(α)}|Tgs",
+   "pdf_only": "1",
+   "docx_only": "g",
+   "ctx_docx": "getcisra,s,cg(α)=∑1x∈Ts,cg{za,s,c(x)>τa,s,c(α)}|Ts,"
+  },
+  {
+   "op": "delete",
+   "pdf": "c1{za,s,c(x)>τa,s,c(α)}|Tgs,c|.(1)whereRga,s(α)isth",
+   "pdf_only": "g",
+   "docx_only": "",
+   "ctx_docx": "cg{za,s,c(x)>τa,s,c(α)}|Ts,cg|.(1)whereRa,sg(α)ist"
+  },
+  {
+   "op": "insert",
+   "pdf": "a,s,c(x)>τa,s,c(α)}|Tgs,c|.(1)whereRga,s(α)istheav",
+   "pdf_only": "",
+   "docx_only": "g",
+   "ctx_docx": "za,s,c(x)>τa,s,c(α)}|Ts,cg|.(1)whereRa,sg(α)istheav"
+  },
+  {
+   "op": "delete",
+   "pdf": ",s,c(α)}|Tgs,c|.(1)whereRga,s(α)istheaverageofrga,s",
+   "pdf_only": "g",
+   "docx_only": "",
+   "ctx_docx": ",s,c(α)}|Ts,cg|.(1)whereRa,sg(α)istheaverageofra,s"
+  },
+  {
+   "op": "insert",
+   "pdf": "(α)}|Tgs,c|.(1)whereRga,s(α)istheaverageofrga,s,c(",
+   "pdf_only": "",
+   "docx_only": "g",
+   "ctx_docx": "c(α)}|Ts,cg|.(1)whereRa,sg(α)istheaverageofra,s,cg("
+  },
+  {
+   "op": "delete",
+   "pdf": "reRga,s(α)istheaverageofrga,s,c(α)overalltargetswit",
+   "pdf_only": "g",
+   "docx_only": "",
+   "ctx_docx": "reRa,sg(α)istheaverageofra,s,cg(α)overalltargetswi"
+  },
+  {
+   "op": "insert",
+   "pdf": "s(α)istheaverageofrga,s,c(α)overalltargetswithsuff",
+   "pdf_only": "",
+   "docx_only": "g",
+   "ctx_docx": "sg(α)istheaverageofra,s,cg(α)overalltargetswithsuff"
+  },
+  {
+   "op": "delete",
+   "pdf": "thisisalltargetssuchthatTgs,cisnonempty;andforthema",
+   "pdf_only": "g",
+   "docx_only": "",
+   "ctx_docx": "thisisalltargetssuchthatTs,cgisnonempty;andforthem"
+  },
+  {
+   "op": "insert",
+   "pdf": "isalltargetssuchthatTgs,cisnonempty;andforthemaino",
+   "pdf_only": "",
+   "docx_only": "g",
+   "ctx_docx": "sisalltargetssuchthatTs,cgisnonempty;andforthemaino"
+  },
+  {
+   "op": "insert",
+   "pdf": "esavailableatpeers.Then:ΔCTKm,s=Pm,sAm,s,(2)Δpoolm",
+   "pdf_only": "",
+   "docx_only": "m,s",
+   "ctx_docx": "esavailableatpeers.Then:Δm,sCTK=Pm,sAm,s,(2)Δm,spool="
+  },
+  {
+   "op": "delete",
+   "pdf": "vailableatpeers.Then:ΔCTKm,s=Pm,sAm,s,(2)Δpoolm,s=Am,",
+   "pdf_only": "m,s",
+   "docx_only": "",
+   "ctx_docx": "lableatpeers.Then:Δm,sCTK=Pm,sAm,s,(2)Δm,spool=Am,"
+  },
+  {
+   "op": "insert",
+   "pdf": "hen:ΔCTKm,s=Pm,sAm,s,(2)Δpoolm,s=Am,sLs,(3)Δtotalm",
+   "pdf_only": "",
+   "docx_only": "m,s",
+   "ctx_docx": "hen:Δm,sCTK=Pm,sAm,s,(2)Δm,spool=Am,sLs,(3)Δm,stotal="
+  },
+  {
+   "op": "delete",
+   "pdf": "ΔCTKm,s=Pm,sAm,s,(2)Δpoolm,s=Am,sLs,(3)Δtotalm,s=Pm,s",
+   "pdf_only": "m,s",
+   "docx_only": "",
+   "ctx_docx": "sCTK=Pm,sAm,s,(2)Δm,spool=Am,sLs,(3)Δm,stotal=Pm,s"
+  },
+  {
+   "op": "insert",
+   "pdf": "s,(2)Δpoolm,s=Am,sLs,(3)Δtotalm,s=Pm,sLs=ΔCTKm,s+Δ",
+   "pdf_only": "",
+   "docx_only": "m,s",
+   "ctx_docx": "s,(2)Δm,spool=Am,sLs,(3)Δm,stotal=Pm,sLs=Δm,sCTK+Δm,s"
+  },
+  {
+   "op": "delete",
+   "pdf": "Δpoolm,s=Am,sLs,(3)Δtotalm,s=Pm,sLs=ΔCTKm,s+Δpoolm,s.",
+   "pdf_only": "m,s",
+   "docx_only": "",
+   "ctx_docx": "spool=Am,sLs,(3)Δm,stotal=Pm,sLs=Δm,sCTK+Δm,spool."
+  },
+  {
+   "op": "insert",
+   "pdf": "sLs,(3)Δtotalm,s=Pm,sLs=ΔCTKm,s+Δpoolm,s.(4)Allmea",
+   "pdf_only": "",
+   "docx_only": "m,s",
+   "ctx_docx": "sLs,(3)Δm,stotal=Pm,sLs=Δm,sCTK+Δm,spool.(4)Allmeanso"
+  },
+  {
+   "op": "insert",
+   "pdf": ",(3)Δtotalm,s=Pm,sLs=ΔCTKm,s+Δpoolm,s.(4)Allmeanso",
+   "pdf_only": "",
+   "docx_only": "+Δ",
+   "ctx_docx": ")Δm,stotal=Pm,sLs=Δm,sCTK+Δm,spool.(4)Allmeansofdiff"
+  },
+  {
+   "op": "delete",
+   "pdf": ")Δtotalm,s=Pm,sLs=ΔCTKm,s+Δpoolm,s.(4)Allmeansofdiff",
+   "pdf_only": "+Δ",
+   "docx_only": "",
+   "ctx_docx": "total=Pm,sLs=Δm,sCTK+Δm,spool.(4)Allmeansofdiffere"
+  },
+  {
+   "op": "delete",
+   "pdf": "lm,s=Pm,sLs=ΔCTKm,s+Δpoolm,s.(4)Allmeansofdifferences",
+   "pdf_only": "m,s",
+   "docx_only": "",
+   "ctx_docx": "l=Pm,sLs=Δm,sCTK+Δm,spool.(4)Allmeansofdifferences"
+  },
+  {
+   "op": "insert",
+   "pdf": "butionineachcorpus.Table3ClientCompositionAfterSou",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "butionineachcorpus.Table3.ClientCompositionAfterSou"
+  },
+  {
+   "op": "insert",
+   "pdf": "57,564574,60130.95Figure2ConstructionofthePrimaryC",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "57,564574,60130.95Figure2.ConstructionofthePrimaryC"
+  },
+  {
+   "op": "insert",
+   "pdf": "thenumberofupdates.Table4PrimaryLearnersandTrainin",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "thenumberofupdates.Table4.PrimaryLearnersandTrainin"
+  },
+  {
+   "op": "insert",
+   "pdf": "loadedfromtheglobalmodel.Personalizationcanbedoneo",
+   "pdf_only": "",
+   "docx_only": "Figure3.FederatedOptimizationandOperatingPointCalibrationNote.Clientsreturntrainedstatesforsampleweightedaggregation.Aclient’scalibrationscoresdetermineitsthresholdaftertraining,whichisthenappliedtoheldouttestscores.",
+   "ctx_docx": "loadedfromtheglobalmodel.Figure3.FederatedOptimizationandOperatingPointCalibrationNote.Clientsreturntrainedstatesforsampleweightedaggregation.Aclient’scalibrationscoresdetermineitsthresholdaftertraining,whichisthenappliedtoheldouttestscores.Personalizationcanbedoneo"
+  },
+  {
+   "op": "delete",
+   "pdf": "layers,justoneoutputlogit.Figure3FederatedOptimizationandOperatingPointCalibrationNote.Clientsreturntrainedstatesforsampleweightedaggregation.Aclient’scalibrationscoresdetermineitsthresholdaftertraining,whichisthenappliedtoheldouttestscores.Gradientboostedtreeswere",
+   "pdf_only": ".Figure3FederatedOptimizationandOperatingPointCalibrationNote.Clientsreturntrainedstatesforsampleweightedaggregation.Aclient’scalibrationscoresdetermineitsthresholdaftertraining,whichisthenappliedtoheldouttestscores",
+   "docx_only": "",
+   "ctx_docx": "layers,justoneoutputlogit.Gradientboostedtreeswere"
+  },
+  {
+   "op": "insert",
+   "pdf": "utputsarearchivedaspartof36807f0,generatedusingexe",
+   "pdf_only": "",
+   "docx_only": "\\texttt{",
+   "ctx_docx": "utputsarearchivedaspartof\\texttt{36807f0},generatedusingex"
+  },
+  {
+   "op": "insert",
+   "pdf": "rearchivedaspartof36807f0,generatedusingexecutiona",
+   "pdf_only": "",
+   "docx_only": "}",
+   "ctx_docx": "edaspartof\\texttt{36807f0},generatedusingexecutiona"
+  },
+  {
+   "op": "insert",
+   "pdf": "andanalysisrevisions,both9bf24e3.Manifestsareinclu",
+   "pdf_only": "",
+   "docx_only": "\\texttt{",
+   "ctx_docx": "andanalysisrevisions,both\\texttt{9bf24e3}.Manifestsareincl"
+  },
+  {
+   "op": "insert",
+   "pdf": "ysisrevisions,both9bf24e3.Manifestsareincludedwith",
+   "pdf_only": "",
+   "docx_only": "}",
+   "ctx_docx": "sions,both\\texttt{9bf24e3}.Manifestsareincludedwith"
+  },
+  {
+   "op": "delete",
+   "pdf": "otheobservedrecalllevels.Whenfitrowsfromtargetfamiliesmaycontributetofittingtargets,thelevelachievedbyFedAvgwas67.64%.Thisprovidesabenchmarkforthecurrentlearningscheme.Forcentralizedfitting,thecorrespondingTable5FedAvgDecomposition",
+   "pdf_only": "Whenfitrowsfromtargetfamiliesmaycontributetofittingtargets,thelevelachievedbyFedAvgwas67.64%.Thisprovidesabenchmarkforthecurrentlearningscheme.Forcentralizedfitting,thecorresponding",
+   "docx_only": "",
+   "ctx_docx": "otheobservedrecalllevels.Table5.FedAvgDecompositio"
+  },
+  {
+   "op": "insert",
+   "pdf": "ng,thecorrespondingTable5FedAvgDecompositionbyEval",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "servedrecalllevels.Table5.FedAvgDecompositionbyEval"
+  },
+  {
+   "op": "insert",
+   "pdf": "gthedecomposition.Figure4FederationWideRecallandth",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "gthedecomposition.Figure4.FederationWideRecallandth"
+  },
+  {
+   "op": "insert",
+   "pdf": "fectsshow95%BCaintervals.CTKwas+13.10pp[10.29,16.7",
+   "pdf_only": "",
+   "docx_only": "Whenfitrowsfromtargetfamiliesmaycontributetofittingtargets,thelevelachievedbyFedAvgwas67.64%.Thisprovidesabenchmarkforthecurrentlearningscheme.Forcentralizedfitting,thecorresponding",
+   "ctx_docx": "fectsshow95%BCaintervals.Whenfitrowsfromtargetfamiliesmaycontributetofittingtargets,thelevelachievedbyFedAvgwas67.64%.Thisprovidesabenchmarkforthecurrentlearningscheme.Forcentralizedfitting,thecorrespondingCTKwas+13.10pp[10.29,16.7"
+  },
+  {
+   "op": "insert",
+   "pdf": "targetcomposition.Figure5NegativeControlsandMatche",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "targetcomposition.Figure5.NegativeControlsandMatche"
+  },
+  {
+   "op": "delete",
+   "pdf": "recallunderlocaltraining.Againstequivalentmodelstrainedlocally,FedAvgwithpeersimprovedrecalloverallunseenexamplesinthefederationby+13.46pp,andrecalloverallunseenexamplesinthetargetclientdomainsby+3.26pp.RecallovernonhiddenexamplesinthetargetdomainsatthesamenominalFPRdecreasedfrom73.06%to69.46%,apairedchangeof3.61pp[4.50,2.85].Alltenseedsshowedadecrease,andthemeanchangeexceededthestudy’s2pppracticaltolerance.Poolingalltypesofunseenandnonhiddenmalwareforeachtargetclient,clientmacrorecallchangedby3.39pp[4.18,2.69].TherewaslittlechangeinoverallFPR:meanrealizedFPRchangedby+0.11pp[0.10,0.26]andworstclientFPRchangedby+0.25pp[0.06,Table6PerformancebyLearni",
+   "pdf_only": "Againstequivalentmodelstrainedlocally,FedAvgwithpeersimprovedrecalloverallunseenexamplesinthefederationby+13.46pp,andrecalloverallunseenexamplesinthetargetclientdomainsby+3.26pp.RecallovernonhiddenexamplesinthetargetdomainsatthesamenominalFPRdecreasedfrom73.06%to69.46%,apairedchangeof3.61pp[4.50,2.85].Alltenseedsshowedadecrease,andthemeanchangeexceededthestudy’s2pppracticaltolerance.Poolingalltypesofunseenandnonhiddenmalwareforeachtargetclient,clientmacrorecallchangedby3.39pp[4.18,2.69].TherewaslittlechangeinoverallFPR:meanrealizedFPRchangedby+0.11pp[0.10,0.26]andworstclientFPRchangedby+0.25pp[0.06,",
+   "docx_only": "",
+   "ctx_docx": "recallunderlocaltraining.Table6.PerformancebyLearn"
+  },
+  {
+   "op": "insert",
+   "pdf": "ngedby+0.25pp[0.06,Table6PerformancebyLearningStra",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "underlocaltraining.Table6.PerformancebyLearningStra"
+  },
+  {
+   "op": "insert",
+   "pdf": "foreaveragingacrossseeds.0.54].Hence,alongwiththes",
+   "pdf_only": "",
+   "docx_only": "Againstequivalentmodelstrainedlocally,FedAvgwithpeersimprovedrecalloverallunseenexamplesinthefederationby+13.46pp,andrecalloverallunseenexamplesinthetargetclientdomainsby+3.26pp.RecallovernonhiddenexamplesinthetargetdomainsatthesamenominalFPRdecreasedfrom73.06%to69.46%,apairedchangeof3.61pp[4.50,2.85].Alltenseedsshowedadecrease,andthemeanchangeexceededthestudy’s2pppracticaltolerance.Poolingalltypesofunseenandnonhiddenmalwareforeachtargetclient,clientmacrorecallchangedby3.39pp[4.18,2.69].TherewaslittlechangeinoverallFPR:meanrealizedFPRchangedby+0.11pp[0.10,0.26]andworstclientFPRchangedby+0.25pp[0.06,",
+   "ctx_docx": "foreaveragingacrossseeds.Againstequivalentmodelstrainedlocally,FedAvgwithpeersimprovedrecalloverallunseenexamplesinthefederationby+13.46pp,andrecalloverallunseenexamplesinthetargetclientdomainsby+3.26pp.RecallovernonhiddenexamplesinthetargetdomainsatthesamenominalFPRdecreasedfrom73.06%to69.46%,apairedchangeof3.61pp[4.50,2.85].Alltenseedsshowedadecrease,andthemeanchangeexceededthestudy’s2pppracticaltolerance.Poolingalltypesofunseenandnonhiddenmalwareforeachtargetclient,clientmacrorecallchangedby3.39pp[4.18,2.69].TherewaslittlechangeinoverallFPR:meanrealizedFPRchangedby+0.11pp[0.10,0.26]andworstclientFPRchangedby+0.25pp[0.06,0.54].Hence,alongwiththes"
+  },
+  {
+   "op": "insert",
+   "pdf": "splayedstrategies.Figure6RecallTradeOffsforLearnin",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "splayedstrategies.Figure6.RecallTradeOffsforLearnin"
+  },
+  {
+   "op": "insert",
+   "pdf": "hisrepresentation.Figure7ComplementaryExposureGain",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "hisrepresentation.Figure7.ComplementaryExposureGain"
+  },
+  {
+   "op": "insert",
+   "pdf": "ativetonoexposure.Figure8RecallGainatRealizedPeerE",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "ativetonoexposure.Figure8.RecallGainatRealizedPeerE"
+  },
+  {
+   "op": "insert",
+   "pdf": "ignedLAMDAcontrast.Table7DifferencesinFedAvgCTKRel",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "ignedLAMDAcontrast.Table7.DifferencesinFedAvgCTKRel"
+  },
+  {
+   "op": "insert",
+   "pdf": "RsareshowninTable8.Table8FedAvgUnderChronologicala",
+   "pdf_only": "",
+   "docx_only": ".",
+   "ctx_docx": "RsareshowninTable8.Table8.FedAvgUnderChronologicala"
+  },
+  {
+   "op": "insert",
+   "pdf": "bration,andtestmembership.Forchronologicalpermissi",
+   "pdf_only": "",
+   "docx_only": ".Figure9.FedAvgExposureContrastsUnderChronologicalandReferenceSplitsNote.Thetimelineshowstheexecutedchronologicalwindows.Thegroupedrandomizedreferencesusethesameeligiblesourcepopulationandtargetassignmentswithineachrepresentation.Allcomparisonsareposthocdiagnosticsatnominal5%FPR.Whiskersshowpaired95%BCaintervals",
+   "ctx_docx": "bration,andtestmembership.Figure9.FedAvgExposureContrastsUnderChronologicalandReferenceSplitsNote.Thetimelineshowstheexecutedchronologicalwindows.Thegroupedrandomizedreferencesusethesameeligiblesourcepopulationandtargetassignmentswithineachrepresentation.Allcomparisonsareposthocdiagnosticsatnominal5%FPR.Whiskersshowpaired95%BCaintervals.Forchronologicalpermissi"
+  },
+  {
+   "op": "delete",
+   "pdf": "msplit.ForpermissionsthisFigure9FedAvgExposureContrastsUnderChronologicalandReferenceSplitsNote.Thetimelineshowstheexecutedchronologicalwindows.Thegroupedrandomizedreferencesusethesameeligiblesourcepopulationandtargetassignmentswithineachrepresentation.Allcomparisonsareposthocdiagnosticsatnominal5%FPR.Whiskersshowpaired95%BCaintervals.wasapaireddecreaseof3.69p",
+   "pdf_only": "Figure9FedAvgExposureContrastsUnderChronologicalandReferenceSplitsNote.Thetimelineshowstheexecutedchronologicalwindows.Thegroupedrandomizedreferencesusethesameeligiblesourcepopulationandtargetassignmentswithineachrepresentation.Allcomparisonsareposthocdiagnosticsatnominal5%FPR.Whiskersshowpaired95%BCaintervals.",
+   "docx_only": "",
+   "ctx_docx": "msplit.Forpermissionsthiswasapaireddecreaseof3.69p"
+  }
+ ],
+ "tokens_only_in_main_pdf": {
+  "1": 1,
+  "2": 2,
+  "learn": 1,
+  "5": 2,
+  "Hs,cdenote": 1,
+  "6": 2,
+  "cin": 1,
+  "Tg": 3,
+  "s,cdenotes": 1,
+  "Hs,cwithin": 1,
+  "afor": 1,
+  "cis": 1,
+  "rg": 2,
+  "a,s,c(α)": 2,
+  "Í": 1,
+  "s,c1{za,s,c(x)": 1,
+  ">": 1,
+  "τa,s,c(α)}": 1,
+  "|Tg": 1,
+  "s,c|": 1,
+  "Rg": 1,
+  "a,s(α)": 1,
+  "s,cis": 1,
+  "gand": 1,
+  "Lsbe": 1,
+  "Am,sthe": 1,
+  "mwhen": 1,
+  "Pm,sthe": 1,
+  "mwith": 1,
+  "ΔCTK": 2,
+  "m,s=": 3,
+  "Δpool": 2,
+  "Δtotal": 1,
+  "m,s+": 1,
+  "m,s.": 1,
+  "Fsfor": 1,
+  "Lsto": 1,
+  "Fsand": 1,
+  "3": 2,
+  "4": 2,
+  "αquantiles": 1,
+  "αvalues": 1,
+  "tconfidence": 1,
+  "36807f0,": 1,
+  "9bf24e3.": 1,
+  "tinterval": 1,
+  "7": 2,
+  "8": 2,
+  "9": 1,
+  "ttests": 1,
+  "https://d": 1,
+  "oi.org/10.2478/popets": 1,
+  "https://proceedings.iclr.cc/paper_files/paper/2": 1,
+  "026/hash/e25858a93f4efc2efb1391f4169c7c81": 1,
+  "https://doi.org/10.1371/journal": 1,
+  ".pone.0339907": 1,
+  "https://doi": 1,
+  ".org/10.3390/e24070919": 1,
+  "140130–140145.": 1,
+  "https://doi.org/10": 1,
+  ".1109/ACCESS.2026.3732173": 1,
+  "https://proceedings.mlsys.org/paper_files/paper/2020/has": 1,
+  "h/1f5fe83998a09396ebe6477d9475ba0c": 1,
+  "https://doi.org/10.100": 1,
+  "7/s10791": 1,
+  "https://doi.org": 1,
+  "/10.1038/s41598": 1,
+  "ing": 1
+ },
+ "tokens_only_in_docx": {
+  "in": 1,
+  "learning": 1,
+  "CTK": 2,
+  "the": 2,
+  "to": 1,
+  "for": 2,
+  "and": 2,
+  "a": 1,
+  "be": 1,
+  "with": 1,
+  "is": 2,
+  "total": 1,
+  "1.": 2,
+  "2.": 2,
+  "3.": 2,
+  "4.": 2,
+  "5.": 2,
+  "when": 1,
+  "within": 1,
+  "tests": 1,
+  "denote": 1,
+  "Hs,c": 2,
+  "c": 2,
+  "Ts,c": 3,
+  "g": 6,
+  "denotes": 1,
+  "ra,s,c": 2,
+  "(α)": 2,
+  "=": 3,
+  "{za,s,c(x)>τa,s,c(α)}": 1,
+  "|Ts,c": 1,
+  "g|": 1,
+  "Ra,s": 1,
+  "g(α)": 1,
+  "Ls": 2,
+  "Am,s": 1,
+  "m": 2,
+  "Pm,s": 1,
+  "Δm,s": 5,
+  "pool": 1,
+  "+": 1,
+  "pool.": 1,
+  "Fs": 2,
+  "values": 1,
+  "α": 2,
+  "quantiles": 1,
+  "t": 3,
+  "confidence": 1,
+  "texttt{36807f0},": 1,
+  "texttt{9bf24e3}.": 1,
+  "interval": 1,
+  "6.": 2,
+  "7.": 2,
+  "8.": 2,
+  "9.": 1,
+  "https://doi.org/10.2478/popets": 1,
+  "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e25858a93f4efc2efb1391f4169c7": 1,
+  "c81": 1,
+  "https://doi.org/10.1371/journal.pone.0339907": 1,
+  "https://doi.org/10.3390/e24070919": 1,
+  "140130–": 1,
+  "140145.": 1,
+  "https://doi.org/10.1109/ACCESS.2026.3732173": 1,
+  "https://proceedings.mlsys.org/paper_files/paper/2020/hash/1f5fe83998a09396ebe6477d9": 1,
+  "475ba0c": 1,
+  "https://doi.org/10.1007/s10791": 1,
+  "https://doi.org/10.1038/s41598": 1
+ },
+ "words_pdf": 16276,
+ "words_docx": 16296
+}

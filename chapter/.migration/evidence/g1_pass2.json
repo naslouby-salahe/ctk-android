@@ -1,0 +1,95 @@
+{
+ "n_blocks_pandoc": 198,
+ "n_blocks_docx": 212,
+ "mismatches": [
+  {
+   "op": "replace",
+   "pandoc": [
+    [
+     "para",
+     "For each target □ in run □, □ denotes all test instances of members of □ within scope □. Thus, for the own-domain scope, this comprises rows from the target’s own domain; for the federation-wide scope, all such rows from all domains. Let □ be the score returned by arm □ for instance x, and □ its threshold corresponding to a nominal FPR of □. Then, provided there is non-zero support in the relevant scope, the recall achieved at target □ is □ where □ is the average of □ over all targets with sufficient support, in scope □. For the main federation-wide endpoints, this is all targets such that □ is non-empty; and for the main own-domain endpoints, all targets with 15 or more own-domain test rows from their assigned families. All corresponding arms have the same number of targets in the denominator. For a fixed scope □ and FPR □, let □ be the recall of the local detectors, □ the recall of learner □ when the assigned families are absent from all domains, and □ the recall of learner □ with assigned families available at peers. Then: □ All means of differences are over all pairs of runs for each seed, and are given as percentage points. The central column, corresponding to full exposure, provides □ for the corresponding quantity, allowing the difference □ to be calculated as an indication of possible improvement. As with the other arms, this is an estimate based on a finite test set from a fitted model, and there is no necessary relationship between □ and values from the other arms."
+    ]
+   ],
+   "docx": [
+    [
+     "para",
+     "For each target □ in run □, □ denotes all test instances of members of □ within scope □. Thus, for the own-domain scope, this comprises rows from the target’s own domain; for the federation-wide scope, all such rows from all domains. Let □ be the score returned by arm □ for instance x, and □ its threshold corresponding to a nominal FPR of □. Then, provided there is non-zero support in the relevant scope, the recall achieved at target □ is"
+    ],
+    [
+     "para",
+     "where □ is the average of □ over all targets with sufficient support, in scope □. For the main federation-wide endpoints, this is all targets such that □ is non-empty; and for the main own-domain endpoints, all targets with 15 or more own-domain test rows from their assigned families. All corresponding arms have the same number of targets in the denominator. For a fixed scope □ and FPR □, let □ be the recall of the local detectors, □ the recall of learner □ when the assigned families are absent from all domains, and □ the recall of learner □ with assigned families available at peers. Then:"
+    ],
+    [
+     "para",
+     "All means of differences are over all pairs of runs for each seed, and are given as percentage points. The central column, corresponding to full exposure, provides □ for the corresponding quantity, allowing the difference □ to be calculated as an indication of possible improvement. As with the other arms, this is an estimate based on a finite test set from a fitted model, and there is no necessary relationship between □ and values from the other arms."
+    ]
+   ]
+  },
+  {
+   "op": "insert",
+   "pandoc": [],
+   "docx": [
+    [
+     "h1",
+     "References"
+    ]
+   ]
+  }
+ ],
+ "equal_blocks": 192,
+ "replace_detail": [],
+ "tables": {
+  "pandoc": 5,
+  "docx": 8,
+  "detail": [
+   {
+    "n": 1,
+    "pandoc_rows": 7,
+    "docx_rows": 7,
+    "pandoc_cells": 28,
+    "docx_cells": 28,
+    "same_sequence": false
+   },
+   {
+    "n": 2,
+    "pandoc_rows": 5,
+    "docx_rows": 5,
+    "pandoc_cells": 15,
+    "docx_cells": 15,
+    "same_sequence": true
+   },
+   {
+    "n": 3,
+    "pandoc_rows": 6,
+    "docx_rows": 6,
+    "pandoc_cells": 30,
+    "docx_cells": 30,
+    "same_sequence": true
+   },
+   {
+    "n": 4,
+    "pandoc_rows": 7,
+    "docx_rows": 7,
+    "pandoc_cells": 21,
+    "docx_cells": 21,
+    "same_sequence": false
+   },
+   {
+    "n": 5,
+    "pandoc_rows": 7,
+    "docx_rows": 7,
+    "pandoc_cells": 28,
+    "docx_cells": 28,
+    "same_sequence": false
+   }
+  ]
+ },
+ "math": {
+  "pandoc_math_nodes": 173,
+  "docx_math_nodes_in_paragraphs": 48
+ },
+ "cites": {
+  "pandoc_cite_nodes": 50,
+  "docx_expected": 50
+ }
+}

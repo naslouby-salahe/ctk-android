@@ -1,0 +1,1582 @@
+                                                                                                               1
+
+
+
+                      Complementary Threat Knowledge in
+                      Federated Android Malware Detection
+                                       A Controlled-Exposure Study
+                     Salaheddine Naslouby1       Mohamed Lachgar2        Hamid Hrimech1
+                          1 LAMSAD Laboratory, National School of Applied Sciences,
+
+                                   Hassan First University, Berrechid, Morocco
+                                    2 L2IS Laboratory, Higher Normal School,
+
+                                   Cadi Ayyad University, Marrakech, Morocco
+
+
+                                                   Abstract
+Federated learning can benefit from peers’ examples of other Android malware families. To quantify this effect,
+CTK-Android compared the peer-present arm to the absent-everywhere arm, using the local model to account
+for any other benefit due to federation, across four market and era domains. At a nominal 5% false-positive rate,
+the peer exposure improved the average recall on locally unseen families over the whole federation, by 11.96
+percentage points, averaged over ten paired seeds (95% CI [9.15, 15.21]). There was also a positive contrast for
+the matched-replacement arms. However, the peer-present arm performed 3.61 percentage points worse than
+local training at detecting nonhidden malware. Over time, there was a positive federation-wide contrast using
+the wider set of static features, but a negative contrast using permissions.
+
+
+                                                Introduction
+Malware detection on Android has been an issue for many marketplaces, as well as other services, requiring
+some method of detecting malicious apps among many benign ones, using information available statically, that
+is, without executing the app. Many types of features derived from permissions, components and analysis of
+code may be relevant, to varying degrees, depending on the range of malware included in the training set (Arp
+et al., 2014, 2022; Mariconti et al., 2017). If the distribution of malware shifts away from those seen during
+training, there can be a degradation in performance, despite good results on the initial testing data (Haque
+et al., 2026; Pendlebury et al., 2019). However, the new app may have features in common with some known
+malware, so lacking a member of its family only marks a gap in training coverage rather than an inevitable
+detection failure.
+        Coverage varies with market and time period. AndroZoo collects apps from many sources, and LAMDA
+contains labeled features over time for a large range of apps in the Android ecosystem (Allix et al., 2016;
+Haque et al., 2026). Any one operator is limited to the apps received by its services, and can therefore only
+create labels on these. A second operator collecting from other markets, or over another time period, might
+have observed some members of a malware family missing from the first operator’s training set. But broader
+coverage alone gives little indication of who else should be included in collaborative training, what benefit
+would accrue to a local detector, or what it would sacrifice at its chosen alert rate.
+        Participants each train on their own data, and model updates are then combined (McMahan et al., 2017).
+However, this diversity may lead to very different local goals, and widely varying performance across clients
+(Gálvez et al., 2021; T. Li et al., 2020; X. Li et al., 2021). So there are many differences between a federated
+and a local model. In addition to more training data overall, including from a broader range of benign apps
+                                                                                                              2
+
+
+and malware families, the federated model will follow a different optimization schedule, combine updates
+from other clients, and potentially end up with a very different distribution of scores around the decision
+boundary. Even at the same nominal false-positive rate, separately calibrated thresholds can change which apps
+are flagged. Higher recall on a locally unseen family is therefore compatible with several explanations. In
+particular, training on peers’ other examples might have improved recall even if the relevant family were absent
+throughout the federation.
+       CTK-Android compares two arms, each run with the same total number of clients. In both arms the
+assigned family is withheld from its target client. In one arm, peers may see examples of the assigned family;
+in the other, the assigned family is withheld from all other clients as well. Both arms are tested against all
+members of the held-out families, at a common nominal operating point. The difference in recall between
+these two arms is therefore the complementary threat knowledge (CTK) due to exposure at peer clients. The
+difference between the arm where the assigned family is withheld everywhere, and the local-only case, gives
+an estimate of pooling, that is, residual collaboration. Together these show the extent to which the target’s
+threat may already be covered by existing collaboration, and the additional benefit of making relevant examples
+available at peers.
+       Both CELEST and CyberForce explicitly address the extent to which other participants’ data contribute
+to detecting threats (Feng et al., 2025; Ongun et al., 2025). In CELEST, federated detection is measured for
+malicious web traffic withheld locally. In CyberForce, the availability of different classes of attacks to each
+agent is varied, with one case of total absence from all agents, and the resulting choice of actions taken to
+mitigate is measured. Similarly, CTK-Android varies the availability of threats to clients in order to decompose
+Android binary-detection recall under a fixed-budget paired design. Further controls test whether the exposure
+contrast persists under tighter sample matching and whether exposure to unrelated families reproduces it.
+
+Research Questions
+RQ1. To what extent does peer exposure to locally unseen malware families improve federated detection recall
+     beyond generic pooling effects? Family permutation, wrong-family exposure, and matched replacement
+     all probe specificity and robustness to other confounders. The primary controlled-exposure decomposition
+     and the natural-scarcity sensitivity analysis provide estimates of each effect.
+
+RQ2. How do complementary threat knowledge gains vary across malware families, client domains, and
+     aggregation strategies? Learner comparisons, client- and family-level analyses, and expanded family
+     experiments identify where the gains and losses occur.
+
+RQ3. What trade-offs arise between unseen-family detection, nonhidden-malware recall, and false-positive
+     rates? Paired-learner and client operating-point analyses perform these comparisons on the relevant test
+     sets.
+
+RQ4. How robust are complementary exposure gains to changes in family selection, peer exposure dose,
+     feature representation, and evaluation protocol? Replication, exact-dose, representation and time-course
+     comparisons are each carried out according to their own protocol.
+
+Contributions and Chapter Organization
+   1. Controlled-exposure evaluation. The overall difference between the collaborative and local settings is
+      broken down into complementary exposure and residual collaboration. Four market-and-era domains
+                                                                                                                3
+
+
+      provide an identity-aware evaluation, with fixed client fit volumes, common sets of test samples, and
+      thresholds set independently for each setting and target.
+
+   2. Attribution across controls. A family permutation and a wrong-family placebo test whether the observed
+      gain depends on the relevant family labels and examples. The effect of the particular set of replacements,
+      of excluding multiple families from consideration, and of the chosen operating point is explored via
+      matched replacements, focal family exclusions, and calibration diagnostics.
+
+   3. Family and client heterogeneity. Family-level and client-level contrasts, expanded family sets, and
+      comparisons against local performance indicate the relative benefits to different families, the degree to
+      which peers compensate for losses in the absence arm, and the effects on minimum client performance
+      and on recall of nonhidden malware.
+
+   4. Exposure dose and representation. Controlled substitution allows the effective number of relevant
+      peer examples to be varied. As shown by an application-aligned comparison of representations, the
+      incremental benefit due to additional peer examples and the absolute rate of detection can vary in different
+      ways.
+
+   5. Operational and temporal trade-offs. Locally unseen malware and nonhidden malware, as well as
+      false positives, form the basis of comparisons between learners. Finally, the change in exposure-related
+      differences, as a function of protocol and representation, is investigated retrospectively over time.
+
+       After reviewing the role of controlled exposure in Android detection and federated learning more broadly,
+this chapter sets out the various contrasts of interest, data preparation and splits, model fitting, calibration,
+and statistical inference. Results address each of the four research questions in turn. Discussion considers
+implications for collaboration and screening, limitations, further work, and the conclusion.
+
+
+                                     Background and Related Work
+The benefit of collaborating varies according to the target of detection and to the nature of training support.
+There are established methods of generating features, large corpora and reasonable baselines against which to
+judge detection from the Android malware domain. A variety of schemes for distributing information, and
+of evaluating the benefit, have been investigated in the federated context. CTK-Android attempts to combine
+elements from both areas, in particular how access to examples of specific malware families affects binary
+application screening.
+
+Android Representations, Labels, and Evaluation
+Static analysis allows manifest permissions, components, and other code properties to be represented as a
+fixed-length vector of attributes. This is the approach taken by Drebin, using a very sparse vector and a
+linear classifier, so the weights assigned to individual features may provide some insight into the reason for
+classification (Arp et al., 2014). As permissions are coarse-grained, members of different families can share
+the same set. Changes to the set of available permissions can also lead to concept drift. Sabbah et al. (2026)
+looked at this in over 70,000 apps and found little difference in performance when deprecated and restricted
+permissions were ignored. Various properties of application code may allow more fine-grained separation. For
+example, MaMaDroid generates sequences over an abstraction of APIs invoked, and learns a set of Markov
+                                                                                                                   4
+
+
+chains giving the probability of moving between each pair of API abstractions (Mariconti et al., 2017), which
+supports comparison as the underlying set of APIs changes. Alternatively, some dynamic behaviour may be
+measured. M2FD combines static properties with the output of running the KronoDroid dynamic analysis
+(Augello et al., 2025). Each method varies with respect to the cost of obtaining measurements, robustness over
+time, and ability to distinguish one family from another. An unseen family may be readily detected if similar to
+known families according to the attributes measured. Similarly, a family may continue to be poorly detected,
+even when seen during training, if it is similar to many benign apps.
+       A number of factors affect the characteristics of the client domain. Applications and associated metadata
+are available from a number of sources via AndroZoo (Allix et al., 2016), and LAMDA provides samples over
+time, with a variety of static features, as well as family labels (Haque et al., 2026). All of these allow clients to
+differ from one another, for instance, in time period and source; however, this also means that many properties
+of the resulting data distribution can depend heavily on the choice of sources. In particular, the proportion
+of malware in a retrospective corpus can reflect its assembly and labeling rules. Prevalence in a constructed
+client therefore cannot substitute for a field estimate, because deployment precision at a given false-positive
+rate depends on deployment prevalence.
+       Family labels introduce another source of uncertainty. They can consist of synonyms, broad terms, or
+references to various strata within a hierarchy. For these reasons, it is appropriate to qualify any family label
+derived from an automated process. The AVClass2 system maps the different tags output by various antivirus
+vendors onto common categories (Sebastián & Caballero, 2020). Using a single fixed family mapping ensures
+that the training intervention and the test subgroup have a well-defined meaning. However, errors can still have
+an impact on both: they can determine what set of samples will be excluded during training and which samples
+will contribute to calculating recall. As such, families are used here to define the training intervention and one
+group for evaluation, with the binary class of being malware serving as the target variable.
+       The timing of samples relative to each other also impacts the reliability of results on a holdout set. As
+shown with TESSERACT, both the prevalence of malware and its temporal arrangement can have substantial
+effects on measured performance (Pendlebury et al., 2019). More broadly, one should consider what question
+the data sampling strategy answers, and identify possible leakage from future data or duplication (Arp et al.,
+2022). Grouped holdouts address specified forms of identity overlap, and chronological holdouts address
+whether the training inputs precede later test cases. None of them, however, ensure sensible feature computation,
+appropriate coverage of relevant families, or the selection of an operating point. Longitudinal and multi-modal
+data sets such as McNdroid allow study of many different aspects over time (Kamol et al., 2026), underscoring
+the importance of considering how sample eligibility and data representation vary with different splits.
+
+Federated Learning Under Uneven Threat Coverage
+FedAvg consists of alternating phases of local model training and aggregation via weighted averaging of model
+parameters (McMahan et al., 2017). The resulting update depends on both the local data distribution and the
+number of steps taken locally. To prevent excessive deviation of the local models from the current global
+parameters, FedProx includes an additional penalty term (T. Li et al., 2020), while FedBN keeps separate
+batch-normalization parameters at each client to deal with certain types of feature shifts (X. Li et al., 2021).
+Both are modifications of standard federated learning due to data heterogeneity, with no reference to an exposure
+variable.
+                                                                                                                   5
+
+
+       Missing support is one specific form of data heterogeneity: there may be sufficient numbers of examples
+for each level of an outcome variable, but no examples of a particular subgroup. It has been shown that
+convergence does not in itself guarantee good performance on rare outcomes (Shao et al., 2026). In FedP3E,
+clients receive noised prototypes of other classes. This may be considered a form of indirect knowledge
+about classes not represented locally (Darwish et al., 2025). Results on N-BaIoT are presented for disjoint
+and imbalanced settings, compared to FedAvg and FedProx. However, this problem arises from a somewhat
+different setup to that of withholding Android malware families inside a single positive class. Under CTK, the
+model would still have access to information about the other families, so the magnitude (and even direction) of
+benefit, if any, from exposure to a given family would need to be determined empirically.
+       A number of types of client heterogeneity have been considered. Lee (2023) considers IID, non-IID,
+and unbalanced splits of clients to FedAvg. FedHGCDroid uses both statistics and graphs to adaptively learn
+features for classifying various types of malware (Jiang et al., 2022). Ciaramella, Martinelli, Peluso, et al. (2026)
+compare various image-based classifiers trained on images extracted from APKs, some via federated learning,
+all against a central trainer given identical data, train/test splits, and models. For malware family classification
+using the Microsoft BIG 2015 dataset, Liu et al. (2026) use both images and tokens, aggregated via a method
+similar to FedBN. They consider IID, class-dominant non-IID and Dirichlet non-IID settings, comparing results
+across all of these, and across different models. Ciaramella, Martinelli, Santone, and Mercaldo (2026) take the
+best performing binary classifier and run two types of class activation maps. They then check the similarity
+between the produced heatmaps, using the Structural Similarity Index Measure. Augello et al. (2026) consider
+a scenario where a fraction of the clients have noisy labels and some further act as malicious Sybils. From the
+updates sent by each client they first identify “good” clients, and classify the remaining ones as either poor
+quality or malicious, based on a cluster-based distance measure. They then re-estimate the labels, using the
+current global model. When evaluated on the KronoDroid dataset (78,137 apps), this approach achieves good
+performance even when up to 80% of the training data are corrupted. The evaluation in that study therefore
+focuses on robustness to both corrupted clients and labels.
+       A number of studies investigate the extent to which federations can adapt to changes in their clients’
+data. In particular, M2FD tests the model on subsequent temporal slices, and trains either at fixed intervals,
+only initially, or in response to drift. Accuracy, F1 score and the number of retraining iterations are reported
+(Augello et al., 2025, Sections 4–5). Similarly, FL-MalDrift varies the degree and timing of drift between
+clients, comparing a range of methods (Patel, Tomar, Pateriya, & Haripriya, 2026). To alleviate both forgetting
+and the communication overhead, FL-CL-IDS uses a Page-Hinkley detector, an adaptively set elastic weight
+consolidation coefficient for each client, and skipping uploads after detecting drift. Four Android benchmarks
+were used (Khreasat & Villarrubia González, 2026). In an era-as-client design, the AndroZoo datasets
+corresponding to 2013–2017 and 2019–2023 are used as clients. The results of the federated approach are
+compared with centralized pooling and sequentially updated models with equivalent data availability. The
+performance of the federated model was at most 0.4 percentage points lower than that obtained with centralized
+pooling (Patel, Tomar, Pateriya, & Beg, 2026). All of these are relevant to the various exposure contrasts over
+time. However, they are concerned with adaptation to drift. In contrast, CTK seeks to quantify the focal-family
+exposure contrast over time, using a retrospective, time-ordered holdout.
+       LiM considers what information to reveal, as well as particular types of adversary (Gálvez et al., 2021).
+Liu et al. (2026) similarly consider different distributions over the set of malware families for each client. Under
+the class-dominant setting, each client has a set of dominant classes which are sampled more frequently than
+                                                                                                               6
+
+
+the rest, which split the remainder. They include results for IID and Dirichlet partitions as well. In a related
+CTK setting, one evaluation subgroup is held fixed (families absent from training at a given target), and one
+asks how the predictions on this group change as other clients are fed data. All these works only obtain results
+for their chosen threats.
+
+Comparing Exposure Designs
+CELEST provides a direct precedent for studying threats observed by a peer but absent from local training
+(Ongun et al., 2025). Two university networks were trained on different malware traffic types selected from
+Mirai, Gafgyt, and data-exfiltration malware. They were tested on the other’s assigned subset. Within each
+subset 80% was used for training and 20% for testing. Local and federated precision–recall AUC were reported
+for both universities, along with the false-positive rates of the global model at 90% recall. The focal type is
+always available at one peer. Hence this result reflects both seeing the focal type and training on others’ data.
+       CyberForce varies the number of agents not exposed to a given attack (Feng et al., 2025). For weak-
+heterogeneity, this ranges from a small number of agents missing an attack up to all agents missing it, and
+measures the proportion of correct mitigation actions on the omitted attack. Similarly, for related attacks, they
+measure if there are any benefits to having seen a related attack, and show results for both global and local
+policies. A common episode schedule fixes the amount of local optimization; only the attacks available to
+each agent vary. The all-agent absence arm is a substantive precedent for CTK’s federation-wide omission.
+Differences between these designs and their respective endpoints are summarized in Table 1.
+       A number of previous papers have used leave-one-family-out evaluation to quantify performance on
+unseen families. For example, Ishfaq et al. (2026) leave out various malware families, and Popoola et al. (2022)
+withhold botnet attacks in IoT. Such approaches are concerned with the extent to which the model will recognize
+other, unseen threats. A paired peer-present arm addresses a further question about the same focal subgroup:
+how well it is recognized once peers have been trained on examples of it.
+       Together, these studies show that local absence is measurable, that peer exposure can help, and that
+some detection or mitigation can persist under federation-wide absence. For screening of APKs, CTK-Android
+combines all three aspects, measuring each for the same eligible focal cases. It quantifies local-only ability to
+identify members of the focal family; the effect of collaboration, in the absence of any focal-family examples
+anywhere in the federation; and the further effect of peers’ examples. Holding the collaboration scheme and
+number of fits constant provides an interpretable measure of the effect of exposure. Various controls quantify
+the dependence on other aspects of the clients’ training sets and threshold. Finally, recall on nonhidden malware
+and separately for each client shows whether the exposure benefit comes with degradation elsewhere.
+
+
+                           Complementary Threat Knowledge Framework
+Assume 50% recall for a locally unseen family. If no client has seen it, collaboration improves this to 55%; if
+other clients have seen it, to 65%. Hence there would be 5 percentage points due to residual collaboration per
+se, and 10 points due to exposure to other clients’ examples of the target family. Combined, these account for
+the 15-point improvement relative to local training. All three sets of results would be measured on the same
+evaluation family and population. The study applies this comparison to paired runs in which a client may be
+allocated more than one family.
+                                                                                                                                    7
+
+
+Table 1
+Exposure Designs in CELEST, CyberForce, and CTK-Android
+
+Design dimension           CELEST (Ongun et al., 2025)         CyberForce (Feng et al.,             CTK-Android
+                                                               2025)
+Local absence              Each network omits the traffic      A selected fraction of IoT           The target client lacks the
+                           type assigned to the other.         agents lacks the attack type in      assigned family in both
+                                                               training.                            federated arms.
+Federation-wide            Outside the peer-exposure           Included at 100% attack-type         Paired with peer presence on
+absence                    comparison.                         omission.                            the same test cases.
+Training budget            Common split fraction per           Common episode schedule.             Fixed per-client fit budgets
+                           threat type. Matched total fit      Matched replacement of focal         and a stricter
+                           volumes are unreported.             training exposure is                 matched-replacement
+                                                               unreported.                          analysis.
+Endpoint and gain          Local versus federated              Mitigation-action accuracy on        APK recall at
+                           PR-AUC by network.                  omitted attacks across               client-calibrated thresholds.
+                           Federated FPR at fixed recall.      exposure and aggregation             Exposure and residual gains
+                                                               settings.                            defined separately.
+Attribution controls       Rotates focal traffic types.        Tests related-attack absence.        Label permutation and a
+                           Family-placebo tests are            Family-placebo tests are             wrong-family placebo, with
+                           unreported.                         unreported.                          replacement and calibration
+                                                                                                    checks.
+Time and client            Network-specific outcomes           Local and global policy              Retrospective chronological
+outcomes                   and separate time-separated         curves in related-attack tests.      holdout, nonhidden recall,
+                           deployment tests.                   Chronological holdout is             realized FPR, and worst-client
+                                                               outside this experiment.             outcomes.
+Note. The comparison refers to the authors’ full-text manuscripts (CELEST, Section IV-B and Table III; CyberForce, Section V-B,
+Tables IX–X, and Figures 4–5). PR-AUC is the area under the precision–recall curve. FPR is the false-positive rate. Mitigation-action
+accuracy is a policy endpoint for which a calibrated binary screen is inapplicable.
+
+Targets, Peers, and Exposure Conditions
+Let C denote the client domains. In run 𝑠, let H𝑠,𝑐 denote the set of malware families assigned to target client
+𝑐 ∈ C. All other participating clients are then peers for those families. Hence a given client may be a target for
+some families, but provide examples of other families. In the principal design, none of the rows belonging to
+these families are present in the target client’s fit sample. Each such family is thus locally unseen relative to this
+fit sample and assignment. Other examples may already be present elsewhere in the corpus, that is, at peers and
+in the held-out test split. This definition also permits several families to be held out simultaneously.
+        Table 2 shows the eligibility criteria for fit rows. The pairing determines the clients, targets and test set.
+All arms use the scores against a set of benign calibration rows for the relevant clients to determine a threshold.
+        Figure 1 shows details for a single target–family assignment. Here, both collaborative comparison arms
+share the same target fit sample. The family is eligible for inclusion at peers only in the peer-present arm, and
+the full-exposure panel shows where it can enter.
+        The same sequence of random seeds is used to complete each quota following any exclusions. Furthermore,
+for a given target client, its allocation of local examples might differ between the two collaborative arms,
+if it also serves as a peer for another assigned family. Such replacements may change the class and family
+composition across the federation. The matched-replacement and focal-family analyses in Section 6 examine
+how sensitive the exposure contrast is to these features of the design.
+                                                                                                                                      8
+
+
+
+
+Table 2
+Training Exposure Conditions for a Paired Run
+
+Arm                                  Eligible fit rows                                  Role in the comparison
+Local baseline                       Target’s own peer-present fit sample               Performance using only the client’s
+                                                                                        selected rows
+Absent everywhere                    Exclude every assigned family at every             Collaboration without assigned-family
+                                     client                                             examples
+Peer present                         Exclude each assigned family at its                Collaboration with relevant examples
+                                     target and allow it at peers                       available at peers
+Full exposure                        Allow assigned families in all client fit          Benchmark with target and peer
+                                     pools                                              exposure permitted
+
+
+
+
+Figure 1
+Controlled Exposure and Paired Evaluation
+
+  Assign one malware family to a target
+  Apply each exposure rule, then fill the same number of fit slots per client.
+
+
+      Local baseline                Absent everywhere                     Peer present                      Full exposure
+
+    Target                            Target                           Target                            Target
+
+    Peer A            Unused          Peer A                           Peer A                            Peer A
+
+    Peer B            Unused          Peer B                           Peer B                            Peer B
+
+
+
+
+         Local model                 Collaborative model              Collaborative model                 Central reference
+
+      Selected family              Other malware               Benign             Excluded                Replacement
+
+
+         Calibrate each arm on target benign rows and test on the same family rows
+
+                   Pooling = absent − local          CTK = peer − absent
+                                                                                                         Empirical headroom
+                                                                                                             reference
+                                       Total = peer − local
+
+
+Note. Sample symbols and counts are illustrative. The sampler fills the fixed budgets from eligible fit rows after exclusion. A peer can
+contribute without selected-family examples. The full-exposure panel illustrates the central reference used for empirical headroom.
+                                                                                                                 9
+
+
+Recall Contrasts
+                              𝑔
+For each target 𝑐 in run 𝑠, 𝑇𝑠,𝑐 denotes all test instances of members of H𝑠,𝑐 within scope 𝑔. Thus, for the
+own-domain scope, this comprises rows from the target’s own domain; for the federation-wide scope, all such
+rows from all domains. Let 𝑧 𝑎,𝑠,𝑐 (𝑥) be the score returned by arm 𝑎 for instance x, and 𝜏𝑎,𝑠,𝑐 (𝛼) its threshold
+corresponding to a nominal FPR of 𝛼. Then, provided there is non-zero support in the relevant scope, the recall
+achieved at target 𝑐 is                        Í
+                                                 𝑥 ∈𝑇𝑠,𝑐 1{𝑧 𝑎,𝑠,𝑐 (𝑥) > 𝜏𝑎,𝑠,𝑐 (𝛼)}
+                                                     𝑔
+                                   𝑔
+                                 𝑟 𝑎,𝑠,𝑐 (𝛼) =                    𝑔                  .                         (1)
+                                                               |𝑇𝑠,𝑐 |
+         𝑔                          𝑔
+where 𝑅 𝑎,𝑠 (𝛼) is the average of 𝑟 𝑎,𝑠,𝑐 (𝛼) over all targets with sufficient support, in scope 𝑔. For the main
+                                                          𝑔
+federation-wide endpoints, this is all targets such that 𝑇𝑠,𝑐 is non-empty; and for the main own-domain endpoints,
+all targets with 15 or more own-domain test rows from their assigned families. All corresponding arms have the
+same number of targets in the denominator. For a fixed scope 𝑔 and FPR 𝛼, let 𝐿 𝑠 be the recall of the local
+detectors, 𝐴𝑚,𝑠 the recall of learner 𝑚 when the assigned families are absent from all domains, and 𝑃𝑚,𝑠 the
+recall of learner 𝑚 with assigned families available at peers. Then:
+
+                                        ΔCTK
+                                         𝑚,𝑠 = 𝑃 𝑚,𝑠 − 𝐴𝑚,𝑠 ,                                                   (2)
+                                         pool
+                                        Δ𝑚,𝑠 = 𝐴𝑚,𝑠 − 𝐿 𝑠 ,                                                     (3)
+                                                                       pool
+                                        Δtotal                CTK
+                                         𝑚,𝑠 = 𝑃 𝑚,𝑠 − 𝐿 𝑠 = Δ𝑚,𝑠 + Δ𝑚,𝑠 .                                      (4)
+
+All means of differences are over all pairs of runs for each seed, and are given as percentage points. The central
+column, corresponding to full exposure, provides 𝐹𝑠 for the corresponding quantity, allowing the difference
+𝐹𝑠 − 𝐿 𝑠 to be calculated as an indication of possible improvement. As with the other arms, this is an estimate
+based on a finite test set from a fitted model, and there is no necessary relationship between 𝐹𝑠 and values from
+the other arms.
+       The pooling term represents the gain or loss from collaboration without assigned-family exposure relative
+to the local baseline, that is, all effects of having a different set of other rows, a different fitted model and a
+different threshold. Equation 2 therefore represents only the incremental effect of altering the extent to which
+assigned families’ examples are included at peers. It includes any consequent change in the mix of replacement
+rows, the fitted model and the calibrated threshold. Some of these effects are separately investigated using the
+other controls.
+
+
+                           Datasets and Controlled-Exposure Study Design
+The features are standard for Android analysis, but there is also substantial variation over time and across
+markets. As shown in Figure 2, the linked data set was split into four client domains with identity-disjoint
+partitions, each used for fitting, calibration and testing.
+
+Corpus and Client Construction
+The principal study used the LAMDA data set (Haque et al., 2026), comprising 1,008,381 samples: 369,906
+malicious and 638,475 benign. All files in this release were concatenated, and the number of features (925) and
+uniqueness of the SHA-256 were checked. All non-zero values were set to 1. As such, the features correspond
+to various attributes found in the manifest and disassembly, including permissions, components and API-related
+                                                                                                                                 10
+
+
+tokens. The supplied binary labels follow the source rules of at least four VirusTotal detections for malware
+and none for benign. These criteria were checked as part of the pre-processing, after which the samples were
+joined with AndroZoo (Allix et al., 2016) to obtain further information about each package and its market. All
+samples could be joined, and the number of detections reported by each data source was identical. However,
+this only confirms consistency between related data sets, and the labels are subject to the criteria applied by the
+original authors.
+       Only rows corresponding to exactly one market were retained, removing 72,592 rows applicable to more
+than one market, and 103,624 rows corresponding to other markets. Google Play apps were separated according
+to whether they appeared before or after June 2019. There was therefore one domain each for Anzhi and
+AppChina. This gives an unambiguous market allocation for all rows, allowing variation between markets and
+over time within a given market. The number of examples per class for each domain is given in Table 3. These
+vary according to the underlying distribution in each corpus.
+Table 3
+Client Composition After Source Linkage and Market Filtering
+
+                  Client                               Applications      Malware       Benign     Malware (%)
+                  Anzhi                                     104,287        90,801      13,486              87.07
+                  AppChina                                   88,282        73,578      14,704              83.34
+                  Google Play, before June 2019             319,122        75,985     243,137              23.81
+                  Google Play, from June 2019               320,474        17,200     303,274               5.37
+                  Total                                     832,165       257,564     574,601              30.95
+
+
+Figure 2
+Construction of the Primary Cohort and Evaluation Roles
+
+                   LAMDA static release                                          AndroZoo metadata
+              925 binary features after encoding                          Package names and market records
+
+
+                                       Link 1,008,381 records by SHA-256
+                                 Validate labels and check VirusTotal count agreement.
+
+
+                                Filter markets and form four client domains
+                                  Anzhi, AppChina, and Google Play split at June 2019
+
+
+                                         Group identities across domains
+                             Keep transitive package and exact-vector matches together.
+
+
+
+                          Fit 60%                      Calibrate 20%                          Test 20%
+
+
+
+                             Check support and assign target–family exposure
+
+Note. Source linkage uses SHA-256. The displayed percentages are split targets. Eligibility screening and exposure assignment follow
+component assignment to roles.
+                                                                                                                11
+
+
+Identity Groups, Partitions, and Target Eligibility
+Rows were considered related if they had the same package name and/or the same 925-bit vector. Taking the
+transitive closure of these two conditions gave 408,134 connected components comprising all 832,165 rows.
+As these might span more than one domain, all rows in a connected component were assigned to the same
+role. This limits leakage through common package names or identical vectors. However, repackaging under a
+different package name with a partly changed vector can remain undetected. Rows sharing a vector within the
+test role remain eligible for the primary row-based metrics.
+        For each seed, all components to be split were randomly ordered. Whole components were then allocated
+successively to fit, calibration and test data, to give a 60% fit, 20% calibration and 20% test allocation. No
+component was itself split. The first of 16 candidate partitions to give the largest number of eligible controlled
+and natural-scarcity target–family pairs was accepted. Eligibility was based on the number of examples in both
+the test and fit data, so selection conditions the estimated effects on partitions with sufficient family support.
+No prediction scores were used. Across the ten primary seeds, there were between 499,299 and 499,310 fit
+rows, 166,423 to 166,464 calibration rows and 166,402 to 166,433 test rows. The effects of other choices are
+considered using alternative split salts, allocating all rows from the same package together, and accepting the
+first candidate. The first-candidate analysis meets all the family evaluation requirements, but avoids the search
+over partition support.
+        Malware families were provided by LAMDA, based on mapping of VirusTotal family names using
+AVClass2 (Haque et al., 2026; Sebastián & Caballero, 2020). The retained cohort contained 144,295 malware
+rows (56.02%) assigned to one of 861 eligible named labels, 110,584 (42.93%) assigned to singletons and 2,685
+(1.04%) unknown. These figures indicate the extent of suitable family information. The study uses the supplied
+labels without independent annotation. Singletons and unknowns may be used in the binary classification, but
+not to define exposures.
+        All candidate families met a minimum threshold of 600 rows and appeared in two or more client domains.
+On alternate ranks down the list of descending support, families were assigned to the primary or replication set,
+breaking ties alphabetically. For any target-family combination, the requirements were: 20 or more rows fitting
+the target; 150 or more rows fitting one or more peers; 50 or more test rows across the whole federation; and
+500 or more rows remaining to fit the target once rows for this family were removed. Targets were chosen by
+seed, and families were taken in order, with the number of rows remaining to fit each target recorded. Thus
+each primary seed was allocated seven families. All 1,921 rows for frmy fit a single identity component, so it
+did not qualify for testing with any of the ten primary seeds. This shows a very high level of corpus support
+despite no rows available for testing. Thirty-two families met these criteria, and were similarly allocated to four
+interleaved batches.
+
+Training Samples and Design Extensions
+For each client, a seeded order of all admissible rows was drawn, sampling up to 6,000 rows without replacement,
+subject to the family exclusion rules. All main analyses met this maximum number of rows to sample for all
+clients and arms. As a sensitivity analysis, the budget was reduced to 1,500 rows. The support threshold of
+150 applies to the peer fit pool before sampling. For peer-present samples, there must also be at least one row
+from an assigned family. For the natural-scarcity study, pairs were eligible if the target held at most 5% of the
+observed family fit rows, provided there were at least 150 peer fits and 15 own-domain tests. All local family
+                                                                                                               12
+
+
+fits were thus admissible for sampling under the peer-present condition, so this ranges over zero and non-zero
+amounts of sampled target exposure. This complements the controlled-absence study.
+       Eligible family labels were randomly permuted, preserving their corpus counts and the binary labels.
+For the wrong-family placebo, other families were added to peers’ absence-arm samples, up to the desired
+number of additional rows. If there was insufficient support for these additions for any particular client, they
+were reallocated across eligible peers. For the matched replacement analysis, all other rows in the peer-present
+sample were kept fixed. An unused fit row of the appropriate binary designation, and, if possible, from the
+same month, from the same client, was used as the replacement.
+       All exact-dose designs begin with the samples in which the target family was absent everywhere. For
+each design, some number of rows from one assigned family was inserted into some number of eligible peers’
+training sets. All insertions therefore contain rows from one assigned family only, in a randomly ordered set
+common to all doses, and leave target exposure at zero. Thus, the effective dose corresponds to the number of
+rows from an assigned family included in peers’ training sets. Doses ranged from 0 to 200: specifically 0, 10,
+25, 50, 100 and 200. Insertion of zero rows gave the same set of rows as for the absent-everywhere samples.
+Hence, valid inferences can be made for doses in this range.
+       For this study, four input types were aligned on the intersection of their available SHA-256 identifiers.
+There were 554,136 apps in common, 170,256 malicious and 383,880 benign. These were represented by
+925 columns from LAMDA, 2,390 static features, 2,793 call graph features and 17,483 report features from
+McNdroid, all subject to filtering during fitting. Common sets of identities were assigned, and all eligible
+target-family pairs identified. All comparisons across representations were made using the common set of
+apps and target-family pairs. Hence, differences from using all apps in LAMDA reflect both the different
+representations and the restricted set of apps.
+
+Chronological Evaluation
+For the chronological study, rows were allocated to periods according to the LAMDA year-and-month field.
+According to LAMDA documentation, these correspond to AndroZoo submission dates (Haque et al., 2026),
+and so are only a proxy for the true date of each application. Various combinations of clients and periods were
+screened, requiring sufficient support for fit, calibration and family evaluation, including held-out test counts.
+The first feasible layout retained AppChina and merged the two Google Play cohorts. Only support counts
+were used to make these decisions, before model fitting. Periods were chosen consecutively, with fit ending
+before January 2018, calibration covering 2018, and testing from January 2019. Any components spanning
+more than one of fit, calibration and test, as well as those with invalid dates, were removed. This preserved the
+chronological ordering as well as the original identity isolation. There were therefore 153,680 rows available
+for fit, 37,945 for calibration and 319,040 for test across the two domains. Families and targets were assigned
+based on support during fit. Absence-arm budget feasibility and test support were then verified. All eight
+selected families had adequate federation-wide support; four also met the family-level own-domain criterion.
+        Ten externally specified manifest permissions were used, all with verified release-column mappings.
+Since the identity groups employ the broad representation, the same projected vector of permissions may appear
+under a number of roles. The wide static analysis employed the wider LAMDA release, with 25,460 columns
+prior to positive-prevalence screening and standardization (fitted on the training rows). This wider input space
+therefore inherits an upstream vocabulary drawn across years. Each representation also has a reference that
+randomly reassigns identity components within the same retained row universe. The client and target definitions
+                                                                                                                   13
+
+
+remain as specified, with the configured 60/20/20 proportions. So not only are the rows assigned to each role
+different, but per-client support may also differ. Both protocols start from the same retained row universe;
+thus these variations in the composition of the training and test populations mean that their contrast measures
+protocol sensitivity and can also reflect these membership changes.
+
+
+                                    Learning and Evaluation Protocol
+Models are fit under each exposure using the appropriate fit data, calibrated using benign applications from the
+same domain, and applied to the fixed test populations.
+
+Learners and Training Schedule
+The main detector was a multilayer perceptron with two hidden layers of 256 and 64 units respectively, ReLU
+activation, 0.1 dropout and one output logit. It was trained to minimize unweighted binary cross-entropy with
+logits, using Adam with a learning rate of 0.001 and zero weight decay, on shuffled batches of 256 rows. All
+learners used these shared settings, as detailed in Table 4. The local learner trains one independent detector
+per client. The central learner concatenates all chosen rows and trains a single detector. Both the central and
+federated learners use the same chosen rows within an arm, but their optimization schedules differ. All learners
+used the same per-client sampling budgets, but varied in the number of updates.
+
+Table 4
+Primary Learners and Training Schedules
+
+Learner                       Use of selected fit rows                    Schedule or scoring rule
+Local                         Fit a separate network at each client       10 epochs per client
+Central                       Fit one network on all selected rows        20 epochs on the pooled sample
+FedAvg                        Average client parameters by fit sample     20 rounds, two local epochs per round
+                              size
+FedProx                       Use FedAvg aggregation with a proximal      FedAvg schedule, strength 0.1
+                              term in each local objective
+FedAvg fine-tuning            Adapt each client’s copy of the shared      Two additional epochs per client
+                              model on its own fit rows
+Blend                         Combine condition-specific local and        Equal weights, followed by calibration
+                              shared sigmoid scores
+
+
+       FedAvg (McMahan et al., 2017) takes a weighted average over clients’ optimized parameters. So in each
+round all clients train starting from the common global set of parameters, using rows sampled for this purpose.
+The server then returns a weighted average of all clients’ final parameters, weighted by sample size. All clients
+in the main experimental arms had the same 6,000 rows available, so were equally weighted. FedProx followed
+the same training schedule, but augmented its local loss function with 𝜇/2 times the squared L2 distance from
+the global parameters sent down by the server (T. Li et al., 2020). Here 𝜇 = 0.1. For clarity, Figure 3 shows
+only the training stage. Subsequently, each client determines its own threshold, even given identical parameters
+downloaded from the global model.
+       Personalization can be done on the model parameters or on the scores. With fine-tuning, each client
+trains an extra copy of the FedAvg model on its selected rows. With blending, the condition-specific local and
+FedAvg models’ respective sigmoid outputs are averaged, before threshold selection. For local-heavy, this
+average is weighted 0.75 in favor of the local model. For linear, there are no hidden layers, just one output logit.
+                                                                                                                                      14
+
+
+Figure 3
+Federated Optimization and Operating-Point Calibration
+                                                       Repeat for 20 rounds
+  Model training
+                                                            Client 1
+                                                       Two local epochs
+
+     Server model                                                                                             Aggregate
+                                                            Client 2
+    Current parameters                                 Two local epochs                                    Weight by fit count
+
+
+                                Broadcast              Other clients                 Return states
+                                                       Two local epochs
+
+
+                                                                                                        Final shared model
+
+
+  Client-specific calibration and evaluation
+
+
+       Calibration scores                               Client threshold                             Held-out test rows
+      Use target benign rows.                        Use the benign quantile.                        Score and apply cutoff.
+
+
+
+Note. Clients return trained states for sample-weighted aggregation. A client’s calibration scores determine its threshold after training,
+which is then applied to held-out test scores.
+
+Gradient-boosted trees were run locally and centrally. All used the histogram method, with up to 100 trees,
+depth 6, and learning rate 0.1. Other feature learners were given inputs derived from the call graph and reports,
+after a positive-prevalence screen of 1% and standardization, again on the selected rows. The wide temporal
+static representation used the equivalent rule on the fit rows. Where there needed to be a single common set of
+inputs to all models, as with a federated model, all selected rows were used to learn this. Any privacy analysis
+would need to take this into account.
+
+Thresholds and Evaluation Populations
+Specifically, the threshold was set equal to the larger of the two adjacent empirical 1 − 𝛼 quantiles of the benign
+scores, calculated over the relevant client’s calibration data. Nominal 𝛼 values of 1%, 5% and 10% were
+evaluated, with 5% chosen as primary. Provided there were at least 10 rows expected to exceed this threshold
+(that is, the number of benign rows in the calibration set multiplied by 𝛼), this was regarded as an adequately
+calibrated operating point. Any test application with a score greater than, but not equal to, the threshold is
+flagged. It is possible to have many applications exactly equal to the threshold if the scores take a small number
+of distinct values. The realized FPR was calculated over all benign applications in the test set for that client.
+Hence it may deviate from the nominal value due to ties, the limited number of rows available for calibration,
+or shifts in the distribution of scores.
+       To calculate federation-wide unseen recall, all test rows belonging to any of the target’s families,
+irrespective of domain, were scored with the target’s threshold. There was therefore one value per target, with
+denominator equal to all such test rows, and an unweighted mean over all targets with non-zero denominators.
+Own-domain unseen recall was calculated similarly, but using only test rows from the target’s own domain.
+Targets were included in this mean if there were at least 15 applicable rows. These correspond to two different
+                                                                                                                  15
+
+
+questions: how well does the model perform on its own domain, and on all assigned families in the test data?
+The federation-wide primary endpoint is useful because some eligible families have little test data in the own
+domain. Using 5% provides a common calibration point for all models, and other nominal operating points and
+realized rates are also reported, which limits dependence on this choice.
+        The family-macro unseen recall gives equal weight to each federation-wide target-family recall with
+positive support. The micro version is the total number of hits in all applicable cells divided by the total number
+of test rows. Average nonhidden-malware recall computes the recall for each client on its own-domain test rows
+for all nonassigned malware, then averages over clients. The denominator includes ineligible family labels and
+possibly some families with no rows in the client’s sampled fit data. Overall malware recall similarly uses all
+nonhidden plus unseen rows in the clients’ own domains, and the micro version sums the numbers of hits and
+applicable rows.
+        Worst-client unseen recall was the minimum federation-wide unseen recall over all supported targets in
+each arm. As this could arise from different clients in different arms, an accompanying same-client comparison
+is needed to attribute deterioration to a named client. Worst-client false-positive rate was the maximum of
+the own-domain benign false-positive rates. AUROC and average precision were calculated for all clients
+having both classes represented in the own-domain test role, and averaged equally over these. These provide an
+indication of overall quality of ranking, independent of any choice of threshold.
+
+Paired Inference and Evidence Status
+All initial comparisons were conducted using seeds 100–109, with partition salt zero. The CTK, pooling
+and total differences for the main FedAvg endpoint were considered a single family. All quantities of interest
+are averages over paired differences, one for each seed. All intervals are bias-corrected and accelerated 95%
+bootstrap CIs based on 9,999 resamples of the paired differences (Zhang, 2026), correcting for bias and any
+asymmetry or other change in spread of this mean. Degenerate intervals are not reported. The number of
+positive seeds, and the result of an exact two-sided Wilcoxon signed rank test, corrected across the three
+comparisons, are also given (Hemerik, 2026, Section 3.6). The 3-percentage-point margin for CTK provides a
+measure of practical magnitude. For comparisons against local only models, the trade-offs permit degradation
+of up to 2 percentage points, on average, for recall on nonhidden malware, and an increase of up to 2 percentage
+points, on average, for the FPR. Where well calibrated, each arm was additionally assessed against its nominal
+target FPR on the macro test set, with a margin of 2 percentage points.
+       Different random seeds result in different partitions, targets and training sets. Thus pairing ensures the
+same values for all relevant quantities to be shared by the arms being compared. Multiple seeds provide some
+indication of variability due to these choices. However, the extensive overlap of families and data restrict any
+conclusions to those of direct interest. Paired 𝑡 confidence intervals, exact sign tests, and cluster bootstraps over
+identities provide some robustness to the level at which variability is assumed. Appropriate procedures are
+applied according to the design and quantity of interest, falling into one of four groups.
+
+Original confirmatory evidence. All three primary FedAvg contrasts use a common end-point, the same set
+     of seeds and the same multiplicity correction.
+
+Confirmatory sensitivities. The main study varies the set of families, training parameters, splitting criteria
+     and operating points. It is therefore of interest to see how robust the finding is under reduced levels of
+     exposure.
+                                                                                                                16
+
+
+Prospective extensions. There are fresh-seed analyses for: label shuffling; larger numbers of families; exact
+     dose; exposure to other, incorrect families; robust combination; and representations tailored to the task.
+     All have different target populations and corresponding summary statistics.
+
+Post-hoc diagnostics. To investigate the scope of the effect and alternative explanations, negative-transfer
+      reanalysis, matched replacement, supplemental calibration and inference analyses, and chronological
+      comparisons were also performed retrospectively.
+
+Reproducibility
+Code is available from https://github.com/naslouby-salahe/ctk-android, and relevant outputs are archived as
+part of 36807f0, generated using execution and analysis revisions, both 9bf24e3. Manifests are included with
+each release, specifying all relevant options, random seeds, budgets and exposure settings. They also give
+fingerprints of input data, corresponding to the LAMDA and AndroZoo releases used for the main experiments,
+the McNdroid set used for the alignment experiment, and the full LAMDA set used for the corresponding
+time-based experiment.
+       The base software environment was Linux, Python 3.12.3, PyTorch 2.14.0 (with CUDA 13.0), NumPy
+2.5.3, Polars 1.44.2 and scikit-learn 1.9.1. A pinned list of all dependencies and instructions to reproduce base
+runs are included with the corresponding code revision. The release provides all resolved run configurations,
+artifact digests, and three manifests of runs, corresponding to the three categories of extension: design, temporal
+and supplementary statistics. Together these allow the reported estimates to be traced back to the precise inputs,
+interventions, and analysis populations used to produce them.
+
+
+                                            Experimental Results
+The main study determines the extent to which the improvement with FedAvg is associated with the presence of
+target families in peers’ data. Subsequent studies assess the degree of family-specificity, partition gains and
+losses by client and family, and investigate the effects of dose, features, and time. All results are presented
+for a nominal false-positive rate (FPR) of 5%, unless otherwise stated. All levels and contrasts are in percent
+and percentage points, respectively. Square brackets denote corresponding paired 95% bias-corrected and
+accelerated (BCa) intervals, unless otherwise stated.
+
+Primary Decomposition and Natural Scarcity
+At the primary operating point, the local detector achieved a recall of 50.90% on locally unseen malware
+evaluated across the federation. FedAvg trained with all selected families absent reached 52.41%, and with the
+families available to peers, recall reached 64.36%. As Table 5 shows, the exposure contrast accounts for 11.96
+pp [9.15, 15.21] of the total 13.46 pp gain. CTK makes up most of this and was positive in all ten seeds. Both
+CTK and the overall gain were significant (Holm-adjusted signed-rank 𝑝 = .00586) in the three prespecified
+FedAvg tests. The pooling estimate was +1.51 pp [−4.15, 6.10], positive in seven of ten seeds (𝑝 Holm = .322),
+so it could reflect either a small gain or a small loss. The positive exposure contrast is also evident in an exact
+sign test (𝑝 = .00195) and a paired 𝑡 interval [8.28, 15.63] pp. Figure 4 shows these contrasts relative to the
+observed recall levels.
+       When fit rows from target families may contribute to fitting targets, the level achieved by FedAvg was
+67.64%. This provides a benchmark for the current learning scheme. For centralized fitting, the corresponding
+                                                                                                                                 17
+
+
+Table 5
+FedAvg Decomposition by Evaluation Population
+
+Recall metric                                                                    CTK (pp)           Pooling (pp)        Total (pp)
+Federation-wide client macro                                                       +11.96                +1.51             +13.46
+  95% interval                                                               [9.15, 15.21]       [−4.15, 6.10]       [8.82, 17.04]
+Own-domain client macro                                                            +10.85                −7.60               +3.26
+  95% interval                                                               [6.97, 15.25]     [−11.81, −4.03]        [1.26, 5.63]
+Federation-wide family macro                                                       +12.44                −1.87             +10.57
+  95% interval                                                              [10.09, 15.55]       [−6.41, 2.58]       [6.63, 14.20]
+Note. Entries are paired effects across ten seeds at nominal 5% FPR. The confirmatory test family comprises the three contrasts in
+the first metric row. The other rows explore alternative summaries of unseen-family recall. Rounding is applied after computing the
+decomposition.
+
+Figure 4
+Federation-Wide Recall and the Primary FedAvg Decomposition
+
+                               Arm levels                                             Paired effects
+
+            Local reference            50.90
+                                                                           Pooling
+
+             FedAvg absent              52.41
+                                                                               CTK
+                FedAvg peer                            64.36
+
+                                                           67.64              Total
+                 FedAvg full
+
+                                  50           60          70                         −5      0       5       10      15
+                                          Recall (%)                                          Recall change (pp)
+
+Note. The left panel shows seed-mean recall for the local comparator and three FedAvg arms. The local comparator uses the target’s
+peer-present fit subset. Both panels use federation-wide unseen recall, averaged over target clients at nominal 5% FPR. Whiskers on
+paired effects show 95% BCa intervals.
+
+CTK was +13.10 pp [10.29, 16.70], for an overall improvement of +15.17 pp [9.69, 19.21]. Thus there was a
+substantial contrast when all fit rows were available to each learner. As all collaborative methods allow the same
+number of fits per learner and include data from other clients, the remaining contrast is between collaboration
+without target families and local fitting, reflecting both data composition and algorithm.
+       With own-domain results, the interpretation is rather different. The FedAvg exposure contrast was
++10.85 pp versus a residual of −7.60 pp, so the total benefit was +3.26 pp. This smaller total gain is relevant to
+whether one would wish to score only an individual client’s local stream. A client can still face a sizeable loss
+from collaboration with absent families. All eligible target-family cells contribute equally to the family-macro
+exposure estimate of +12.44 pp. By contrast, the micro-pooled estimate of +6.58 pp [4.64, 8.65] was influenced
+by families contributing many test examples.
+       Under natural scarcity, any one family qualified for inclusion in a given target’s fit set if the target held
+no more than 5% of the rows in that family’s fit pool. Thus, some individual target examples could enter the
+peer-present fit sets, according to the outcome of fixed-budget sampling. Overall, CTK was +11.19 pp [9.46,
+12.59] and pooling +9.66 pp [6.64, 12.71], for a total gain of +20.85 pp [16.68, 23.87], with all ten seeds
+positive for both. Exposure within the own domain was +9.79 pp [6.92, 12.51], with negative pooling (−4.66 pp
+[−6.71, −2.11]). Joint absence excludes rows from both targets’ and peers’ fit sets. Hence, the natural-scarcity
+                                                                                                                             18
+
+
+difference may reflect changes in exposure to target families as well as changes in exposure to peers. There
+were 99 seed, target, family triplets contributing to this federation-wide result under natural scarcity, compared
+with 70 under controlled exposure. The residual also reflects variation in eligibility criteria and numbers of
+evaluation rows between the different arms.
+
+Attribution, Replacement, and Calibration
+Permuting family labels keeps the proportion of each eligible label constant, but removes most or all
+correspondence with the properties of the malware. When used to define the arms, this determines if randomly
+assigning other groups of comparable size to targets would yield a CTK benefit. For the ten original seeds, the
+FedAvg estimate was +0.30 pp [−0.36, 1.02] federation-wide. Repeating with ten new seeds, the federation-wide
+result was −0.21 pp [−0.83, 0.51], and the pre-chosen own-domain endpoint satisfied the pre-specified criterion
+for equivalence, that is, it lay completely within 3 pp of 0 (−0.07 pp [−0.77, 0.60]). For the original seeds, the
+corresponding interval exceeded the 3 pp upper bound slightly. Figure 5 shows the federation-wide result for
+this null comparison relative to the arms with meaningful family assignments.
+       Here the absent arm was augmented with examples from other eligible families at peers. This determines
+if exposure to an arbitrary collection of coherent families would give rise to a similar benefit. Pooling primary
+and replication sets for each of ten seeds, the mean benefit from these placebos was −0.54 pp [−1.36, 0.20].
+Peers present performed better than placebo by +10.04 pp [8.35, 12.28], with all ten seeds positive; the
+corresponding figures were +14.45 pp and +5.82 pp for primary and replication sets. Since peers could be
+redistributed among eligible families subject to the constraints, this is a test of specificity, allowing some
+variation in target composition.
+
+Figure 5
+Negative Controls and Matched Replacement for Family Exposure
+
+
+
+
+                     Original permutation
+
+                        Fresh permutation
+
+                  Wrong family − absent
+
+          Correct family − wrong family
+
+         Matched replacement · primary
+
+     Matched replacement · replication
+
+                                                   −3          0           3          6           9          12         15
+                                                              Federation-wide recall change (pp)
+
+                                 Original confirmatory control              Prospective           Post-hoc
+
+
+Note. Whiskers show paired 95% BCa intervals at nominal 5% FPR. Permutations use client-macro recall. The placebo pools eligible
+family pairs from both sets within seed, and matched replacement reports each set separately. The shaded ±3 pp band marks the
+practical margin. The prospective permutation study applied its prespecified equivalence criterion to its own-domain endpoint.
+
+
+       For the post-hoc matched-replacement analyses, all peer-present fit samples were used to determine which
+positions should be replaced in the corresponding absence-arm samples. Thus, only positions corresponding to
+                                                                                                              19
+
+
+one of the chosen families were affected. Client, ground truth and total number of examples per client were
+unchanged. Where possible, examples were taken from the same month, or failing that, with the same ground
+truth. The corresponding federation-wide FedAvg effect was large: +11.60 pp [9.97, 13.55] for the primary
+families and +5.73 pp [4.00, 7.99] for the replication families. Combining all valid pairs of families in the two
+groups, there was an improvement of +8.61 pp [7.46, 10.00], positive in every seed. The pooled own-domain
+estimate was +7.10 pp [4.93, 10.15]. Given the restrictions on the replacement examples, it seems very unlikely
+that sample count or class balance alone could account for such a large improvement. However, the intervention
+still changes the distribution of input features, which can affect optimization and calibration.
+        The thresholds chosen for each arm can also affect the observed contrasts. The mean of 70 FedAvg
+family-pair contrasts, using scores stored during the primary study, was +12.44 pp with arm-specific calibration
+and +12.77 pp at equal FPR (by interpolating along the test ROC curves). Applying the same absent-arm
+threshold to both arms gave +17.33 pp, with a +1.61 pp mean paired difference in realized FPR. Any single
+numerical threshold can correspond to different positions on the two score scales. The exposure effect persists
+when comparing at equal empirical FPR, a comparison that serves as a diagnostic because it involves test
+negatives.
+        As two additional indications of the bounds of this effect, if all families other than the focal one were
+allowed to be included as exposures, the mean effect of peers versus none was +10.70 pp [8.33, 13.82]. Also,
+focal absence gave a higher recall than no families present by a mean of +1.26 pp [0.09, 2.75]. So the size of
+effect of exposure depends to some extent on the other families available for exposure. For robust aggregation
+on the prospective data, the mean, trimmed mean and coordinate median were +9.50, +9.16 and +13.76 pp
+CTK, respectively, over all sets of families. Each method of aggregation alters the way standard updates are
+aggregated. Permutations and placebos assess whether other, unrelated, families may give an improvement;
+matched replacement assesses the effect of more closely matching the overall distribution of fits, focal absence
+alters which other families may be excluded, and equal FPR assesses dependence on threshold. All provide
+evidence of some benefit due to exposure to other relevant families.
+
+Learning Strategies and Competing Detection Objectives
+Table 6 compares the displayed peer-present models with local training on detection criteria that can diverge.
+Centralized learning gave the highest federation-wide recall. Blending gave the highest own-domain and
+nonhidden-malware recall among those models. FedAvg improved worst-client federation-wide recall by +14.88
+pp [8.76, 22.64] over local training. Here the minimum over all clients is taken within each arm, so the worst
+client may differ between arms. Anchoring the comparison to the local worst client, as a post-confirmatory
+check, gave a total gain of +16.05 pp [9.25, 25.90]. The two worst-client estimates answer different questions.
+The former compares the minimum recall obtained by each strategy, while the latter follows the client with the
+lowest recall under local training.
+       Against equivalent models trained locally, FedAvg with peers improved recall over all unseen examples
+in the federation by +13.46 pp, and recall over all unseen examples in the target client domains by +3.26 pp.
+Recall over nonhidden examples in the target domains at the same nominal FPR decreased from 73.06% to
+69.46%, a paired change of −3.61 pp [−4.50, −2.85]. All ten seeds showed a decrease, and the mean change
+exceeded the study’s 2 pp practical tolerance. Pooling all types of unseen and nonhidden malware for each
+target client, client-macro recall changed by −3.39 pp [−4.18, −2.69]. There was little change in overall FPR:
+mean realized FPR changed by +0.11 pp [−0.10, 0.26] and worst-client FPR changed by +0.25 pp [−0.06,
+                                                                                                                                  20
+
+
+Table 6
+Performance by Learning Strategy in the Primary Study
+
+                                                                                      Recall (%)                    Test FPR (%)
+Learner                                                                  Fed.       Own       Worst   Nonhidden     Mean      Worst
+Local                                                                  50.90     50.67        28.92       73.06      4.99      6.35
+FedAvg                                                                 64.36     53.93        43.79       69.46      5.09      6.60
+FedProx                                                                64.55     55.98        37.90       72.13      5.09      6.52
+FedAvg fine-tuning                                                     62.16     51.64        40.35       69.33      5.03      6.34
+Blend                                                                  63.66     57.21        37.63       74.77      5.12      6.60
+Centralized                                                            66.07     56.27        41.42       72.92      5.10      6.52
+Note. Collaborative models are evaluated in the peer-present condition, at nominal 5% FPR. Fed. is federation-wide unseen recall, Own
+is own-domain unseen recall, and Worst in the recall group is the minimum client recall on the federation-wide unseen population.
+Nonhidden recall uses own-domain malware outside the assigned families. Worst FPR takes the maximum over clients within each
+seed before averaging across seeds.
+
+0.54]. Hence, along with the substantial improvement on the families of interest, there was a decrease in overall
+malware recall in these domains, and little change in the aggregate false-positive rate.
+       Figure 6 shows how strategy choice changes these trade-offs. Relative to local training, the nonhidden loss
+was smaller with FedProx (−0.93 pp [−1.78, −0.17]) and similar with fine-tuning (−3.74 pp [−5.31, −2.82]).
+An equal blend increased nonhidden recall by +1.70 pp [1.23, 2.17]. Its CTK (+9.73 pp) was intermediate
+between FedProx (+13.20 pp) and fine-tuning (+8.20 pp). An alternative blend, with 75% of the weight on the
+local score, increased nonhidden recall by +1.81 pp and the worst-client unseen recall by +4.59 pp. It also
+retained more nonhidden detection and improved the own-domain unseen average, whereas FedAvg showed the
+largest point gain in worst-client unseen recall among the displayed strategies.
+
+Figure 6
+Recall Trade-Offs for Learning Strategies Relative to Local Training
+
+                            Own-domain                         Nonhidden                              Worst-client
+                            unseen                             malware                                unseen
+                  FedAvg
+
+                 FedProx
+
+             Fine-tuning
+
+                    Blend
+
+                  Central
+
+                                 0        5      10            −6      −3       0         3           0      8       16      24
+                                  Paired recall change relative to local training (pp)
+
+Note. Collaborative models use the peer-present arm. Whiskers show paired 95% BCa intervals from controlled exposure at nominal
+5% FPR. Worst-client recall takes the minimum across eligible federation-wide targets in each arm.
+
+
+      Further discrimination metrics add information. In a post-confirmatory check of FedAvg peer-present
+versus local, the overall AUROC decreased by .0117 and average precision by .0201, although the federation-
+wide unseen recall increased. In nine of ten seeds, none of the aggregate scores showed a targeted gain of at least
+                                                                                                                                21
+
+
+3 pp under the study’s masking criterion. The targeted gain also coincided with reduced overall own-domain
+recall. As each metric relates to a different aspect of performance on the test set, joint reporting is important.
+
+Client and Family Heterogeneity
+Federation-wide exposure gains were +8.35 pp at Anzhi, +7.58 pp at AppChina, +9.18 pp at Play early, and
++32.03 pp at Play late. The latter figure is based on only six seeds, but each contributed an average of 107
+own-domain unseen trials. Hence this is the largest estimate, despite being the least supported. In its own
+domain, the +43.45 pp exposure gain at Play late combined with pooling of −29.84 pp to give +13.61 pp total.
+Play early improved overall by +6.48 pp on tests drawn entirely from its own domain. The corresponding totals
+for Anzhi and AppChina were −2.80 and −0.40 pp, both consistent with no change. Anzhi also lost 6.93 pp of
+nonhidden recall. Figure 7 displays the federation-wide estimates for each target beside those for each family.
+      Revmob gained +33.38 pp [25.22, 44.57] due to exposure, more than offsetting pooling of −8.45 pp.
+Leadbolt gained +27.75 pp [22.72, 32.86] due to exposure, with a small residual positive effect of +1.05
+pp. Their initial federation-wide recalls in the joint-absence arm were quite low, 18.75% and 31.29%. By
+contrast, Dowgin had 76.68% recall with joint absence, rising to 85.22% with all families exposed. CTK was
+essentially zero, +0.14 pp [−2.17, 1.75], but there was a substantial residual of +11.23 pp. It also showed
+a peer-minus-focal-absence effect of +3.62 pp and a focal-absence-minus-joint-absence effect of −3.48 pp,
+indicating dependence on the configuration of other families. Airpush benefited from both exposure and
+pooling. Adwo, gappusin and hiddad all benefited from exposure but had slightly negative total effects. With
+only 28.68% recall with all families exposed, hiddad demonstrates that limited performance can persist even
+with direct target exposure under this representation.
+
+Figure 7
+Complementary Exposure Gain by Family and Target Client
+
+
+                       By family                                                    By target client
+
+            revmob
+                                                                           Anzhi
+                                                                       (8 seeds)
+            leadbolt
+
+               adwo                                                    AppChina
+                                                                      (10 seeds)
+            airpush
+                                                                       Play early
+          gappusin                                                    (10 seeds)
+
+             hiddad
+                                                                        Play late
+             dowgin                                                    (6 seeds)
+
+                          0      10     20     30      40                             0        15       30        45
+                                      CTK (pp)                                                      CTK (pp)
+
+
+Note. The two panels show descriptive estimates from the primary controlled-exposure setting at nominal 5% FPR. Whiskers show
+paired 95% BCa intervals. Family estimates use ten seeds. Target-client estimates use the seeds in which the client contributed a
+qualifying target assignment.
+                                                                                                                                     22
+
+
+       A cell-level reanalysis was done to measure the extent to which exposure repaired damage initially caused
+by pooling. This gave a “repair” term of +3.55 pp in the federation-wide family-macro analysis, with +9.16
+pp from gains beyond repair and −0.28 pp due to harmful exposure. So about 28% of the positive effect of
+exposure could be attributed to repairing the effect of pooling. At the own-domain cell level, repair was 55%
+of the positive effect. Note that repair applies to each unseen-family cell prior to averaging. The separate
+nonhidden population accounts for the losses in Table 6.
+       For the prospective 32-family extension, the average effect was +6.51 pp, with a standard deviation across
+families of 7.49 pp. For 23 families the absolute point estimate was at least 3 pp, including contrasts in either
+direction. There was a positive correlation between distance to the nearest known-family centroid and CTK
+(Spearman 𝜌 = .408, 95% interval [.088, .662]). This was less pronounced for the 27 families common to all
+fresh seeds (𝜌 = .294, 95% interval [−.076, .589]). As the distances depend on which families are included,
+they can explain the response of any particular family only with limited confidence.
+
+Exact Peer Exposure Dose
+In the prospective exact-dose study, the number of examples from a given family to be included in each of the
+peers’ lists was varied. Specifically, 0, 10, 25, 50, 100 or 200 total examples across all peers were allowed. The
+target’s list contains no examples from this family, and each client’s total number of training examples remains
+unchanged. No discrepancies in the number of examples exposed were detected in any of the 70 primary-set or
+77 replication-set seed-by-family pairs at any dose level. Since the zero-dose model performed exactly the
+same as the joint-absence model, the values in Figure 8 represent increases relative to no exposure.
+
+Figure 8
+Recall Gain at Realized Peer Exposure Doses
+
+                                    Own domain                                       Federation-wide
+       Family-macro CTK (pp)
+
+
+
+
+                               20
+
+                               15
+
+                               10
+
+                                5
+
+                                0
+
+                                    0 10 25   50        100                200      0 10 25   50       100                   200
+                                                   Effective fit examples per selected family across peers
+
+                                                     FedAvg          Central         3 pp practical benchmark
+
+Note. Effects are relative to zero exposure. The prospective study gives equal weight to eligible family pairs within each seed, with the
+two family sets pooled at nominal 5% FPR. The cross at zero marks the common reference. Whiskers show paired 95% BCa intervals.
+
+
+       On average, FedAvg showed increases of +2.92 pp [2.31, 3.64], +4.90 pp [3.87, 5.89] and +12.48 pp
+[10.14, 14.91] at 10, 25 and 100 peer examples. The smallest nonzero dose gave an increase in all ten seeds, but
+the interval includes 3 pp, so it may not be practically important. Whether the direction of effect was consistent
+is thus a distinct question. Increasing from 100 to 200 peer examples gave a mean FedAvg increment of +2.01
+                                                                                                                             23
+
+
+pp [−0.06, 4.06]. Centralized learning gained +4.61 pp [1.62, 7.21] over the same increment, to reach +17.95
+pp [15.09, 20.26] at 200 against +14.49 pp [11.26, 17.57] for FedAvg. Both increment estimates are exploratory.
+There appears to be a general trend of increasing response with more peer examples, though the final FedAvg
+increment is compatible with a small decline or further improvement.
+       For 200 peer examples, primary-set improvement was +50.80 pp for revmob and +34.96 pp for leadbolt,
+compared to only −0.78 pp for dowgin. There can therefore be considerable variation between families for a
+fixed number of peer examples. There are many possible dose rows, some corresponding to close relatives, so
+the number of distinct features may grow more slowly.
+
+Sensitivity to Feature Representation
+The choice of representation may influence the benefit of adding family samples, as well as baseline detection in
+their absence. The prospective extension compared LAMDA static features with three McNdroid representations
+on the same 554,136 SHA-256-aligned applications, with identical identity-group partitions, client assignments,
+and family labels. The prespecified priority group (hiddad, gappusin, and revmob) comprises families that
+performed poorly in terms of full-exposure recall across tested learners with LAMDA. Leadbolt, airpush, and
+dowgin form a contrast group with generally much better full-exposure recall. Adwo was kept separate, since
+its poor performance was observed only for the original multilayer perceptron; and frmy was not eligible in
+any of the ten aligned seeds. Supported families were given equal weight within each seed to obtain these
+group-level results. Table 7 shows the difference in each alternative representation’s FedAvg exposure contrast
+relative to the aligned LAMDA contrast.
+Table 7
+Differences in FedAvg CTK Relative to Aligned LAMDA Static Features
+
+                                                           Federation-wide (pp)                     Own-domain (pp)
+Representation                                              Priority            Contrast             Priority         Contrast
+McNdroid static                                               +8.01               −0.22                +7.99             +8.73
+  95% interval                                        [3.56, 10.54]       [−2.55, 1.53]        [0.95, 14.81]     [5.90, 11.61]
+Call graph                                                    +9.03             +16.06                 +9.31           +11.61
+  95% interval                                        [5.53, 12.35]      [11.97, 20.13]        [4.17, 14.71]     [5.01, 18.31]
+Report JSON                                                   −6.12               −6.99                −7.33             −2.97
+  95% interval                                      [−9.91, −3.87]     [−10.06, −4.09]      [−14.56, −2.53]      [−9.06, 6.04]
+Note. Values are paired differences between CTK contrasts at nominal 5% FPR. Own-domain priority summaries use nine matched
+seeds because that group had no qualifying own-domain pair in seed 338. All other columns use ten. The group-level CTK intervals
+are exploratory.
+
+       Call graphs enlarged CTK in both groups and in both populations. McNdroid static features enlarged
+CTK for the priority group in both populations, but for the contrast group only in its own-domain test population.
+Report JSON decreased federation-wide CTK in both groups. Absolute recall is a separate measure. A larger
+CTK may be due to an inferior absent detector, a superior peer-present detector, or both. With centralized
+training on the contrast group, call graphs increased federation-wide full-exposure recall by +7.65 pp [4.28,
+10.32], and decreased own-domain full-exposure recall by −6.88 pp [−10.75, −1.74]. So under FedAvg,
+the contrast group benefited more from exposure to peers with call graphs, while under central training its
+full-exposure outcomes moved in opposite directions across the two test populations.
+       It was also of interest to see if these contrasts remained when recall was compared at a common realized
+test FPR. At equal empirical FPR, call graphs increased the contrast-group federation-wide CTK by +16.42 pp
+                                                                                                                                  24
+
+
+[11.93, 21.94] relative to LAMDA. McNdroid static increased it by only +0.32 pp [−1.07, 1.18], and report
+JSON changed it by −5.59 pp [−9.22, −2.37]. All of these are retrospective measures, based on the ordering
+of scores on the test negatives. They are consistent with the differences between representations obtained
+when calibrated separately on each arm. Mean realized FPR across the two FedAvg exposure arms varied only
+between 4.96% and 5.07% across the four representations. However, several centralized runs exceeded the
+aggregate tolerance for nominal 5% FPR, with Anzhi above 13% in each flagged representation run. So average
+FPR and the distribution of client alert burdens are quite different summaries of calibration.
+
+Chronological Evaluation
+The same retrospective fit, calibration and test periods were used for the ten-permission and wide-static
+representations of AppChina and Google Play. Eight target families had adequate support across all clients
+in the federation, and four also achieved adequate support within their own domain. Figure 9 shows the
+corresponding evaluation periods and exposure contrasts for these two representations, relative to the equivalent
+groups of randomized baselines. Residual and total gains, the change in nonhidden recall and realized FPRs are
+shown in Table 8.
+Table 8
+FedAvg Under Chronological and Grouped Random Reference Splits
+
+                                                                                   Federation-wide unseen recall (pp)
+Representation and split                                                   CTK [95% interval]           Pooling                Total
+Permissions, chronological                                               −3.81 [−5.76, −1.69]             +4.09               +0.28
+Permissions, randomized                                                   −0.12 [−0.51, 0.18]             −1.05               −1.17
+Wide static, chronological                                               +13.94 [11.48, 17.38]            +3.00              +16.94
+Wide static, randomized                                                  +24.68 [20.38, 27.94]            +4.00              +28.68
+                                                                              Nonhidden recall       Mean FPR         Peer-present
+Representation and split                                                            total (pp)        total (pp)    mean FPR (%)
+Permissions, chronological                                                                 +0.92          +0.62                 5.12
+Permissions, randomized                                                                    −0.32          +0.57                 2.02
+Wide static, chronological                                                                 +0.45          −0.71                 6.95
+Wide static, randomized                                                                    −1.26          +0.01                 4.93
+Note. All results are post-hoc diagnostics at nominal 5% FPR, based on seeds 340–349. Totals compare peer-present with local training.
+The grouped randomized references preserve the eligible source population and target assignments while changing fit, calibration, and
+test membership.
+
+
+      For chronological permissions, federation-wide recall for local, absent-everywhere and peer-present
+arms was 17.09%, 21.18% and 17.37% respectively. The CTK contrast was therefore −3.81 pp, compared with
+pooling of +4.09 pp [1.67, 6.67], for a total gain of +0.28 pp [−3.26, 3.58]. All but two of the ten seeds were
+negative (signed-rank 𝑝 = .01367 uncorrected; exact sign test 𝑝 = .10938). There was also a negative contrast
+on the family-macro average of −2.16 pp [−3.13, −1.23]. Restricting to the own-domain population, the CTK
+contrast was +2.80 pp [1.89, 3.82], for a total gain of +3.93 pp [2.55, 4.83]. Centralized models showed a
+federation-wide exposure contrast of −5.06 pp [−7.05, −2.79] and, on average, a lower FPR than local models.
+      For all ten seeds, wide-static FedAvg retained a positive exposure contrast on these rows. The federation-
+wide gain was +13.94 pp, and +22.13 pp [18.91, 25.49] within its own domain. In both tracks, the federation-wide
+exposure contrast was less under a chronological split than under a grouped random split. For permissions this
+                                                                                                                               25
+
+
+Figure 9
+FedAvg Exposure Contrasts Under Chronological and Reference Splits
+
+
+                      Fit                                   Calibrate                                 Test
+                 Before 2018                               Calendar 2018                          2019 onward
+
+
+
+
+       Permissions · chronological
+
+
+         Permissions · randomized
+
+
+        Wide static · chronological
+
+
+          Wide static · randomized
+
+                                            −5         0         5       10        15       20        25       30        35
+                                                                       FedAvg CTK (pp)
+
+                                                             Federation-wide               Own domain
+
+Note. The timeline shows the executed chronological windows. The grouped randomized references use the same eligible source
+population and target assignments within each representation. All comparisons are post-hoc diagnostics at nominal 5% FPR. Whiskers
+show paired 95% BCa intervals.
+
+was a paired decrease of −3.69 pp [−5.64, −1.61], and −10.74 pp [−16.19, −5.80] for wide static. Changing
+the split strategy also changes family support and test membership.
+       On the common chronological population, wide-static CTK was higher than permissions by +17.75 pp
+[14.48, 21.75] federation-wide. Nominal targets were common, but the actual FPRs differed. Wide-static’s peer-
+present detector had mean FPR of 6.95% and mean worst-client FPR of 9.36%; permissions correspondingly
+had 5.12% and 8.94%. Under grouped randomized evaluation, peer-present mean FPR was 4.93% and 2.02%,
+respectively. For wide-static under chronological FedAvg, exposure to peers altered the mean FPR by −0.54 pp
+[−1.48, 0.80], relative to joint absence. So there was a positive effect on recall, together with a higher overall
+FPR for wide-static, although little change in FPR due to exposure per se.
+
+Robustness Across Study Conditions
+The original FedAvg federation-wide CTK contrast depended on the nominal FPR. At 1% it was +7.85 pp [3.90,
+12.87] and at 10% it was +13.78 pp [11.67, 17.01]; alternate partition salts gave between +11.20 and +12.90
+pp at 5%. The first-candidate partition diagnostic yielded +12.67 pp [9.51, 15.59], a paired shift of +0.72 pp
+[−0.66, 2.07] from the support-selected partition. This shift is uncertain under the alternative grouping-based
+assignment. But it is useful as a direct check on the choice among candidate splits, since the corpus and
+eligibility framework are otherwise unchanged.
+       Positive effects continued under lower training budgets, tighter or looser family support, and package-only
+grouping. The linear FedAvg sensitivity showed +9.37 pp [7.54, 10.97], and the centralized gradient-boosted
+trees gave +10.18 pp [7.59, 13.70]. The original replication-family-set based FedAvg estimate was lower at
++5.08 pp [2.28, 7.10]. Under micro pooling, deduplicating the primary test lowered the estimate from +6.58 to
+                                                                                                                26
+
+
++5.40 pp [3.67, 7.00], whereas eliminating the most prevalent test families raised it to +14.02 pp [10.99, 18.07].
+Hence the weight attached to common families strongly affects these measures, and so both cell-balanced and
+volume-weighted outcomes are reported.
+       Each of these four questions is addressed to varying degrees. For RQ1, a substantial proportion of the
+measured primary federation-wide gain can be attributed to the exposure contrast, although the remainder
+will vary with the particular design and population. For RQ2, there are examples of repair, strong benefit and
+limited response as a function of family, domain and strategy, even under matched exposure. For RQ3, benefits
+to unseen families coexist with costs in nonhidden-malware recall, with the balance altered by the level of
+personalization; realized FPR is also client-dependent. For RQ4, most effects hold up under a variety of splits,
+families and learners, tend to increase with the amount of exposure within the range studied, but are sensitive to
+the features and details of the evaluation protocol. The chronological results indicate that the exposure contrast
+remains informative when aggregate collaboration yields little gain, or when a different representation retains a
+clear benefit.
+
+
+                                  Discussion and Practical Implications
+Comparison to local-only models indicates whether collaboration improved detection on a specified population.
+The absent-everywhere arm allows assessment of how much improvement was associated with access to the
+selected families. Thus, in the primary federation-wide FedAvg analysis, most of the benefit could be attributed
+to the peer-exposure increment. However, in own-domain evaluation, the gain from restoring family exposure
+first had to offset the loss from collaboration seen in the absent-everywhere arm. The naturally scarce scenario
+also showed a positive exposure contrast, with a larger positive residual than the primary scenario; however,
+its eligibility and test populations differ, and the contrast can include scarce target-side examples as well as
+peer examples. Taken together, these comparisons show why a single federated-versus-local estimate gives an
+incomplete account of the value of collaboration.
+
+Interpreting Evidence of Family-Specific Benefit
+The budget-matched comparison gives the primary estimate. The permutation control asks whether random
+groups of similar size yield a similar increment. The wrong-family placebo tests whether any advantage arises
+from supplying coherent examples from other families, given the constraints imposed by that method. In the
+stricter replacement design, the binary class and client of each replaced slot are preserved, with preference given
+to examples from the same month. Both family sets retain a positive exposure contrast under that design. The
+focal-family exclusion shows the effect of removing only the focal families while the other assigned families
+remain available. Reading recall at the same empirical test FPR also preserves the exposure signal. These
+all suggest it is unlikely that simply adding more applications, any other malware, an altered proportion of
+positives and negatives, or a more permissive test operating point would by itself be sufficient to explain the
+observed benefit. Each check uses its own eligible population and contrast. They provide complementary
+evidence about the intervention, with feature composition, model fitting and threshold selection still part of the
+pathway to a detected application.
+       Contrasts within families indicate what types of deficits may be corrected. Revmob benefits from
+correction of a pooling loss and further improves on the local baseline. Leadbolt has substantial benefit from
+exposure, with only a small positive residual. For dowgin, recall under joint absence was already fairly high,
+and its near-zero joint CTK estimate combined a positive focal contrast with a negative difference between the
+                                                                                                                 27
+
+
+two absence arms. It is therefore desirable to know precisely what contrast is intended. In addition, the amount
+of family-specific support, number exposed, recall under each type of absence and full-exposure recall can
+all be informative as to whether there is little to gain over a high level of recall, or poor performance despite
+exposure. Some of the variability over the larger set of families may be explained by feature novelty, although
+this effect is less pronounced over the families eligible in all seeds. Overall, these analyses support empirical
+differences between families, and hence the importance of testing sensitivity to the choice of eligible strata.
+
+Choosing Operating Outcomes for Clients
+These analyses considered the extent to which models could detect the assigned families across the federation.
+The corresponding own-domain analyses considered performance over the target client’s applications, provided
+there were a sufficient number eligible for evaluation. Performance across the federation may indicate poor
+overall coverage of the target family, although giving little indication of performance for any one client. Ideally,
+the number eligible for evaluation locally, and the proportion of clients with no eligible applications for a given
+family, would also be reported. The minimum over all clients in an arm gives one summary of performance
+over individual clients. Alternatively, following the initially weakest client under local training within each
+paired run gives another relevant summary.
+       An example of the dangers of basing a decision only on unseen recall is given by the main FedAvg result.
+As well as the improved own-domain unseen performance, there was decreased recall on nonhidden cases and
+on all own-domain malware, with little change in mean realized FPR. Nonhidden cases include all other cases
+in the target’s test malware population, so may include some families absent from the sampled fit set. The net
+benefit depends upon the relative proportions of unseen to nonhidden cases and the relative penalties associated
+with false negatives and positives. Mean client-macro FPR may hide large values experienced by some clients,
+as indicated by the maximum client and worst-performing target.
+       Nonhidden recall was less degraded with FedProx than with FedAvg. There was also some gain in
+nonhidden recall from equal-weight blending compared to local. However, the greatest improvement in the
+federation-wide minimum was estimated for FedAvg in the primary comparison. These observations argue
+for evaluating candidate strategies on paired held-out test rows at operating points appropriate for each client.
+Once requirements for nonhidden recall and the benign false-positive rate were chosen on development data,
+later rows could then be used to compare candidate strategies before adoption. Initially weak clients could be
+monitored alongside the overall minimum, with flagging of insufficient support for a client-specific comparison.
+
+Using the Framework Under Drift
+Assigning roles according to time order decreased the federation-wide contrasts in each feature track compared
+with group randomization. There was still a positive contrast for the wide static features. For the permission-only
+chronology, the positive own-domain contrast and the negative federation-wide contrast apply to different sets
+of test rows. In addition, the realized FPRs differed between the wide and permission-only detectors, and both
+methods of splitting rows into groups affected which rows were tested. All of these factors must be considered
+when deciding how to represent and test over time.
+       For future collaborative detection studies, this contrast would allow one to determine whether there is an
+advantage to choosing particular peers to provide as much complementary coverage as possible, subject to
+an overall fit budget. With a positive exposure increment and a negative residual, retaining the local detector
+might be as important as acquiring the missing family. With a small increment but a positive residual, it would
+                                                                                                                 28
+
+
+be desirable to know the gain from a broader training distribution. A negative exposure contrast would suggest
+investigation of the representation, training composition and decision threshold, possibly on later cohorts. Thus
+all aspects could be probed, including negative transfer, under the same protocol.
+
+
+                                              Threats to Validity
+The primary result comes from an intervention comparing pairs of volume-matched arms on a single corpus.
+Many issues bear on its interpretation: the nature of any change caused by manipulating exposure, which
+target–family pairs may be assessed, and the degree to which the constructed setting matches the intended
+application. The matched-replacement and retrospective chronological studies address two specific limitations
+of this original experiment.
+
+Construct and Internal Validity
+CTK reports the change in recall for a fitted and calibrated detector. Replacing fit rows can change the other
+families, covariates, and optimization trajectory. In the stricter replacement diagnostic, the client, budget and
+binary class are kept unchanged, and the alternative from the same month is selected where possible, depending
+on data availability. The focal-family diagnostic shows that the contrast can also depend on which other families
+are excluded. So these are various ways of assessing sensitivity to the intervention. None identify which
+features or learning mechanisms drive the results. The retrospective equal-FPR readout uses test negatives to
+locate the operating point, so should only be interpreted as score discrimination near that empirical FPR.
+       The antivirus-derived family labels supplied are useful to define reproducible sets of samples for consistent
+comparison. However, the observed label coverage only indicates the availability of labels, and gives no direct
+estimate of their accuracy (Sebastián & Caballero, 2020). The identity components separate exact package
+and feature-vector matches between different roles. Related samples with distinct grouping keys can retain
+similarities between roles. Such overlap is a general source of bias in security evaluation (Arp et al., 2022).
+The partition search and other eligibility criteria will tend to select target–family pairs with good representation
+among both the fitted and test rows. The first-candidate diagnostic probes this partition selection rule. Weakly
+labeled, sparse or temporally unsupported families remain underrepresented, so the measured means apply only
+to the evaluable strata.
+
+Statistical and Temporal Validity
+All ten primary seed pairs were from the same corpus, allowing reuse of many applications and families. The
+paired BCa intervals reflect only the variation across the implemented draws. The signed-rank, sign and paired
+𝑡 tests offer various measures of consistency of sign and size of differences. Resampling by identity cluster
+assesses robustness to multiple samples from a common source. None of these constitute replication on other
+corpora. Various subgroups may be based on smaller numbers of seeds. Any apparent significance of an
+exploratory comparison should be judged in light of the overlap of test samples and the multiplicity of tests.
+       The main grouped partitions require all specified identities to be disjoint, but may include applications
+from overlapping periods. The retrospective chronological diagnostic imposes separated periods for fitting,
+calibration and testing, restricted to the eligible market subset (Pendlebury et al., 2019). The recorded month is
+only a proxy for collection time and may differ from when an analyst first encountered the application. The
+broad feature vocabulary was defined in an upstream release. Although the transformations applied to the fit
+data, and the chronological order of roles, establish the timing of the retained rows, demonstrating that the
+                                                                                                               29
+
+
+upstream vocabulary was available at an earlier date requires separate provenance. The grouped randomized
+reference varies the rows assigned to each role and their extent of support, over the same source universe. Its
+comparison with chronology therefore characterizes the two protocols as implemented, and does not identify
+the effect of chronology under a fixed test population.
+
+External and Operational Validity
+All four primary client domains are derived from the same corpus. Hence class proportions, family support
+and fit budgets all reflect this benchmark, and cannot be used to estimate those of independent organizations.
+A prospective system would face enrollment changes, delayed labels, failures to compute some features, and
+shifts in the distribution of benign scores. Arm-specific calibration estimates thresholds from whatever benign
+observations are available. Actual alert counts depend on realized client FPR and deployment volume. The
+simulation did not measure communication cost or analyst workload. The ability of clients to update each
+other introduces an additional channel for disclosure of properties of other clients’ training data. The extent of
+such disclosure, effects of shared preprocessing, and robustness to malicious participants all require separate
+evaluation.
+
+
+                                        Future Research Directions
+An external chronological replication should pre-specify a set of targets (organizations or collection streams)
+and keep the representation and operating objectives constant within each time comparison. Further, limiting
+upstream features and labels to those known at each cutoff would allow the timing of the entire pipeline to be
+audited. Successive windows could then be used to assess whether the differences in CTK, residual pooling
+and realized FPR persist. In addition, recording sparse and excluded family strata would allow an inability to
+estimate recall to be distinguished from weak detection in supported strata.
+       Given appropriate summary information received prior to fitting, a range of potential partner organizations
+could be identified. Candidate collaborators could then be compared at matched communication and fit budgets.
+For example, the benefit of obtaining further relevant examples, either from an existing peer or from another
+domain, on subsequent unseen and nonhidden malware could be assessed. The observed dose variation
+motivates investigating a range of volumes, with client-specific reporting.
+       Client-specific model selection could incorporate requirements for retained nonhidden recall and realized
+FPR. Both thresholds and base models could then be chosen using appropriate development sets, and assessed
+on subsequent test data. Such a multi-organization experiment would also allow communication cost, latency
+and update leakage to be assessed under a specified threat model. This could include how privacy interventions
+affect performance on rare family strata.
+
+
+                                                 Conclusion
+How much of an increase in federated detection was due to other clients training on examples of some of the
+unseen families of interest cannot easily be determined. CTK-Android allows this contribution to be directly
+measured, running one set of experiments where these families are withheld from all other clients, and an
+equivalent number allowing other clients to train on examples of them. Residual collaboration can similarly be
+assessed from the performance of the local model. For FedAvg, complementary exposure accounted for 11.96
+percentage points, and so for most of the total increase due to federation. Both wrong-family and permutation
+                                                                                                               30
+
+
+baselines indicated an effect specific to these families, and there was still an effect when using stricter sample
+matching. All of these provide further evidence of an effect of complementary exposure, although this could
+act via the learned classifier and operating threshold.
+       Clients could experience decreased recall due to residual collaboration from other clients, have this
+offset by complementary exposure, see little or no effect of complementary exposure, or see reduced recall.
+All of these behaviors were observed to varying degrees for different families and clients. In particular, the
+overall improvement for unseen families under FedAvg was at the expense of decreased detection of other,
+nonhidden malware compared with the local model. Under chronological evaluation, there was a positive
+federation-wide effect of complementary exposure when wide static features were used, but a negative effect
+when only permissions were used. In light of the relatively high false positive rates incurred by many models, it
+is clear that other measures including coverage, chosen operating point and test set composition are needed in
+addition to overall recall. It is also useful to quantify residual collaboration and local performance to identify
+the types of malware whose non-detection may be compensated for by federation.
+
+
+                                         AI Assistance Disclosure
+OpenAI Codex assisted with editing the existing chapter for scientific clarity and readability, checking reported
+values against archived evidence, and revising manuscript graphics from the study protocol and archived results.
+
+                                                  References
+Allix, K., Bissyandé, T. F., Klein, J., & Le Traon, Y. (2016). AndroZoo: Collecting millions of Android apps
+        for the research community. Proceedings of the 13th International Conference on Mining Software
+        Repositories, 468–471. https://doi.org/10.1145/2901739.2903508
+Arp, D., Quiring, E., Pendlebury, F., Warnecke, A., Pierazzi, F., Wressnegger, C., Cavallaro, L., & Rieck, K.
+        (2022). Dos and don’ts of machine learning in computer security. 31st USENIX Security Symposium,
+        3971–3988. https://www.usenix.org/conference/usenixsecurity22/presentation/arp
+Arp, D., Spreitzenbarth, M., Hübner, M., Gascon, H., & Rieck, K. (2014). Drebin: Effective and explainable
+        detection of Android malware in your pocket. Proceedings of the Network and Distributed System
+        Security Symposium. https://doi.org/10.14722/ndss.2014.23247
+Augello, A., De Paola, A., & Lo Re, G. (2025). M2FD: Mobile malware federated detection under concept drift.
+        Computers & Security, 152, Article 104361. https://doi.org/10.1016/j.cose.2025.104361
+Augello, A., De Paola, A., & Lo Re, G. (2026). Federated learning for robust malware detection under noisy
+       labels and malicious Sybils. Proceedings of the Joint National Conference on Cybersecurity (ITASEC
+       & SERICS 2026), 4198. https://ceur-ws.org/Vol-4198/paper5.pdf
+Ciaramella, G., Martinelli, F., Peluso, C., Santone, A., & Mercaldo, F. (2026). A method for real-world
+       privacy-preserving Android malware detection through federated machine learning. Information and
+       Software Technology, 189, Article 107892. https://doi.org/10.1016/j.infsof.2025.107892
+Ciaramella, G., Martinelli, F., Santone, A., & Mercaldo, F. (2026). An explainable privacy-preserving method
+       for mobile malware detection through federated machine learning. International Journal of Information
+       Security, 25(3), Article 102. https://doi.org/10.1007/s10207-026-01268-4
+Darwish, R., Abdelsalam, M., Khorsandroo, S., & Roy, K. (2025). FedP3E: Privacy-preserving prototype
+       exchange for non-IID IoT malware detection in cross-silo federated learning [Preprint]. arXiv.
+       https://doi.org/10.48550/arXiv.2507.07258
+                                                                                                             31
+
+
+Feng, C., Huertas Celdrán, A., Sánchez Sánchez, P. M., Kreischer, J., von der Assen, J., Bovet, G., Martínez
+       Pérez, G., & Stiller, B. (2025). CyberForce: A federated reinforcement learning framework for
+       malware mitigation. IEEE Transactions on Dependable and Secure Computing, 22(4), 4398–4411.
+       https://doi.org/10.1109/TDSC.2025.3547005
+Gálvez, R., Moonsamy, V., & Diaz, C. (2021). Less is more: A privacy-respecting Android malware classifier
+        using federated learning. Proceedings on Privacy Enhancing Technologies, 2021(4), 96–116. https://d
+        oi.org/10.2478/popets-2021-0062
+Haque, M. A., Hossain, I., Kamol, M. M., Alam, M. J., Amalapuram, S. K., Talukder, S., & Rahman, M. S.
+       (2026). LAMDA: A longitudinal Android malware benchmark for concept drift analysis. The Fourteenth
+       International Conference on Learning Representations. https://proceedings.iclr.cc/paper_files/paper/2
+       026/hash/e25858a93f4efc2efb1391f4169c7c81-Abstract-Conference.html
+Hemerik, J. (2026). Multiple testing [Lecture notes]. arXiv. https://doi.org/10.48550/arXiv.2606.26781
+Ishfaq, H., Shah, J. H., Saleem, R., & Afzal, M. (2026). A distributed framework for zero-day malware detection
+         using federated ensemble models. PLOS One, 21(1), Article e0339907. https://doi.org/10.1371/journal
+         .pone.0339907
+Jiang, C., Yin, K., Xia, C., & Huang, W. (2022). FedHGCDroid: An adaptive multi-dimensional federated
+        learning for privacy-preserving Android malware classification. Entropy, 24(7), Article 919. https://doi
+        .org/10.3390/e24070919
+Kamol, M. M., Lopez, J., Nowmi, S. R., Rivas, E., Haque, M. A., Raff, E., Piplai, A., & Rahman, M. S.
+       (2026). McNdroid: A longitudinal multimodal benchmark for robust drift detection in Android malware
+       [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2605.06894
+Khreasat, M. K. M., & Villarrubia González, G. (2026). Drift-aware federated continual learning for privacy-
+       preserving Android malware intrusion detection. IEEE Access, 14, 140130–140145. https://doi.org/10
+       .1109/ACCESS.2026.3732173
+Lee, S. (2023). Distributed detection of malicious Android apps while preserving privacy using federated
+        learning. Sensors, 23(4), Article 2198. https://doi.org/10.3390/s23042198
+Li, T., Sahu, A. K., Zaheer, M., Sanjabi, M., Talwalkar, A., & Smith, V. (2020). Federated optimization in
+         heterogeneous networks. In I. Dhillon, D. Papailiopoulos, & V. Sze (Eds.), Proceedings of machine
+         learning and systems (pp. 429–450, Vol. 2). https://proceedings.mlsys.org/paper_files/paper/2020/has
+         h/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html
+Li, X., Jiang, M., Zhang, X., Kamp, M., & Dou, Q. (2021). FedBN: Federated learning on non-IID features
+         via local batch normalization. The Ninth International Conference on Learning Representations.
+         https://openreview.net/forum?id=6YEQUn0QICG
+Liu, S., Zhang, W., Yang, T., Li, G., & Zhang, L. (2026). Federated multimodal malware classification under
+         non-IID data. Cybersecurity, 9(1), Article 197. https://doi.org/10.1186/s42400-026-00630-2
+Mariconti, E., Onwuzurike, L., Andriotis, P., De Cristofaro, E., Ross, G., & Stringhini, G. (2017). MaMaDroid:
+       Detecting Android malware by building Markov chains of behavioral models. Proceedings of the
+       Network and Distributed System Security Symposium. https://doi.org/10.14722/ndss.2017.23353
+McMahan, H. B., Moore, E., Ramage, D., Hampson, S., & Agüera y Arcas, B. (2017). Communication-efficient
+     learning of deep networks from decentralized data. In A. Singh & J. Zhu (Eds.), Proceedings of the
+     20th international conference on artificial intelligence and statistics (pp. 1273–1282, Vol. 54). PMLR.
+     https://proceedings.mlr.press/v54/mcmahan17a.html
+                                                                                                               32
+
+
+Ongun, T., Boboila, S., Oprea, A., Eliassi-Rad, T., Hiser, J., & Davidson, J. (2025). CELEST: Federated
+       learning for globally coordinated threat detection. IEEE Transactions on Information Forensics and
+       Security, 20, 10434–10448. https://doi.org/10.1109/TIFS.2025.3614442
+Patel, A., Tomar, D. S., Pateriya, R. K., & Beg, R. (2026). Federated drift-resilient Android malware detection
+         through lightweight bytecode imaging. Discover Computing, 29(1), Article 895. https://doi.org/10.100
+        7/s10791-026-10818-2
+Patel, A., Tomar, D. S., Pateriya, R. K., & Haripriya, R. (2026). FL-MalDrift: A federated learning framework
+         for malware detection under local concept drift. Scientific Reports, 16(1), Article 1821. https://doi.org
+        /10.1038/s41598-025-31592-z
+Pendlebury, F., Pierazzi, F., Jordaney, R., Kinder, J., & Cavallaro, L. (2019). TESSERACT: Eliminating
+       experimental bias in malware classification across space and time. 28th USENIX Security Symposium,
+       729–746. https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury
+Popoola, S. I., Ande, R., Adebisi, B., Gui, G., Hammoudeh, M., & Jogunola, O. (2022). Federated deep
+       learning for zero-day botnet attack detection in IoT-edge devices. IEEE Internet of Things Journal,
+       9(5), 3930–3944. https://doi.org/10.1109/JIOT.2021.3100755
+Sabbah, A., Jarrar, R., Zein, S., & Mohaisen, D. (2026). Understanding concept drift with deprecated permissions
+        in Android malware detection. IEEE Transactions on Dependable and Secure Computing, 23(4),
+        8292–8306. https://doi.org/10.1109/TDSC.2026.3682216
+Sebastián, S., & Caballero, J. (2020). AVClass2: Massive malware tag extraction from AV labels. Annual
+        Computer Security Applications Conference, 42–53. https://doi.org/10.1145/3427228.3427261
+Shao, X., Otani, A., Yamakawa, K., Hirasuka, Y., & Wai Shiang, C. (2026). Objective mismatch in federated learn-
+        ing under missing class support. IEICE Transactions on Fundamentals of Electronics, Communications
+        and Computer Sciences, E109.A(11), 1811–1820. https://doi.org/10.1587/transfun.2026EAP1060
+Zhang, Y. (2026). Bootstrap-based confidence intervals: Methods, applications, and challenges. Mathematical
+       Modeling and Algorithm Application, 9(2), 16–22. https://doi.org/10.54097/vjc27n10
+
+
+
+
+                                        Key Terms and Definitions
+Complementary Threat Knowledge (CTK). The difference in recall achieved by collaborative training
+allowing selected families at peer clients versus no such families at any client, for a given evaluation and
+calibration method.
+Controlled Exposure. An intervention to control which clients may train on selected families, holding constant
+the fit budgets and rows held out for evaluation.
+Federated Learning. Clients train on their own local data and a central process aggregates model weights or
+equivalent quantities.
+Locally Unseen Malware Family. Any one of the labeled families withheld from the set of training data
+available to a particular target client in the peer-present condition.
+Residual Collaboration Gain (Pooling). The difference in recall achieved by collaborative training with no
+selected families at any client compared to the corresponding local-only baseline. It can reflect additional fit
+data and collaborative fit and calibration.
+                                                                                                                  33
+
+
+Own-Domain Unseen Recall. The proportion of correctly detected test applications belonging to families
+assigned to a target within that target’s own domain. All recalls for eligible targets and clients are weighted
+equally.
+Federation-Wide Unseen Recall. Federation-wide unseen recall is the recall obtained over test rows from
+across the federation that belong to the target’s pool of families. In the main analyses, all target clients eligible
+in a given seed are weighted equally.
+Nonhidden Malware. Own-domain test malware not belonging to the set of assigned families, as determined
+at that client. The population can include some families not represented in the fit data sample.
+Effective Peer Dose. The number of training examples belonging to an assigned family which actually appear
+in one or more of the peer fit samples for the target.
+False-Positive Rate. Proportion of benign applications detected as positives. Used to set thresholds, the
+nominal value applies to the calibration data. The realized value applies to benign applications in the held-out
+test set.
+Negative Transfer. Increased number of failures in a specified detection outcome after collaboration or
+exposure, compared with its stated baseline.
+

@@ -1,0 +1,448 @@
+
+ APA Citation Guidelines | IGI Global Scientific Publishing
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Cart
+ [/shopping-cart/]
+ Sign In [/portal/]
+ EN
+ English [/]
+ ä¸­æ [/zh-cn/]
+ Research Content
+ Site Content
+ Explore Our Content
+ Books [/books/]
+ e-Book Collections [/e-resources/e-collections/e-book-collection/]
+ Open Access Journals [/journals/]
+ OnDemand [/e-resources/ondemand/]
+ Who We Serve
+ Libraries [/librarians/]
+ Researchers & Faculty [/researchers/]
+ Healthcare & Medical [/e-resources/clinical/]
+ Corporate & Government [/e-resources/business-medical-solutions/]
+ AI & Data Driven Organizations [/e-resources/xml-for-artificial-intelligence/]
+ Resources
+ Sign-Up [/newsletters/]
+ Newsroom [/newsroom/]
+ Catalogs [/catalogs/]
+ Title List Downloads [/distributors/books/title-list/]
+ Distribution Partners [/distributors/]
+ Webinars [/symposium/]
+ Whitepapers [/newsroom/white-paper?s=true/]
+ About Us [/about/]
+ Publish With Us [/publish/]
+ Home [/] > Publish [/publish/] > Contributor Resources [/publish/contributor-resources/] > APA Citation Guidelines [/publish/contributor-resources/apa-citation-guidelines/]
+ APA Citation Guidelines
+ Publish with IGI Global Scientific Publishing
+ IGI Global Scientific Publishing Accomplishments [/publish/company-overview/]
+ Submitting a Project Proposal [/publish/submit-a-proposal/]
+ Peer Review Process [/publish/peer-review-process/]
+ Marketing and Distribution [/publish/marketing-distribution/]
+ Publishing Resources
+ eEditorial DiscoveryÂ® System [/submission/]
+ Open Access Publishing [/publish/contributor-resources/open-access/]
+ Open Access Funding Resources [/open-access-publishing/funding-resources/]
+ Ethics and Malpractice [/policies/ethics-and-malpractice/]
+ COPE Membership [/about/memberships/cope/]
+ Fair Use Policy [/policies/content-reuse/]
+ ORCID Integration [/orcid/]
+ Research Areas of Interest [/publish/research-areas/]
+ Submit a Project Proposal [/publish/submit-a-proposal/]
+ Call for Papers [/publish/call-for-papers/]
+ Abstracting and Indexing [/publish/contributor-resources/abstracting-and-indexing/]
+ Awards [/about/awards/]
+ Research Partnerships [/publish/partnerships/]
+ FAQ [/publish/faq/]
+ Contact Development Team [/publish/contact/]
+ Publishing Opportunities
+ Sign up to receive notifications on future publishing opportunities!
+ First name*:
+ *
+ Last name*:
+ *
+ E-mail*:
+ *
+ Job title:
+ University:
+ Department:
+ Research interests*:
+ *
+ Submit 
+ [javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions("ctl00$ctl00$cphMain$cphAside$ucPublish$btnSubmit", "", true, "PublishingOpportunities", "", false, true))]
+ Shortly You Will Be Redirected to Our Partner eContent Pro's Website
+ IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in English language copy editing. eContent Pro is 
+ pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 25% discount (automatically applied at checkout) on these services.
+ Learn More and Upload Your Manuscript
+ [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/editorial-services]
+ Download Word Doc
+ [javascript:__doPostBack('ctl00$ctl00$cphMain$cphSection$ucHtmlToPdf$lnkDownload','')]
+ Receive one-time update if document changes:
+ APA Citation Guidelines
+ When writing academically, it is very important to properly cite and reference the materials used in your writing. Proper citation allows your readers to further explore your particular subject matter. Citing also protects you against plagiarism by clearly indicating and differentiating which information comes from other sources and which is your own work and writing. Following a uniform style, such as the APA style guide, helps display your facts, key points, and scientific findings simply and clearly for your readers. Finally, by following a uniform style, the publication process is more efficient for author and publisher alike, allowing for the swift and accurate typesetting of your work.
+The APA, or American Psychological Association, style was created in 1929 with the goal of setting down a set of rules and standards for scientific writing that would simplify the style while increasing reader comprehension. IGI Global Scientific Publishing has chosen the APA style for its simplicity, its ease of use, and its focus on scientific subjects. Below is a guide that we at IGI Global Scientific Publishing hope will aid our authors in the use of the APA style.
+Note: Contributing authors to IGI Global Scientific Publishing publications are expected to ensure that their work is in proper APA styling prior to final submission. To ensure your article adheres to IGI Global Scientific Publishingâs submission guidelines, which include APA style, IGI Global Scientific Publishing offers a range of editing services in partnership with eContent Pro, which specializes in English language copy editing. High-quality copy editing not only ensures your manuscript meets all publisher guidelines and industry standards but also enhances its grammar and clarity, increasing its chances of being indexed in leading academic databases. eContent Pro is pleased to offer all past and present authors and editors of IGI Global Scientific Publishing an exclusive 25% discount on these services. Click here [https://www.econtentpro.com/partners/referrer/c79f17e8-cb58-4f10-8821-f6d9e03a3f2d?url=/copyediting] to learn more and upload your manuscript; the exclusive 25% discount will automatically apply at checkout. 
+In-Text Citations
+In-text citations are used to show where you retrieved the information that you are using to make specific arguments in your writing. In the APA Publication Manual (7th edition), in-text citations are covered on pages 253-278.
+Below are some general rules to follow when using in-text citations.
+APA Citation Basics
+When using APA format, follow the author-date method of in-text citation. This means that the author's last name and the year of publication for the source should appear in the text, for example, (Jones, 1998).
+Note: In-text citations may NOT be indicated by bracketed numbers. If your in-text citations do not follow the author-date method, please correct them prior to submission.
+If you are referring to an idea from another work but not directly quoting the material, or making reference to an entire book, article, or other work, you only have to make reference to the author and year of publication and not the page number in your in-text citation. All sources that are cited in the text must appear in the reference list at the end of the paper.
+Types of Citations
+Integrated Citations
+A work that is directly referenced within the text by the authorâs, or multiple authorsâ, name is called an integrated citation. When this happens, cite the source by placing the year of publication in parentheses following the authorâs name, as in the following example:
+The work of Jones (1998) has been used by many professors to show...
+When there is an integrated citation for a work with multiple authors, separate the authors with the word âand.â For example:
+Jones and Collymore (1994) showed in their previous work that...
+In an integrated citation that includes âet al.â (see In-Text Citations: Author/Authors), you would write the citation as such:
+Park et al. (2003) discuss the prospect of having more than eight signatures...
+When writing an integrated citation for multiple citations, treat each citation as its own integrated citation. You would then separate the citations by a comma and an âandâ between the last two citations.
+The authors of Dalglish (1977), Jones (1998), Jones and Collymore (1994), and Park et al. (2003) discuss in their research...
+Parenthetical Citations
+If the work is not directly referenced in the text but still needs to be cited, the citation will be moved to the end of the sentence, and the authorâs name will be included along with the publication year, as in the following example:
+(Churchill, 1943).
+A more detailed discussion of parenthetical citations can be found in the In-Text Citations: Author/Authors section.
+Paraphrasing Materials
+When using information from one of your sources, but not directly quoting text from that work, this is paraphrasing. When paraphrasing a sources work, you must cite their work by listing their name and the year of publication where the information is used, like so:
+Although the APA style can seem difficult, it often is very easy to use once it has been practiced (Jones, 1998).
+While a page number is not required for paraphrased material, it is often preferred since this can help your readers find the exact source of the information. The page, or range of pages, where the information is found is identified by a âp.â for a single page or âpp.â for multiple pages. For example:
+Although the APA style can seem difficult, it often is very easy to use once it has been practiced (Jones, 1998, pp. 24-32).
+When you are citing an electronic, online material, or a source that doesnât have a page number, use the paragraph number where the information is found. The paragraph number is indicated by âpara.âAn online source cited like this would look like this:
+The APA style has shown a 25% increase in knowledge retention (Jones, 1998, para. 3).
+Never use the page numbers of Web pages you print out, because different computers can print out Web pages with different pagination.
+Quotations
+If you are directly quoting from a work, you will need to include the author, year of publication, and the page number for the reference (preceded by "p."). Introduce the quotation with a signal phrase that includes the author's last name followed by the date of publication in parentheses, as in an integrated citation.
+According to Jones (1998), "Students often had difficulty using APA style, especially when it was their first time" (p. 199).
+If the author is not named in a signal phrase, place the author's last name, the year of publication, and the page number in parentheses after the quotation, as in a parenthetical citation.
+She stated, "Students often had difficulty using APA style" (Jones, 1998, p. 199), but she did not offer an explanation as to why.
+The following section presents a more in-depth discussion of parenthetical and integrated in-text citations.
+In-Text Citations: Author/Authors
+APA style has a series of important rules on using author names as part of the author-date system. In this section, we will go over the rules dealing primarily with author names and publication dates.
+Citing an Author or Authors
+A basic citation will always use the author-date system shown above in the APA Citation Basics section. The pages the information is found on can also be included.
+(Dalglish, 1977, pp. 47-49)
+A Work by Two Authors
+Name both authors in the parentheses each time you cite the work. Use the word "and" between the authors' names within an integrated citation, and use an ampersand (&) in a parenthetical citation:
+(Dalglish & Rush, 1983)
+A Work by More Than Two Authors
+List the first author followed by et al.
+(Barnes et al., 1988)
+Unknown Author
+If there is no author listed for the source, cite the source by its title in the signal phrase, or use the first word or two in a parenthetical citation. Titles of books and reports are italicized or underlined; titles of articles, chapters, and web pages are placed in quotation marks.
+A similar study was done of students learning to format research papers ("Using APA," 2001).
+In âUsing APAâ (2001), students learned to format research papers.
+Note: In the rare case "Anonymous" is used for the author, treat it as the author's name (Anonymous, 2001). In the reference list, use the name Anonymous as the author.
+Organization as an Author
+If the author is an organization or a government agency, write the organizationâs full name in the signal phrase or in the parenthetical citation the first time you cite the source.
+The purpose of the style was to give clarity and simplicity to the writing (American Psychological Association, 2000).
+According to the American Psychological Association (2000), ...
+If the organization has a well-known abbreviation, include the abbreviation in brackets the first time the source is cited and then use only the abbreviation in later citations.
+First citation: (Mothers Against Drunk Driving [MADD], 2000)
+Second citation: (MADD, 2000)
+Two or More Works Cited at the Same Time
+When your parenthetical citation includes two or more works, order them the same way they appear in the reference list, separated by a semi-colon.
+(Berndt, 2002; Harlow, 1983)
+If multiple works by the same author or authors are cited simultaneously, use commas between the publication years, again, listing the sources in the same order that they appear in the reference list.
+(Berndt, 2002, 2004)
+Authors with the Same Last Name
+To prevent confusion, use first initials when last names are the same. The first initial should appear before the last name of the authors.
+(G. Johnson, 2001; P. Johnson, 1998)
+Two or More Works by the Same Author in the Same Year
+If you have two sources by the same author in the same year, use lower-case letters (a, b, c) with the year to order the entries in the reference list. Use the lower-case letters with the year in the in-text citation.
+Research has shown (Allen, 2013a) that ...
+It was later discovered that these signs were indicative of a great underlying cause (Allen, 2013b).
+Personal Communication
+For interviews, letters, e-mails, and other person-to-person communication, cite the communicatorâs name, the fact that it was personal communication, and the date of the communication. Do not include personal communication in the reference list.
+Many students have difficulty with the APA style initially (E. Robbins, personal communication, January 4, 2001).
+A. P. Smith also claimed that many of her students had difficulties with APA style (personal communication, November 3, 2002).
+Citing Indirect Sources
+If you use a source that was cited in another source, name the original source (the source that was cited) in your signal phrase. List the secondary source (the source that cited the original source) in your reference list and cite the secondary source in parentheses.
+Johnson argued that ...(as cited in Smith, 2003, p. 102).
+Unknown Date
+If no date is given, use the abbreviation "n.d." (meaning "no date") in the place of a publication year.
+Another study of students and research decisions discovered that students succeeded with tutoring (Sterling, n.d.).
+Reference List
+Unlike in-text citations, reference citations include additional details beyond author and date. Each reference citation is made up of four parts: Author, Date, Title, and Publication Data. This information will be listed at the end of your article under the subtitle âReferences.â In the APA Publication Manual (7th edition), references, with examples, are covered on pages 313-352.
+The following is a step-by-step guide to building a reference citation using each of these four parts.
+Reference List: Author/Authors
+The following rules for handling works by a single author or multiple authors apply to all APA-style references in your reference list, regardless of the type of work (book, article, electronic resource, etc.). 
+Single Author
+List the authorâs last name first, followed by the authorâs initials. For example: Fowler, R. B.
+Fowler, R. B. (2002). Friendship quality and social development. Current Directions in Psychological Science, 11, 7-10.
+Two Authors
+List authors by their last names and initials. Use an ampersand (&) instead of "and," and include a comma between them. For example: Wegener, D. T., & Petty, R. E.
+Wegener, D. T., & Petty, R. E. (1994). Mood management across affective states: The hedonic contingency hypothesis. Journal of Personality & Social Psychology, 66, 1034-1048.
+Three to Twenty Authors
+List authors by their last names and initials. Use commas to separate author names, while the last authorâs name is preceded again by an ampersand. For example: Kernis, M. H., Cornell, D. P., Sun, C. R., Berry, A., Harlow, T., & Bach, J. S.
+Kernis, M. H., Cornell, D. P., Sun, C. R., Berry, A., Harlow, T., Bach, J. S., Next, U., Thomas, I., March, K., Bishard, K., Leister, I., Ulrich, H., Brehm, M., Frey, K., Isi, M., Mel, S., Ano, D., Karatzas, K., Mart, Q., & Stevens, C. (1993). There's more to self-esteem than whether it is high or low: The importance of stability of self-esteem. Journal of Personality and Social Psychology, 65, 1190-1204.
+More Than Twenty Authors
+List the last names and initials of the first nineteen authors, separated by commas. An ellipsis (...) will then be used, followed by the final authorâs last name and initials. Never use et al. in a reference citation. For example: Miller, F. H., Choi, M. J., Angeli, L. L., Harland, A. A., Stamos, J. A., Thomas, S. T., ...Rubin, L. H.
+Kernis, M. H., Cornell, D. P., Sun, C. R., Berry, A., Harlow, T., Bach, J. S., Next, U., Thomas, I., March, K., Bishard, K., Leister, I., Ulrich, H., Brehm, M., Frey, K., Isi, M., Mel, S., Ano, D., Karatzas, K., Mart, Q., ... Rubin, L. H. (2009). Web site usability for the blind and low-vision user. Technical Communication, 57, 323-335.
+Author with a Suffix (Jr., Sr., etc.)
+When an author has a suffix as part of their name, such as Jr. (junior) or Sr. (senior), the suffix will appear after the initials of the author. A comma separates the initials from the suffix. For example: Downey, R., Jr.
+Downey, R., Jr. (Actor). (2013). Iron man 3. Marvel Studios.
+Organization as Author
+When a book or article is written by an organization, the organizationâs name takes the place of the authorâs. Do not abbreviate. For example: American Psychological Association.
+American Psychological Association. (2010). Publication manual of the American Psychological Association (7th ed.). Author.
+Unknown Author
+When the authorâs name is unknown, the title of the source will take the place of the authorâs name.
+Merriam-Webster's collegiate dictionary (10th ed.). (1993). Merriam-Webster.
+NOTE: When your chapter or article includes parenthetical citations of sources with no author named, use a shortened version of the source's title instead of an author's name. Use quotation marks (for articles) and italics (for books) as appropriate. For example, parenthetical citations of the source above would appear as follows: (Merriam-Webster's, 1993).
+Reference List: Date
+The date in a reference citation will always appear in parentheses following the authors. Always include a period after the closing parenthesis. The following are examples of dates used in various reference scenarios, which will demonstrate how to organize your sources in the reference list.
+Two or More Works by the Same Author
+Use the author's name for all entries and order the entries by year (earliest comes first).
+Dalglish, K. M. (1981). Children, nutrition, and learning. Educational Psychologist, 16, 24-35.
+Dalglish, K. M. (1999). Plain and simple. A teaching guide. Educational Psychologist, 34, 2-14.
+When an author appears both as the only author and, in another citation, as the first author of a group, list the one-author entries first, regardless of publication date.
+Berndt, T. J. (1999). Friends' influence on students' adjustment to school. Educational Psychologist, 34, 15-28.
+Berndt, T. J., & Keefe, K. (1995). Friends' influence on adolescents' adjustment to school. Child Development, 66, 1312-1329.
+References that have the same first author and different second and/or third authors are arranged alphabetically by the last name of the second author, or the last name of the third if the first and second authors are the same.
+Wegener, D. T., Kerr, N. L., Fleming, M. A., & Petty, R. E. (2000). Flexible corrections of juror judgments: Implications for jury instructions. Psychology, Public Policy, & Law, 6, 629-654.
+Wegener, D. T., Petty, R. E., & Klein, D. J. (1994). Effects of mood on high elaboration attitude change: The mediating role of likelihood judgments. European Journal of Social Psychology, 24, 25-43.
+Two or More Works by the Same Author in the Same Year
+If there are multiple references by the same author in the same year, organize them in the reference list alphabetically by the title of the article or chapter. Lowercase letters are then added to each publication year, listed alphabetically. 
+Berndt, T. J. (1981a). Age changes and changes over time in prosocial intentions and behavior between friends. Developmental Psychology, 17, 408-416.
+Berndt, T. J. (1981b). Effects of friendship on prosocial intentions and behavior. Child Development, 52, 636-643.
+The same also applies to groups of writers. If you use more than one source by a group of authors from the same year, attach a letter (starting with a) to the publication year.
+Sturridge, D., Owen, M., & Reina, J. M. (2004a). Actor-network theory and post-structuralism. International Journal of Actor-Network Theory and Technological Innovation, 13(1), 54-75.
+Sturridge, D., Owen, M., & Reina, J. M. (2004b). Human and non-human actors in ANT. IGI Global Scientific Publishing.
+Works with No Date of Publication
+Some sources have no defined date of publication. In this case, write ân.d.â (no date) in place of the date.
+O'Keefe, E. (n.d.). Egoism & the crisis in Western values. http://www.onlineoriginals.com/showitem.asp?itemID=135
+Forthcoming Works
+Use âin pressâ in the place of a date to cite a work that has yet to be formally published.
+Smith, P. (in press). Biannual retrograde and you. The Journal of Aging and Geriatric Health, 34(4), 145-178.
+Reference List: Title and Publication Data
+Reference List: Articles in Periodicals
+Basic Form
+APA style dictates that after the author and publication date information, described above, the title of the article is written in sentence case, meaning only the first word and proper nouns in the title are capitalized. The periodical title is written in title case (all words upper case except for articles, prepositions, and conjunctions), and is followed by the volume number, issue number and page numbers. The title of the periodical and the volume number will always be italicized.
+Author, A. A., Author, B. B., & Author, C. C. (Year). Title of article. Title of Periodical, volume number(issue number), pages.
+Article in a Journal Paginated by Volume
+Journals that are paginated by volume begin with page one in issue one and continue numbering issue two where issue one ended. In this case, only the volume number and the page number are necessary.
+Harlow, H. F. (1983). Fundamentals for preparing psychology journal articles. Journal of Comparative and Physiological Psychology, 55, 893-896.
+Article in a Journal Paginated by Issue
+Journals paginated by issue begin with page one in every issue; therefore, the issue number is indicated in parentheses after the volume. The parentheses and issue number are not italicized or underlined.
+Scruton, R. (1996). The eclipse of listening. The New Criterion, 15(30), 5-13.
+Article in a Magazine
+Articles in works published more frequently, such as weekly magazines, will include the month and date of publication.
+Henry, W. A., III. (1990, April 9). Making the grade in today's schools. Time, 135, 28-31.
+Article in a Newspaper
+Schultz, S. (2005, December 28). Calls made to strengthen state energy policies. The Country Today, 1A, 2A.
+Letter to the Editor
+For works other than articles, such as an editorial preface or letter to the editor, label the work in brackets following its title.
+Moller, G. (2002, August). Ripples versus rumbles [Letter to the editor]. Scientific American, 287(2), 12.
+Review
+For reviews, label the work as above, but also include the title and authors of the work being reviewed.
+Baumeister, R. F. (1993). Exposing the self-knowledge myth [Review of the book The self-knower: A hero under control, by R. A. Wicklund & M. Eckert]. Contemporary Psychology, 38, 466-467.
+Reference List: Books
+Basic Form
+In APA style, after the author names and the year of publication, the title of the book is written in sentence case and italicized (note that this is different from a journal reference). After the title list the bookâs publisher.
+Author, A. A. (Year of publication). Title of work: Capital letter also for subtitle. Publisher.
+Book Written by One or More Authors
+For a book by one or more authors, cite the authors, the bookâs title, and the publisherâs information, as described above.
+Calfee, R. C., & Valencia, R. R. (1991). APA guide to preparing manuscripts for journal publication. American Psychological Association.
+Edited Book, No Author
+List the editor or editors in place of the authors. Indicate their role using (Ed.) for a single editor or (Eds.) for multiple.
+Duncan, G. J., & Brooks-Gunn, J. (Eds.). (1997). Consequences of growing up poor. Russell Sage Foundation.
+Edited Book with an Author or Authors
+List the author first. Following the title of the book, list the editors with their initials before their last names. Indicate their role as above.
+Plath, S. (2000). The unabridged journals (K.V. Kukil, Ed.). Anchor.
+A Translation
+List the translators in parentheses following the bookâs title. Format their names as you would editorsâ, and include the original publication date following the publisherâs information.
+Laplace, P. S. (1951). A philosophical essay on probabilities (F. W. Truscott & F. L. Emory, Trans.). Dover. (Original work published 1814)
+Note: When you cite a republished work, like the one above, in your text, it should appear with both dates: Laplace (1814/1951).
+A Work Published in a Language Other Than English
+List the book title as it appears and include an English translation of the title in brackets.
+Amano, N., & Kondo, H. (2000). Nihongo no goi takusei [Lexical characteristics of Japanese language]. Sansei-do.
+Edition Other Than the First
+Include the edition number following the bookâs title.
+Helfer, M. E., Kempe, R. S., & Krugman, R. D. (1997). The battered child (5th ed.). University of Chicago Press.
+Article or Chapter in an Edited Book
+List the authors, year of publication, and title of the chapter. This is then followed by âInâ and the name of the book in italics. List the editors before the title of the book and publisherâs information.
+Author, A. A., & Author, B. B. (Year of publication). Title of chapter. In A. Editor & B. Editor (Eds.), Title of book (pages of chapter). Publisher.
+O'Neil, J. M., & Egan, J. (1992). Men's and women's gender role journeys: Metaphor for healing, transition, and transformation. In B. R. Wainrib (Ed.), Gender issues across the life cycle (pp. 107-123). Springer.
+Introductions, Prefaces, Forewords, and Afterwords
+An introduction, preface, foreword, or afterword is cited much like a chapter in an edited book, using the applicable title as the chapter of the book.
+Funk, R., & Kolln, M. (1998). Introduction. In E.W. Ludlow (Ed.), Understanding English grammar (pp. 1-2). Allyn and Bacon.
+Multivolume Work
+List the volume number or numbers after the title of the book.
+Wiener, P. (Ed.). (1973). Dictionary of the history of ideas (Vols. 1-4). Scribner's.
+Reference List: Other Print Sources
+An Entry in an Encyclopedia
+Much like a chapter in an edited book, the name of the entry is listed after the author and year information. The volume and page numbers should also be included in the same set of parentheses following the encyclopediaâs title.
+Bergmann, P. G. (1993). Relativity. In The new encyclopedia Britannica (Vol. 26, pp. 501-508). Encyclopedia Britannica.
+Dissertation, Published
+Author, A. A. (Year of publication). Title of dissertation (Accession or Order Number) [Type of dissertation, Institution]. Name of database.
+Cooley, T. (2009). Design, development, and implementation of a Wireless Local Area Network (WLAN): The Hartford Job Corps Academy case study (UMI No. 3344745) [Doctoral dissertation, University of Missouri]. ProQuest Dissertations and Theses database.
+Dissertation, Unpublished
+Author, A. A. (Year). Title of dissertation [Unpublished doctoral dissertation]. Name of Institution, Location.
+Kassover, A. (1987). Treatment of abusive males: Voluntary vs. court-mandated referrals [Unpublished doctoral dissertation]. Nova University, Fort Lauderdale, FL, United States.
+Government Document
+Organization Name. (Year). Document title (Publication No.). Publisher.
+National Institute of Mental Health. (1990). Clinical training in serious mental illness (DHHS Publication No. ADM 90-1679). U.S. Government Printing Office.
+Note: For information about citing legal sources in your reference list, see the Westfield State College page on Citing Legal Materials in APA Style.
+Report from a Private Organization
+Organization Name. (Year). Title of report. Publisher.
+American Psychiatric Association. (2000). Practice guidelines for the treatment of patients with eating disorders (2nd ed.). Author.
+Published Conference Proceedings
+When citing a paper that was published in the conference proceedings, cite the paper as you would a chapter in an edited book.
+Author, A. A., & Author, B. B. (Year of publication). Title of paper. In Proceedings of Conference Title. Publisher.
+Schnase, J. L., & Cunnius, E. L. (Eds.). (1995). Learning in the 21st century and beyond. In Proceedings of the First International Conference on Computer Support for Collaborative Learning (CSCL '95). Erlbaum.
+Conference Papers
+When citing a paper that was presented at a conference but not published in the conference proceedings, cite the source as follows:
+Author, A. A. (Year of conference). Title of paper [Paper presentation]. Conference Title, Location.
+Snyder, J. (2010). Studies of the effects of fasting on metabolism [Paper presentation]. The AMIA Conference, New York, NY, United States.
+Reference List: Electronic Sources (Web Publications)
+Basic Form
+Articles that are published online are very similar to print articles. You will want to include all information the online host makes available to you, including an issue number in parentheses (if available) and the source URL.
+Author, A., (Year of publication). Title of work. Title of Publication, Volume(Issue). URL
+Bernstein, M. (2002). 10 tips on writing the living Web. A List Apart: For People Who Make Websites, 149. http://www.alistapart.com/articles/writeliving
+Online Scholarly Journal Article: Citing DOIs
+Because online materials can potentially change URLs, APA recommends providing a Digital Object Identifier (DOI) in your reference, if it is available, as opposed to the URL. DOIs can provide stable, long-lasting links for online articles, and are unique to their documents. Many, but not all, publishers will provide an article's DOI on the first page of the document. Some online bibliographies will provide an article's DOI but may "hide" the code under a button which may read "Article" or may be an abbreviation of a vendorâs name like "CrossRef" or "PubMed." This button will usually lead to the full article which will include the DOI. A DOI from a print publication or one with a dead link can be found with CrossRef.org's "DOI Resolver" (http://www.crossref.org/guestquery/ [http://www.crossref.org/guestquery/]).
+Article from an Online Periodical with DOI Assigned
+Brownlie, D. (2007). Toward effective poster presentations: An annotated bibliography. European Journal of Marketing, 41(11/12), 1245-1283. https://doi.org/10.1108/03090560710821161
+Article from an Online Periodical with no DOI Assigned
+Online scholarly journal articles without a DOI require the URL of the journal home page. Since one of the goals of citations is to provide your readers with enough information to find the article, providing the journal home page aids readers in this process.
+Kenneth, I. A. (2000). A Buddhist response to the nature of human rights. Journal of Buddhist Ethics, 8. http://www.cac.psu.edu/jbe/twocont.html
+Abstract
+If you only cite an abstract but the full text of the article is also available, cite the online abstract as other online citations, adding "[Abstract]" after the article or source name.
+Paterson, P. (2008). How well do young offenders with Asperger Syndrome cope in custody? Two prison case studies [Abstract]. British Journal of Learning Disabilities, 36(1), 54-58. http://onlinelibrary.wiley.com/doi/10.1111/j.1468-3156.2007.00466.x/abstract
+Newspaper Article
+The newspaperâs home page URL may be included in place of page numbers if the article was accessed online.
+Parker-Pope, T. (2008, May 6). Psychiatry handbook linked to drug industry. The New York Times. http://www.nytimes.com
+Electronic Books
+Electronic books may include books found on personal websites, databases, or even in audio form. Use the following format if the book you are using is only provided in a digital format or is difficult to find in print.
+De Huff, E. W. (n.d.). Taytayâs tales: Traditional Pueblo Indian tales. http://digital.library.upenn.edu/women/dehuff/taytay/taytay.html
+Davis, J. (n.d.). Familiar birdsongs of the Northwest. http://www.powells.com/cgi-bin/biblio?inkey=1-9780931686108-0
+Chapter/Section of a Web Document or Online Book Chapter
+Cite the chapter as in a print book, but include the URL at the end of the reference citation.
+Engelshcall, R. S. (1997). Module mod_rewrite: URL Rewriting Engine. In Apache HTTP Server Version 1.3 Documentation. http://httpd.apache.org/docs/1.3/mod/mod_rewrite.html
+Note: Use a chapter or section identifier and provide a URL that links directly to the chapter section, not the home page of the Website.
+Online Book Reviews
+Cite the information as you normally would for the work you are quoting (The first example below is from a newspaper article; the second is from a scholarly journal). In brackets, write "Review of the book" and give the title of the reviewed work (See also Reference List: Articles in PeriodicalsâReview). Provide the web address after the words "Retrieved from," if the review is freely available to anyone. If the review comes from a subscription service or database, write "Available from" and provide the information where the review can be purchased.
+Zacharek, S. (2008, April 27). Natural women [Review of the book Girls like us]. The New York Times. http://www.nytimes.com/2008/04/27/books/review/Zachareck-t.html?pagewanted=2
+Castle, G. (2007). New millennial Joyce [Review of the books Twenty-first Joyce, Joyce's critics: Transitions in reading and culture, and Joyce's messianism: Dante, negative existence, and the messianic self]. Modern Fiction Studies, 50(1), 163-173. http://muse.jhu.edu/journals/modern_fiction_studies/toc/mfs52.1.html
+Nonperiodical Web Document, Web Page, or Report
+When referencing a nonperiodical web document, web page, or report, give as much publication information as possible. Sometimes, it is necessary to hunt around the website for the information, but more information will only help your reference and your paper.
+Angeli, E., Wagner, J., Lawrick, E., Moore, K., Anderson, M., Soderland, L., & Brizee, A. (2010, May 5). General format. http://owl.english.purdue.edu/owl/resource/560/01/
+Note: When an Internet document is more than one web page, provide a URL that links to the home page or entry page for the document.
+Online Encyclopedias and Dictionaries
+Often encyclopedias and dictionaries do not provide bylines (authors' names). When no byline is present, move the entry name to the front of the citation. Provide publication dates if present or specify (n.d.) if no date is present in the entry.
+Feminism. (n.d.). In EncyclopÃ¦dia Britannica online. http://www.britannica.com/EBchecked/topic/724633/feminism
+Online Bibliographies and Annotated Bibliographies
+JÃ¼rgens, R. (2005). HIV/AIDS and HCV in Prisons: A Select Annotated Bibliography. http://www.hc-sc.gc.ca/ahc-asc/alt_formats/hpb-dgps/pdf/intactiv/hiv-vih-aids-sida-prison-carceral_e.pdf
+Data Sets
+Point readers to raw data by providing a Web address or a general place that houses data sets on the site (use "Available from").
+United States Department of Housing and Urban Development. (2008). Indiana income limits [Data set]. http://www.huduser.org/Datasets/IL/IL08/in_fy2008.pdf
+Graphic Data (e.g., Interactive Maps and Other Graphic Representations of Data)
+The name of the researching organization should take the place of the author, which is then followed by the date. In brackets, provide a brief explanation of what type of data is there and in what form it appears. Finally, provide the project name and retrieval information.
+Solar Radiation and Climate Experiment. (2007). [Graph illustration the SORCE Spectral Plot May 8, 2008]. Solar Spectral Data Access from the SIM, SOLSTICE, and XPS Instruments. http://lasp.colorado.edu/cgi-bin/ion-p?page=input_data_for_ spectra.ion
+Qualitative Data and Online Interviews
+If an interview is not retrievable in audio or print form, cite the interview only in the text (but not in the reference list) and provide the month, day, and year in the text. If an audio file or transcript is available online, use the following model, specifying the medium in brackets.
+Butler, C. (Interviewer), & Stevenson, R. (Interviewee). (1999). Oral History 2 [Interview transcript]. http://www11.jsc.nasa.gov/history/oral_histories/oral_histories.htm
+Computer Software/Downloaded Software
+This type of reference is for specialized software only. It is not necessary to cite standard office software (e.g., Word, Excel) or programming languages.
+Ludwig, T. (2002). PsychInquiry [computer software]. Worth.
+Software that is downloaded from a website should provide the softwareâs version and year when available.
+Hayes, B., Tesar, B., & Zuraw, K. (2003). OTSoft: Optimality Theory Software (Version 2.1) [Software]. http://www.linguistics.ucla.edu/people/hayes/otsoft/
+Online Forum or Discussion Board Posting
+For citations of online forums or discussion boards, Include the title of the message or post, and the URL of the newsgroup or discussion board. Please note that titles for items in online communities (e.g., blogs, newsgroups, forums) are not italicized. If the author's name is not available, provide the screen name. Place identifiers like post or message numbers, if available, in brackets. If available, provide the URL where the message is archived (e.g., "Message posted to ..., archived at ...).
+Frook, B. D. (1999, July 23). New inventions in the cyberworld of toylandia [Online forum post]. Earthlink. http://groups.earthlink.com/forum/messages/00025.html
+Twitter, Facebook, and Instagram
+When referencing posts from Twitter, Facebook, and Instagram, include the title of the message or post, the type of post, the social media, and the URL.
+APA Education [@APAEducation]. (2018, May 7). When the self emerges: Is that me in the mirror? [Tweet]. Twitter. http://www.twitter.com/the1sttransport
+Richardson, J. (2015). Psychology Video Blog #3 [Status update]. Facebook. http://www.facebook.com/watch?v=lqM90eQi5-M
+Audio and Video Podcast
+For all podcasts, provide as much information as possible; not all of the following information will be available. Possible identifiers (following the authorâs name) may include Producer, Director, etc.
+Scott, D. (Host). (2007-present). The community college classroom [Audio podcast]. Adveeducation. http://www.adveeducation.com
+Reference List: Other Non-Print Sources
+Motion Picture
+Basic reference list format:
+Producer, P. P. (Producer), & Director, D. D. (Director). (Date of publication). Title of motion picture [Film]. Studio or distributor.
+Smith, J. D. (Producer), & Smithee, A. F. (Director). (2001). Really big disaster movie [Film]. Paramount Pictures.
+A Television Series
+Bellisario, D. L. (Producer). (1992). Exciting action show [TV series]. American Broadcasting Company.
+Single Episode of a Television Series
+Wendy, S. W. (Writer), & Martian, I. R. (Director). (1986). The rising angel and the falling ape (Season 3, Episode 12) [TV series episode]. In D. Dude (Producer), Creatures and monsters. Belarus Studios.
+Music Recording
+Taupin, B. (1975). Someone saved my life tonight [Song]. On Captain fantastic and the brown dirt cowboy. Big Pig Music Limited.
+Further Assistance
+Should you need any more assistance, the internet is filled with great websites that can show you how to properly cite. Examples of these would be:
+The Purdue Online Writing Lab (OWL), at owl.english.purdue.edu/owl/resource/560/01 [https://owl.english.purdue.edu/owl/resource/560/01]
+KnightCite, by Calvin College, at www.calvin.edu/library/knightcite/index.php [http://www.calvin.edu/library/knightcite/index.php]
+Citation Machine, at http://www.citationmachine.net/apa/ [http://www.citationmachine.net/apa/]
+APA Style Blog, at http://blog.apastyle.org/apastyle/ [http://blog.apastyle.org/apastyle/]
+APA Style FAQ, at http://www.apastyle.org/learn/faqs/index.aspx [http://www.apastyle.org/learn/faqs/index.aspx]
+The OWL is a great resource for the guidelines of the APA format, and KnightCite and Citation Machine are reference generators that can be used to create examples of proper APA references. The last two websites are produced by the American Psychological Association to assist authors in understanding APA style.
+References
+American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.). Author.
+American Psychological Association. (n.d.a.). APA style blog. http://blog.apastyle.org/apastyle/
+American Psychological Association. (n.d.b.). APA style FAQ. http://www.apastyle.org/learn/faqs/index.aspx
+Calvin College. (n.d.). KnightCite. http://www.calvin.edu/library/knightcite/index.php
+Purdue OWL. (n.d.). Purdue online writing lab. https://owl.english.purdue.edu/owl/resource/560/01/
+ Last Updated December 24, 2025
+ Learn More
+ About IGI Global Scientific Publishing [/about/]
+ |
+ Partnerships & COPE Membership [/about/media/#partners]
+ |
+ Contact Us [/contact/]
+ |
+ Job Opportunities [/about/staff/job-opportunities/]
+ |
+ FAQ [/faq/]
+ |
+ Management Team [/about/media/#leadership]
+ Resources For
+ Librarians [/librarians/]
+ |
+ Authors/Editors [/publish/]
+ |
+ Distributors [/distributors/]
+ |
+ Instructors [/course-adoption/]
+ |
+ Translators [/about/rights-permissions/translation-rights/]
+ Media Center
+ Webinars [/symposium/]
+ |
+ Blogs [/newsroom/]
+ |
+ Catalogs [/catalogs/]
+ |
+ Newsletters [/newsletters/]
+ Policies
+ Privacy Policy [/about/rights-permissions/privacy-policy/]
+ |
+ Cookie & Tracking Notice [/cookies-agreement/]
+ |
+ Fair Use Policy [/about/rights-permissions/content-reuse/]
+ |
+ Accessibility [/accessibility/]
+ |
+ Ethics and Malpractice [/about/rights-permissions/ethics-malpractice/]
+ |
+ Rights & Permissions [/about/rights-permissions/]
+ Locations
+ Americas
+ 701 E. Chocolate Avenue, Hershey, PA 17033, USA (Headquarters)
+ 250 Broadway, Suite 620, New York, NY 10007, USA
+ Europe
+ 123 Pall Mall, London, England, SW1Y 5EA, UK
+ China
+ 212 Zhongguojin, Lvdizhongxin, Wangjing, Chaoyang District, Beijing 100102, P.R. China
+ Copyright © 1988-2026, IGI Global Scientific Publishing - All Rights Reserved
+ Select Currency
+ United States Dollars
+ Australian Dollars
+ Canadian Dollars
+ Euro
+ Pound Sterling
+ 

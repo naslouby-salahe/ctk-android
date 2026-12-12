@@ -1,0 +1,22 @@
+{
+ "sha256": "5682f987088a25adab6eb8a43cafe00b8022d4321a70b2af9686d7d6fb4df27e",
+ "problems": [],
+ "zip_test": null,
+ "media": {
+  "word/media/image1.png": "0108b8e480d6",
+  "word/media/image2.png": "e01123e9bca3",
+  "word/media/image3.png": "583830d9685d",
+  "word/media/image4.png": "da88ae406385",
+  "word/media/image5.png": "0b0c809b5a48",
+  "word/media/image6.png": "2bc6c9ed0184",
+  "word/media/image7.png": "f2cbb08d4057",
+  "word/media/image8.png": "db8706678720",
+  "word/media/image9.png": "3d30eb0056a1"
+ },
+ "external_hyperlinks": 0,
+ "temp_paths_found": [],
+ "paragraphs": 511,
+ "adjacent_duplicate_paragraphs": [],
+ "duplicate_long_paragraphs": [],
+ "settings_attachedTemplate": false
+}

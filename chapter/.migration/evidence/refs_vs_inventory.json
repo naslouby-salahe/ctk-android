@@ -1,0 +1,43 @@
+{
+ "bib_entries": 31,
+ "inventory_rows": 41,
+ "in_bib_not_inventory": [],
+ "findings": [
+  {
+   "key": "Augello2025",
+   "diffs": [
+    "first authors bib=['augello', 'depaola', 'lore'] inventory=['augello', 'paola', 're']"
+   ]
+  },
+  {
+   "key": "Feng2025",
+   "diffs": [
+    "first authors bib=['feng', 'huertasceldrn', 'snchezsnchez'] inventory=['feng', 'celdrn', 'snchez']"
+   ]
+  },
+  {
+   "key": "Khreasat2026",
+   "diffs": [
+    "first authors bib=['khreasat', 'villarrubiagonzlez'] inventory=['khreasat', 'gonzlez']"
+   ]
+  },
+  {
+   "key": "Augello2026",
+   "diffs": [
+    "first authors bib=['augello', 'depaola', 'lore'] inventory=['augello', 'paola', 're']"
+   ]
+  }
+ ],
+ "in_inventory_not_bib": [
+  "Bi2024",
+  "Efron1984",
+  "Efron1987",
+  "Haque2025Preprint",
+  "Holm1979",
+  "Mariconti2017Preprint",
+  "Pendlebury2019Erratum",
+  "Prasad2026",
+  "Shao2026Advance",
+  "Shen2024"
+ ]
+}

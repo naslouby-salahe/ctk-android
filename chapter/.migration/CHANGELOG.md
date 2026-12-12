@@ -1,0 +1,12 @@
+# CHANGELOG (migration & formatting only; no prose edits)
+- 2026-12-12 Created .migration/, backed up original DOCX (sha256 aad7817e…); manifest of 510 source files.
+- Verified latex/main.pdf == fresh isolated rebuild (33 pp, identical text).
+- Built ir.json from LaTeX (182 blocks), rendered 50 citations + 31 references with biblatex-apa.
+- build_docx.py: styles (TNR 12, double), headings L1/L2, native tables with booktabs rules, figures at 6.5 in, OMML equations, page-number header, metadata cleared.
+- Defect fixed: \href{..}{\texttt{..}} left raw `\texttt{` in text (ltx_ir.py href text now parsed) — found by G1/G2.
+- Word render pipeline (host MS Word via PowerShell COM) replaces unavailable LibreOffice Writer.
+- TIFF export: 9 × 600 dpi RGB LZW from the original vector PDFs → chapter/figures_submission/Figure_N.tif.
+- Visual audit 1 defects fixed: table column widths, float placement tuning (tune_floats.py), simple inline math typed as italic text (mathtext.py), equation spacing.
+- Compliance audit 3 finding fixed: punctuation after inline equation moved inside the OMML object (absorb_math_punct).
+- Final: pass6 delivered as chapter/CTK-Android_Chapter.docx (original backed up). Nothing committed.
+- 2026-12-12 on author instruction: removed AI Assistance Disclosure from latex/main.tex (+ rebuilt latex/main.pdf) and DOCX; manifest regenerated; pass7 delivered; audits re-run (G1–G4, integrity, visual audit 5).
