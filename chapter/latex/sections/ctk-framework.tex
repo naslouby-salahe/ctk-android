@@ -1,13 +1,13 @@
 \section{Complementary Threat Knowledge Framework}
 \label{sec:framework}
 
-Assume 50\% recall for a locally unseen family. If no client has seen it, collaboration improves this to 55\%; if other clients have seen it, to 65\%. Hence there would be 5 percentage points due to residual collaboration per se, and 10 points due to exposure to other clients' examples of the target family. Combined, these account for the 15-point improvement relative to local training. All three sets of results would be measured on the same evaluation family and population. The study applies this comparison to paired runs in which a client may be allocated more than one family.
+Suppose a local detector recognizes 50\% of a withheld family's test cases. On those same cases, collaboration reaches 55\% with the family absent everywhere and 65\% with examples at peers. Residual pooling contributes 5 percentage points (pp) and complementary exposure 10 pp to the 15 pp total gain. A target can have several such families. In this example, comparison with local training alone would credit the entire 15 pp to collaboration without revealing whether the model could already recognize the family from other threats.
 
 \subsection{Targets, Peers, and Exposure Conditions}
 
-Let \(\mathcal C\) denote the client domains. In run \(s\), let \(\mathcal H_{s,c}\) denote the set of malware families assigned to target client \(c \in \mathcal C\). All other participating clients are then peers for those families. Hence a given client may be a target for some families, but provide examples of other families. In the principal design, none of the rows belonging to these families are present in the target client's fit sample. Each such family is thus locally unseen relative to this fit sample and assignment. Other examples may already be present elsewhere in the corpus, that is, at peers and in the held-out test split. This definition also permits several families to be held out simultaneously.
+Let \(\mathcal C\) denote the client domains and \(\mathcal H_{s,c}\) the families assigned to target \(c \in \mathcal C\) in run \(s\). All other participating clients are peers for those families. A client can be a target for some families and a peer for others. In the controlled design, locally unseen refers to absence from the target's sampled training rows, even when examples exist elsewhere in the corpus.
 
-Table~\ref{tab:exposure-arms} shows the eligibility criteria for fit rows. The pairing determines the clients, targets and test set. All arms use the scores against a set of benign calibration rows for the relevant clients to determine a threshold.
+Table~\ref{tab:exposure-arms} distinguishes training eligibility from the choice of learner. Each arm uses the relevant client's benign calibration rows to set its own threshold.
 
 \begin{table}[!htbp]
 \caption{Training Exposure Conditions for a Paired Run}
@@ -25,21 +25,21 @@ Full exposure & Allow assigned families in all client fit pools & Benchmark with
 \end{tabularx}
 \end{table}
 
-Figure~\ref{fig:exposure} shows details for a single target--family assignment. Here, both collaborative comparison arms share the same target fit sample. The family is eligible for inclusion at peers only in the peer-present arm, and the full-exposure panel shows where it can enter.
+Figure~\ref{fig:exposure} illustrates a single assignment with identical target samples in both collaborative comparison arms.
 
 \begin{figure}[!htbp]
 \centering
 \caption{Controlled Exposure and Paired Evaluation}
 \label{fig:exposure}
 \includegraphics[width=\linewidth]{figures/ctk-exposure.pdf}
-\tablenote{Sample symbols and counts are illustrative. The sampler fills the fixed budgets from eligible fit rows after exclusion. A peer can contribute without selected-family examples. The full-exposure panel illustrates the central reference used for empirical headroom.}
+\tablenote{Symbols and counts are illustrative. Eligible rows fill vacated slots. Peer B contributes without selected-family examples. Full exposure lifts exclusions for the learner being evaluated.}
 \end{figure}
 
-The same sequence of random seeds is used to complete each quota following any exclusions. Furthermore, for a given target client, its allocation of local examples might differ between the two collaborative arms, if it also serves as a peer for another assigned family. Such replacements may change the class and family composition across the federation. The matched-replacement and focal-family analyses in Section~\ref{sec:results} examine how sensitive the exposure contrast is to these features of the design.
+With multiple assignments, even a target's sample can change between arms when it supplies another family's examples as a peer. Replacements may change class and family composition. The matched-replacement and focal-family analyses in Section~\ref{sec:results} examine this sensitivity.
 
 \subsection{Recall Contrasts}
 
-For each target \(c\) in run \(s\), \(T_{s,c}^{g}\) denotes all test instances of members of \(\mathcal H_{s,c}\) within scope \(g\). Thus, for the own-domain scope, this comprises rows from the target's own domain; for the federation-wide scope, all such rows from all domains. Let \(z_{a,s,c}(x)\) be the score returned by arm \(a\) for instance x, and \(\tau_{a,s,c}(\alpha)\) its threshold corresponding to a nominal FPR of \(\alpha\). Then, provided there is non-zero support in the relevant scope, the recall achieved at target \(c\) is
+For target \(c\) in run \(s\), \(T_{s,c}^{g}\) contains the test cases from families in \(\mathcal H_{s,c}\) within scope \(g\), either the target's own domain or all domains federation-wide. Let \(z_{a,s,c}(x)\) denote arm \(a\)'s score for application \(x\) and \(\tau_{a,s,c}(\alpha)\) its threshold at nominal FPR \(\alpha\). For a nonempty set, the indicator counts a detection only above threshold, giving recall
 \begin{equation}
 r_{a,s,c}^{g}(\alpha) =
 \frac{\sum_{x \in T_{s,c}^{g}}
@@ -47,7 +47,7 @@ r_{a,s,c}^{g}(\alpha) =
      {|T_{s,c}^{g}|}.
 \label{eq:target-recall}
 \end{equation}
-where \(R_{a,s}^{g}(\alpha)\) is the average of \(r_{a,s,c}^{g}(\alpha)\) over all targets with sufficient support, in scope \(g\). For the main federation-wide endpoints, this is all targets such that \(T_{s,c}^{g}\) is non-empty; and for the main own-domain endpoints, all targets with 15 or more own-domain test rows from their assigned families. All corresponding arms have the same number of targets in the denominator. For a fixed scope \(g\) and FPR \(\alpha\), let \(L_s\) be the recall of the local detectors, \(A_{m,s}\) the recall of learner \(m\) when the assigned families are absent from all domains, and \(P_{m,s}\) the recall of learner \(m\) with assigned families available at peers. Then:
+The client-macro recall \(R_{a,s}^{g}(\alpha)\) averages \(r_{a,s,c}^{g}(\alpha)\) equally over supported targets. The main federation-wide endpoint requires a nonempty set and the own-domain endpoint at least 15 assigned-family test rows per target. The same targets contribute across paired arms. At fixed scope and nominal FPR, write these means as \(L_s\) for local training, \(A_{m,s}\) for learner \(m\) under joint absence and \(P_{m,s}\) for peer presence. The arm index thus specifies the learner as well as the exposure condition. The paired contrasts are
 \begin{align}
 \Delta^{\mathrm{CTK}}_{m,s} &= P_{m,s} - A_{m,s}, \label{eq:ctk}\\
 \Delta^{\mathrm{pool}}_{m,s} &= A_{m,s} - L_s, \label{eq:pooling}\\
@@ -55,6 +55,6 @@ where \(R_{a,s}^{g}(\alpha)\) is the average of \(r_{a,s,c}^{g}(\alpha)\) over a
  = \Delta^{\mathrm{CTK}}_{m,s} + \Delta^{\mathrm{pool}}_{m,s}.
  \label{eq:total}
 \end{align}
-All means of differences are over all pairs of runs for each seed, and are given as percentage points. The central column, corresponding to full exposure, provides \(F_s\) for the corresponding quantity, allowing the difference \(F_s - L_s\) to be calculated as an indication of possible improvement. As with the other arms, this is an estimate based on a finite test set from a fitted model, and there is no necessary relationship between \(F_s\) and values from the other arms.
+Multiplying each difference of proportions by 100 gives percentage points, averaged over paired seeds. Full exposure gives a learner-specific empirical reference \(F_{m,s}\), without imposing an upper bound. The archived headroom statistic uses centralized full exposure minus local recall. For comparison with the primary FedAvg arms, the full-exposure learner is also FedAvg. Even with exclusions lifted, finite sampling can leave a particular client without examples of an eligible family.
 
-The pooling term represents the gain or loss from collaboration without assigned-family exposure relative to the local baseline, that is, all effects of having a different set of other rows, a different fitted model and a different threshold. Equation~\ref{eq:ctk} therefore represents only the incremental effect of altering the extent to which assigned families' examples are included at peers. It includes any consequent change in the mix of replacement rows, the fitted model and the calibrated threshold. Some of these effects are separately investigated using the other controls.
+Pooling captures changes in data, fitting and calibration under collaboration without assigned-family examples. Equation~\ref{eq:ctk} captures the incremental contrast under the exposure intervention, including consequent changes in replacement rows, fitted scores and thresholds.

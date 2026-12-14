@@ -1,0 +1,19 @@
+# Cross-format verification
+
+The original source reproduced the original DOCX byte for byte. Revised scientific content flows from latex/main.tex through the existing migration tooling. The isolated build in [verify.py](verify.py) records the Word layout choices and anonymous substitutions. No independent scientific editing of the DOCX is needed.
+
+| Check | Result |
+|---|---|
+| Structure and prose | Title, subtitle, identified byline, abstract, eight keywords, ten main sections, four questions, five contributions, disclosure, references and 11 definitions agree. An independent Pandoc comparison matched 175 blocks exactly and matched the figure and note content. The apparent gaps concerned the section link, grouped equations and automatic References heading. |
+| Rendered text | Inspected 57 comparison operations between the Word export and typeset PDF. Float order, glyph and subscript extraction, caption punctuation and named versus numbered section reference explain the differences. No outstanding scientific discrepancy. |
+| Equations | Four numbered displays, including recall and the three paired identities, on Word p. 11 and PDF p. 7. Repair definitions on Word pp. 28–30 and PDF p. 17. Native Word math and simple text variables represent the TeX expressions. Sixteen Office Math objects including inline math. See [format decision](publisher_compliance.md). |
+| Values | Source scan 676 numeric tokens versus 670 in the DOCX. The six source-only items are widths .18, 0.25 and 0.24 plus column specifications 3, 2 and 2. No Word-only numerical tokens. |
+| Tables | Pandoc recognized five tables and missed three with grouped headings. Checked the actual eight rendered tables and compared all 258 physical cells in order, including merged headings and citations, normalizing whitespace, TeX spacing and minus glyphs. All tables are editable with repeating header rows. |
+| Figures | All nine calls, captions, order, labels, units and notes checked. For each figure the Word image, submission TIFF and direct 600 dpi rendering of the single-page vector PDF agree pixel for pixel. |
+| References | All 48 citation commands accounted for in order. All 31 works present in both formats. Word presents visible URL text. TeX uses hyperlinks. Word headings omit section numbers and refer to Experimental Results by name. |
+| Rendering | Inspected each of 26 LaTeX pages, 48 Word master pages and 48 review pages using rendered sheets, enlarged details and page bounds checks. Review pages 1–12 and 21–22 changed visually. The other 34 matched the master raster. No material clipping, overlap, broken headers, missing symbols or stranded captions found. Layout and page numbers depend on the Word installation. |
+| Integrity | No unresolved fields identified, comments, revisions, hidden text, placeholders or incomplete exhibits. Anonymous copy suppresses byline, affiliations, repository address and revision identifiers and adjusts the Table 3 break. Package XML and relationships checked for identifying strings. Study identifiers remain searchable. |
+
+From the repository root run `chapter/.migration/.venv/bin/python -B chapter/audit/phase5/verify.py` with the existing TeX and migration dependencies. It uses temporary files, checks both DOCX packages against fresh builds and validates recorded digests. It does not replace Word repagination, manual review, independent archival checks or publisher verification after future changes.
+
+The active PDF was built from chapter/latex using `latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/p5/tex main.tex` and copied to main.pdf. Use a fresh scratch directory for future builds. There were no unresolved references, citations, missing glyphs or box warnings. TeX build metadata may differ by date. The historical alternate root is outside the delivery set.

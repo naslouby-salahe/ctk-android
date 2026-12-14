@@ -140,7 +140,7 @@ def exposure():
         ("Peer present", "Collaborative model",
          (("replacement", "other", "benign"), ("family", "other", "benign"),
           ("other", "other", "benign"))),
-        ("Full exposure", "Central reference",
+        ("Full exposure", "Collaborative model",
          (("family", "other", "benign"), ("family", "other", "benign"),
           ("other", "other", "benign"))),
     )
@@ -184,7 +184,7 @@ def exposure():
               color=NAVY if text.startswith("CTK") else MUTED)
         ax.text((x0 + x1) / 2, y + 3.1, text, ha="center", va="center", size=8.5,
                 weight="bold" if text.startswith("CTK") else "normal")
-    ax.text(87, 13.5, "Empirical headroom\nreference", ha="center", va="center",
+    ax.text(87, 13.5, "Empirical reference", ha="center", va="center",
             size=8.7, color=MUTED, linespacing=1.05)
     finish(fig, "ctk-exposure")
 

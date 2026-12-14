@@ -6,29 +6,29 @@ The difference in recall achieved by collaborative training allowing selected fa
 \noindent\textbf{Controlled Exposure.}
 An intervention to control which clients may train on selected families, holding constant the fit budgets and rows held out for evaluation.
 
+\noindent\textbf{Effective Peer Dose.}
+The total number of training examples of one assigned family actually selected across all eligible peers. In the exact-dose design, target exposure remains zero.
+
+\noindent\textbf{False-Positive Rate.}
+The fraction of benign applications flagged. The nominal rate guides threshold selection. The empirical calibration rate can differ because of ties and discretization. The realized test rate uses held-out benign applications.
+
 \noindent\textbf{Federated Learning.}
 Clients train on their own local data and a central process aggregates model weights or equivalent quantities.
-
-\noindent\textbf{Locally Unseen Malware Family.}
-Any one of the labeled families withheld from the set of training data available to a particular target client in the peer-present condition.
-
-\noindent\textbf{Residual Collaboration Gain (Pooling).}
-The difference in recall achieved by collaborative training with no selected families at any client compared to the corresponding local-only baseline. It can reflect additional fit data and collaborative fit and calibration.
-
-\noindent\textbf{Own-Domain Unseen Recall.}
-The proportion of correctly detected test applications belonging to families assigned to a target within that target's own domain. All recalls for eligible targets and clients are weighted equally.
 
 \noindent\textbf{Federation-Wide Unseen Recall.}
 Federation-wide unseen recall is the recall obtained over test rows from across the federation that belong to the target's pool of families. In the main analyses, all target clients eligible in a given seed are weighted equally.
 
+\noindent\textbf{Locally Unseen Malware Family.}
+Any one of the labeled families withheld from the set of training data available to a particular target client in the peer-present condition.
+
+\noindent\textbf{Negative Transfer.}
+A decline in a specified detection outcome after collaboration or exposure relative to the stated comparator.
+
 \noindent\textbf{Nonhidden Malware.}
 Own-domain test malware not belonging to the set of assigned families, as determined at that client. The population can include some families not represented in the fit data sample.
 
-\noindent\textbf{Effective Peer Dose.}
-The number of training examples belonging to an assigned family which actually appear in one or more of the peer fit samples for the target.
+\noindent\textbf{Own-Domain Unseen Recall.}
+The proportion of assigned-family test malware detected within a target's own domain. The primary own-domain summary weights supported targets equally.
 
-\noindent\textbf{False-Positive Rate.}
-Proportion of benign applications detected as positives. Used to set thresholds, the nominal value applies to the calibration data. The realized value applies to benign applications in the held-out test set.
-
-\noindent\textbf{Negative Transfer.}
-Increased number of failures in a specified detection outcome after collaboration or exposure, compared with its stated baseline.
+\noindent\textbf{Residual Collaboration Gain (Pooling).}
+The difference in recall achieved by collaborative training with no selected families at any client compared to the corresponding local-only baseline. It can reflect additional fit data and collaborative fit and calibration.
