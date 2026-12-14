@@ -1,20 +1,20 @@
 \section{Threats to Validity}
 \label{sec:validity}
 
-The estimates are conditional on the intervention, evaluable families and operating points in one reconstructed corpus.
+All results will of course be specific to the intervention, the set of eligible families and the desired operating point or points in one reconstructed corpus.
 
 \subsection{Construct and Internal Validity}
 
-Replacing rows changes covariates and potentially optimization trajectories. Even matched replacement prioritizes calendar month only where possible. Neither the controls nor the retrospective use of test negatives identifies the contribution of individual features or isolates a pure transfer mechanism. Natural scarcity further permits target-side learning.
+Any row replacement can alter covariate values, and so may alter subsequent optimization. As described, matched replacement prioritized calendar month only where possible. There is no means to determine the relative importance of different features, or to establish a pure transfer mechanism, using either the controls or the retrospective use of test negatives. Natural scarcity further permits target-side learning.
 
-Antivirus-derived family labels lack independent validation \parencite{Sebastian2020}. Exact package and vector grouping can miss repackaged relatives with changed identifiers and features, a potential source of bias \parencite{Arp2022}. Support-based partition and target selection favor well-represented families. The first-candidate diagnostic removes the partition search but retains eligibility requirements. Sparse, weakly labeled and temporally unsupported strata remain underrepresented.
+The antivirus-derived family labels lack independent validation \parencite{Sebastian2020}. Grouping by exact package and vectors can miss repackaged relatives with changed identifiers and features, potentially introducing bias \parencite{Arp2022}. Selecting partitions by support, and selecting targets accordingly, will tend to over-represent families with much support. Selection of the first candidate obviates the need to search over all partitions, but there are still eligibility criteria. Sparse, weakly labeled and temporally unsupported strata remain underrepresented.
 
 \subsection{Statistical and Temporal Validity}
 
-Ten paired seeds reuse applications and families from a single corpus. BCa intervals describe variation across the implemented draws, with limited information about tails. Identity resampling addresses dependence among related rows conditional on fitted models. Neither procedure supplies independent real-world federations. Some subgroups have fewer seeds, and the many overlapping exploratory comparisons lack a joint multiplicity correction.
+All 10 paired seeds reuse applications and families from one corpus. The BCa confidence intervals reflect variability across the implemented draws, with limited information about tails. Resampling by identity allows for correlation between related rows, given the estimated parameters. Neither procedure supplies independent real-world federations. The number of seeds is small for some groups, and there has been no attempt to jointly adjust the many overlapping exploratory comparisons for multiplicity.
 
-Primary grouped splits allow overlapping time periods \parencite{Pendlebury2019}. The retrospective study retains two domains and uses submission month as a proxy for first observation. Historical fitting of transformations cannot establish historical availability of the upstream vocabulary or labels. Chronological and randomized protocols differ in membership and support, precluding isolation of drift as the cause of their differences.
+Primary grouped splits may span overlapping periods \parencite{Pendlebury2019}. The retrospective analysis was restricted to 2 domains, and submission month is only a proxy for first observation. Fitting transformations to historical data gives no indication of the upstream vocabulary and labels that would have been available earlier. Chronological and random splits will generally differ both in the applications included and in support, precluding isolation of drift as the cause of their differences.
 
 \subsection{External and Operational Validity}
 
-Benchmark prevalence and fixed budgets need not match independent organizations. Delayed labels, changing enrollment and shifts in benign scores can alter realized operating points. Analyst workload, communication cost and deployment latency were unmeasured. Model updates and shared preprocessing may disclose training information. The study establishes neither privacy guarantees nor robustness to malicious participants.
+Prevalence in the benchmark set and the fixed training budgets need not correspond to those of independent organizations. The realized operating point can depend on label delay, changes in client enrollment and on the distribution of benign scores. Time for analysts to review alerts, communication overheads and deployment latency would all be relevant, but were not measured. Model updates and common transformations may leak further details of local data. The study establishes neither privacy guarantees nor robustness to malicious participants.

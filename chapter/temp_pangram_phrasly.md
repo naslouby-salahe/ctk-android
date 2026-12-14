@@ -23,6 +23,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+It would be inconclusive if the federated model simply outperformed local models. To test whether other clients' knowledge of locally hidden families was useful, CTK-Android withholds selected Android malware families from target clients while varying peer exposure under fixed training budgets. Across four market and era domains and ten paired seeds, federated averaging improved federation-wide unseen-family recall by 11.96 percentage points with peer exposure (95\% confidence interval [9.15, 15.21]) at a nominal 5\% false-positive rate. Residual collaboration contributed an uncertain 1.51 points. Similar exposure gains were observed with matched replacements. Training peers on a range of other, nonhidden families gave only marginal increases. However, recall of nonhidden malware decreased on average by 3.61 points compared with local training. It is useful to consider both the additional families detected and those detected less well.
+~~~
+
+**Corrections and rationale:** Restored fixed budgets, paired domains, FedAvg endpoint, absolute units, residual comparator and matched control within the abstract limit. Clarified the opening reference to hidden families.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -41,6 +53,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Different Android markets and virus scan providers will detect differing sets of malware families at any time. After training on thousands of APKs, a client may have no training examples from one or more families currently in the wild. Most approaches analyze various attributes of the APK, such as requested permissions, declared components and other characteristics, without running the code (Arp et al., 2014, 2022; Mariconti et al., 2017). Changes in the prevalence and types of malware will lead to degraded performance (Haque et al., 2026; Pendlebury et al., 2019), although new families may be very similar to existing ones.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Different Android markets and virus scan providers may encounter differing sets of malware families at any time. After training on thousands of Android application packages (APKs), a client may have no training examples from one or more families currently in the wild. Static screening approaches analyze various attributes of the APK, such as requested permissions, declared components and other characteristics, without running the code \parencite{Arp2014,Mariconti2017,Arp2022}. Changes in the prevalence and types of malware can lead to degraded performance \parencite{Pendlebury2019,Haque2026}, although new families may be very similar to existing ones.
+~~~
+
+**Corrections and rationale:** Defined APKs and limited the claims to static screening and possible degradation.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -61,6 +85,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+As AndroZoo aggregates APKs from a range of sources and LAMDA extracts features for several time periods \parencite{Allix2016,Haque2026}, another client monitoring a different subset may offer additional family coverage. There is no obvious way from the number of training examples available to predict which other clients would be most beneficial, nor the consequent effect on other detection rates at the chosen alert rate.
+~~~
+
+**Corrections and rationale:** Peer coverage is possible, with trade-offs at the chosen operating point.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -79,6 +115,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > With federated averaging, each client trains only on its own set of applications, but learns from aggregated parameters of others (McMahan et al., 2017). Heterogeneity between clients will lead to differing optimal models and to variation in local model quality (Gálvez et al., 2021; T. Li et al., 2020; X. Li et al., 2021). As described above, the federated model will be trained on a wider variety of benign and malicious applications. It will have a different training history, and so may give substantially higher or lower scores to applications close to the threshold. Thus, even with an equivalent target FPR, quite different sets of applications could be classified as positive. It is therefore possible to get improved recall of hidden families without any peer being trained on them.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+With federated averaging, each client trains only on its own set of applications, but learns from aggregated parameters without pooling raw applications centrally \parencite{McMahan2017}. Heterogeneity between clients can lead to differing optimal models and to variation in local model quality \parencite{Li2020,Li2021,Galvez2021}. The federated model will be trained on a wider variety of benign and malicious applications. It will have a different training history, and so may give substantially higher or lower scores to applications close to the threshold. Thus, even with separate calibration at an equivalent target false-positive rate (FPR), quite different sets of applications could be classified as positive. It is therefore possible to get improved recall of hidden families without any peer being trained on them.
+~~~
+
+**Corrections and rationale:** Restored locality, calibration and conditional heterogeneity. Defined FPR.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -99,6 +147,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+One market may have received malicious applications from a number of different advertising families. Another market may supply some applications from an absent family, or simply more applications with similar permission requests. In either case, this may cause further applications to exceed threshold. So comparing local and federated recall alone cannot distinguish these routes if they yield equal numbers of detections. However, it is desirable to know if additional streams would be beneficial.
+~~~
+
+**Corrections and rationale:** The market receives malicious apps. The contrast concerns two routes to equal gains.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -117,6 +177,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > CTK-Android is defined as the increase in recall due to controlled exposure to other clients' data. The family of interest will be absent from the market under test, but present for some peers in one condition, and absent from all others in the second. All clients are then tested against the same set of applications from the family of interest, at some chosen nominal FPR. Subtraction of the all-absent condition therefore isolates the effect of pooling additional clients. In turn, subtraction of local-only identifies any effect due to federation per se.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+CTK-Android measures \emph{complementary threat knowledge} (CTK) as the incremental recall contrast associated with controlled peer exposure. The family of interest will be absent from the target's training data, but present for some peers in one condition, and absent from all clients in the second. Both arms are then tested against the same held-out set of applications from the family of interest, at some chosen nominal FPR. Subtracting recall under joint absence from recall with peer presence gives CTK. The difference between collaboration under joint absence and local training measures \emph{residual pooling}.
+~~~
+
+**Corrections and rationale:** Restored CTK definition, target exclusion and both subtractions. The update reversed the contrasts.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -137,6 +209,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Similar approaches have been taken for locally withheld malicious web traffic (CELEST) and for varying the availability of different attacks to clients, down to none available (CyberForce) \parencite{Ongun2025,Feng2025}. Here, the different exposure scenarios are paired and applied to members of the positive class for a 2-class problem on Android. The methodological contribution is therefore the simultaneous control over the availability of selected families, number of training examples, test sets, and calibration. Various hypotheses can then be tested to account for observed changes in recall.
+~~~
+
+**Corrections and rationale:** Specified web traffic, paired arms and the actual methodological contribution.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -155,6 +239,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > How much additional recall can be expected from peers exposed to absent families? This is addressed by pairing, lack of available families, and a range of specificity tests.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+\emph{How much additional recall can be expected from peers exposed to locally absent families beyond generic pooling effects?} This is addressed by paired decomposition, natural scarcity, and a range of specificity tests.
+~~~
+
+**Corrections and rationale:** Restored the incremental contrast and natural scarcity control.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -175,6 +271,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+\emph{What variation of CTK would be expected between different families, clients, and learning strategies?} These are compared directly.
+~~~
+
+**Corrections and rationale:** Identified the learning strategy comparison.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -193,6 +301,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > At what cost to recall of other, non-hidden malicious applications, and to FPR? These can all be read off from paired conditions.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+\emph{At what cost to recall of other, nonhidden malicious applications and to FPR does unseen-family detection improve?} These can all be read off from paired conditions.
+~~~
+
+**Corrections and rationale:** Completed the question and identified the detection benefit.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -213,6 +333,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+\emph{How sensitive are these effects to the choice of absent families, the peer exposure dose, the features used, and other aspects of the protocol?} Various repeats and extensions are undertaken.
+~~~
+
+**Corrections and rationale:** Clarified training exposure.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -231,6 +363,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Clients are split to be balanced over family identities, and allowed equal numbers of training examples, for all domains.
 
 **Status:** Completed
+
+**Integration:** E — Original retained
+
+**Final LaTeX span:**
+
+~~~latex
+Identity-aware splits and matched training budgets distinguish complementary exposure from residual collaboration across four domains.
+~~~
+
+**Corrections and rationale:** The single sentence invents family-balanced client splits and loses the distinction between exposure and residual collaboration.
+
+**LaTeX:** Original retained and compiled. **Word:** Original confirmed unchanged. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -251,6 +395,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Permuting labels, exposing peers to other families, substituting equal numbers of other applications, removing focal families and checking calibration assess the degree of specificity.
+~~~
+
+**Corrections and rationale:** Clarified the controls and corrected agreement.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -269,6 +425,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > For each cell, the improvement can be partitioned into recovering poor performance due to pooling, additional improvement, degradation, and degradation for other families.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For each cell, the exposure effect can be partitioned into recovery of pooling losses, additional improvement and harmful exposure. Losses on other malware are assessed separately.
+~~~
+
+**Corrections and rationale:** Distinguished harmful exposure from the separate nonhidden outcome.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -289,6 +457,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Varying the exact peer dose and using application-aligned features characterise dependence on family, client and feature space.
+~~~
+
+**Corrections and rationale:** Restored exact dose and application alignment. Corrected subject agreement.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -307,6 +487,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Performance of the worst clients, actual FPRs and comparisons with chronologically earlier models indicate how far gains extend.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Performance of the worst clients, actual FPRs and retrospective chronological comparisons indicate how far gains extend.
+~~~
+
+**Corrections and rationale:** Chronology concerns retrospective splits, not model age.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -327,6 +519,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** A — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Relevant prior work is reviewed. Design and tests are then described, followed by results, discussion of their meaning in practice, caveats and suggested extensions.
+~~~
+
+**Corrections and rationale:** None.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -345,6 +549,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > It will depend on the output of the detector, the degree to which information is shared with other clients, and the range of malware families excluded.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The interpretation of peer exposure will depend on the inputs to the detector, the degree to which information is shared with other clients, and the range of malware families excluded.
+~~~
+
+**Corrections and rationale:** Restored the missing antecedent and detector inputs.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -365,6 +581,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Many approaches represent the app in terms of permissions, exported components, and other statically extractable features, typically as a binary vector. Drebin represents the app with a very large number of sparse binary features and trains a linear model, so the coefficients give some indication of why each app was classified as it was \parencite{Arp2014}. Obvious problems include many families having identical permissions, and the range of permissions offered changing over time. However, \textcite{Sabbah2026} found that omitting deprecated and restricted permissions had minimal effect on results. Alternatively, MaMaDroid represents transitions between abstracted application programming interface (API) calls, allowing comparison as particular APIs are added or removed \parencite{Mariconti2017}. M2FD uses a combination of static features and dynamic behaviour from KronoDroid \parencite{Augello2025}. Each would allow different degrees of generalisation to unseen families; for example, a family with distinctive APIs might be difficult to distinguish from clean apps using permissions.
+~~~
+
+**Corrections and rationale:** Restored narrative citation, changing permissions and API transition model. Avoided guaranteed robustness.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -383,6 +611,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Data from AndroZoo, and the LAMDA features and ground truth, allow stratification over markets and times (Allix et al., 2016; Haque et al., 2026). The choice of apps included and criteria used to assign them to families will have a significant effect on the proportion of malware. For given values of FPR and TPR, precision at deployment would vary according to the proportion of malware seen.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Data from AndroZoo, and the LAMDA features and family labels, allow stratification over markets and times \parencite{Allix2016,Haque2026}. The choice of apps included and criteria used to assign them to families can affect the proportion of malware. For given values of FPR and recall, precision at deployment would vary according to the proportion of malware seen.
+~~~
+
+**Corrections and rationale:** Labels can be imperfect. No significance test was claimed.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -403,6 +643,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Many alternative and overlapping names have been used to describe each family, at varying degrees of generality. AVClass2 provides a mapping of antivirus vendors' tags to a standard set of names \parencite{Sebastian2020}. Using a fixed mapping would allow consistent exclusion of unwanted families, but mis-mappings would affect which apps are trained on, as well as which apps make up the evaluation group. For CTK-Android, families are only used to define groups of apps, while malware status remains the prediction target.
+~~~
+
+**Corrections and rationale:** Avoided assuming vendor coverage and preserved the binary prediction target.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -421,6 +673,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > As described in TESSERACT, results vary substantially with the prevalence of each family, and with time (Pendlebury et al., 2019). Grouped holdout can remove various types of relatedness, and time-ordered holdout evaluates on subsequently released apps. Neither excludes the possibility of information about the holdout group influencing the features computed. Collections spanning a range of times and modalities, such as McNdroid (Kamol et al., 2026), allow different representations to be evaluated over identical sets of apps, removing variation due to the set of eligible apps.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+As described in TESSERACT, results vary substantially with the malware prevalence and temporal ordering \parencite{Pendlebury2019}. Grouped holdout can remove specified forms of identity overlap, and time-ordered holdout evaluates on later apps. Neither excludes the possibility of information about the holdout group influencing the features computed using future information \parencite{Arp2022}. Collections spanning a range of times and modalities, such as McNdroid \parencite{Kamol2026}, allow different representations to be evaluated over identical sets of apps, removing variation due to the set of eligible apps.
+~~~
+
+**Corrections and rationale:** Restored temporal ordering, identity scope and the future-feature leakage citation.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -441,6 +705,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+With federated averaging (FedAvg), each client trains locally for some number of iterations, then the server averages all clients' models, weighted by some measure of the amount of local data \parencite{McMahan2017}. The result sent to the server will therefore depend on the local distribution and on the number of iterations. In FedProx, clients are penalised for moving too far away from the parameters received \parencite{Li2020}. In FedBN, clients retain their own batch normalisation parameters, allowing variation in feature distributions \parencite{Li2021}. None of these methods explicitly considers the range of families present at other clients. FedBN has been used here simply as an example.
+~~~
+
+**Corrections and rationale:** Expanded FedAvg and clarified local distributions and FedBN precedent.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -459,6 +735,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > A client could therefore have many samples from each class, but none from one or more families. As discussed above, good levels of convergence are no assurance of accurate classification of infrequent classes (Shao et al., 2026). The perturbed prototypes shared in FedP3E give some indication of the characteristics of unseen classes (Darwish et al., 2025). However, if only some sub-classes of malware are omitted, then the remaining samples should allow adequate learning.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+A client could therefore have many samples from each class, but none from one or more families. Good levels of convergence are no assurance of accurate classification of infrequent classes \parencite{Shao2026}. The perturbed prototypes shared in FedP3E give some indication of the characteristics of unseen classes \parencite{Darwish2025}. However, if only some sub-classes of malware are omitted, then the remaining samples still allow learning from other positive examples.
+~~~
+
+**Corrections and rationale:** Remaining positives permit learning without guaranteeing adequacy.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -479,6 +767,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Various settings have been considered for Android data: i.i.d. versus non-i.i.d. and balanced versus imbalanced \parencite{Lee2023}; combining statistics with graph-based features in FedHGCDroid \parencite{Jiang2022}; image-based models trained with federation or centrally using the same train and test partitions \parencite{Ciaramella2026}; image- versus token-based representations when families are imbalanced \parencite{Liu2026}; the degree of agreement of explanation maps generated for the same input \parencite{Ciaramella2026b} and resilience to label noise and poisoning attacks by some clients \parencite{Augello2026}. LiM examines information disclosure and adversary assumptions \parencite{Galvez2021}. All of these compare some aspect of the effect of federation. Overall accuracy alone, however, does not determine how much benefit may be gained from other clients' samples of interest, even when overall accuracy is measured fairly.
+~~~
+
+**Corrections and rationale:** Restored FedHGCDroid and LiM threat assumptions. Kept original APA keys.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -497,6 +797,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > M2FD trains at the start, at regular intervals, and when drift is detected, each time over a subsequent period (Augello et al., 2025, §4 and §5). In FL-MalDrift, drift occurs at different times and to a varying degree for each client (Patel, Tomar, Pateriya, and Haripriya, 2026). FL-CL-IDS seeks to limit catastrophic forgetting and the amount of data sent to the server (Khreasat and Villarrubia González, 2026). Treating each era as a separate client permits comparison against centralised training and against training sequentially over all eras, in each case with access to the same total amount of data (Patel, Tomar, Pateriya, and Beg, 2026). These all consider the frequency and circumstances of re-training. Here we wish to know if training on other clients' earlier samples of interest would improve detection of subsequent instances.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+M2FD compares initial, periodic and drift-triggered training on successive time slices \parencite[Sections~4--5]{Augello2025}. In FL-MalDrift, drift occurs at different times and to a varying degree for each client \parencite{Patel2026}. FL-CL-IDS seeks to limit catastrophic forgetting and the amount of data sent to the server through adaptive local regularization and selective uploads \parencite{Khreasat2026}. Treating each era as a separate client permits comparison against centralised training and against training sequentially over all eras, in each case with access to the same total amount of data \parencite{Patel2026b}. These all consider the frequency and circumstances of re-training. The question here is whether training on other clients' earlier samples of interest would improve detection of subsequent instances under a given training schedule.
+~~~
+
+**Corrections and rationale:** Removed authorial voice and restored update mechanisms and fixed schedule.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -517,6 +829,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+In CELEST, each site was required to detect some threats for which it did not have training data, but which were represented at the other site \parencite{Ongun2025}. Two university networks trained on different types of malicious traffic and evaluated the other's assigned threats. Each network used 80\% of its assigned traffic for training and 20\% for testing. Precision--recall curves were obtained for the local and federated models, and the FPR of the global model when achieving 90\% recall. Since one site always had examples of the focus category, the federated comparison combines exposure with training on other participants' data.
+~~~
+
+**Corrections and rationale:** Removed unsupported category count and restored the assigned traffic split and combined comparison.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -535,6 +859,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > CyberForce omits an attack from between some and all of the IoT agents, and records the proportion correctly mitigated and the vulnerability to associated attacks (Feng et al., 2025). Thus it satisfies the stronger requirement of omission from all agents. Table 1 summarizes the omissions and outcomes. Both correct mitigation and detection with recall constrained to a given value are natural measures for other applications. Neither applies directly where a maximum acceptable number or proportion of false positives determines the decision threshold, and so detection of the proportion of malware absent locally, at this threshold, is the relevant measure.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+CyberForce omits an attack from some or all of the Internet of Things (IoT) agents, and records the proportion correctly mitigated and exposure to related attacks \parencite{Feng2025}. Thus it satisfies the stronger requirement of omission from all agents. Table~\ref{tab:related-work} summarizes the omissions and outcomes. Both correct mitigation and detection with recall constrained to a given value are natural measures for other applications. Neither applies directly where a maximum acceptable number or proportion of false positives determines the decision threshold, and so the proportion of locally absent malware detected at this threshold is the relevant measure.
+~~~
+
+**Corrections and rationale:** Restored IoT expansion, related exposure and table link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -555,6 +891,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Withholding all members of one or more families is a natural way to measure detection of unseen families \parencite{Ishfaq2026}. IoT studies omit some botnets from a subset of machines but include them on others \parencite{Popoola2022}. A paired peer-present arm asks how recognition of the same subgroup changes when peers can train on it.
+~~~
+
+**Corrections and rationale:** Avoided global novelty and restored the paired comparison in place of an unsupported all-peer condition.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -573,6 +921,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > These details were taken from the published papers: CELEST, Section IV-B, Table III; CyberForce, Section V-B, Tables IX and X and Figures 4 and 5. PR-AUC denotes the area under the precision-recall curve; FPR, the false positive rate. As discussed above, accuracy of mitigation action is not meaningfully summarized by PR-AUC or similar measures based on a thresholded probability.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+These details were taken from the authors' full-text manuscripts: CELEST, Section~IV-B, Table~III; CyberForce, Section~V-B, Tables~IX--X and Figures~4--5. PR-AUC denotes the area under the precision--recall curve; FPR, the false positive rate. Mitigation-action accuracy is a policy endpoint for which a calibrated binary screen is inapplicable.
+~~~
+
+**Corrections and rationale:** Preserved manuscript locators and the policy endpoint distinction.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -593,6 +953,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Hence there is clear motivation to measure the effect of omission locally, from peers, and from all. For Android malware it remains to determine the change in recall if peers include examples of nominated families, subject to fixed client training budgets, how much of this offsets a loss relative to local training, and the consequent effect on detection of other malware.
+~~~
+
+**Corrections and rationale:** Budgets are fixed. Repair is measured relative to local training.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -611,6 +983,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > For illustration, assume 50% of test instances from a nominated family are detected locally. If the family is omitted throughout, the corresponding figure with collaboration is 55%, increasing to 65% if included at peers. Detection of instances remaining undetected locally therefore accounts for 5pp of the overall improvement of 15pp, with the balance due to other families included at peers. There may of course be more than one nominated family. Measured against local training only, all 15pp would be attributed to collaboration, masking any ability to detect instances of this family based on other families.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For illustration, assume 50\% of test instances from a locally withheld family are detected locally. If the family is omitted throughout, the corresponding figure with collaboration is 55\%, increasing to 65\% if included at peers. Residual pooling contributes 5 percentage points (pp) and complementary exposure 10 pp to the 15 pp total gain. There may of course be more than one nominated family. Measured against local training only, all 15 pp would be attributed to collaboration, masking any ability to detect instances of this family based on other families.
+~~~
+
+**Corrections and rationale:** Restored the 5 and 10 point split and withheld-family condition.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -631,6 +1015,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Let \(\mathcal C\) be the set of client domains and \(\mathcal H_{s,c}\) the set of nominated families for target \(c\), where \(c \in \mathcal C\) and \(s\) indexes the run. All other participating clients would be peers with respect to these families. Trivially, any one client may be target for some families and peer with respect to others. Locally unseen means omitted from the rows chosen to train the target model, although they may be included for other clients.
+~~~
+
+**Corrections and rationale:** Specified participating domains and assignment set. Preserved mathematical delimiters.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -649,6 +1045,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Table 2 refers only to which clients may be trained, not to which is the learner. All arms would use rows from their corresponding client to determine an appropriate cut-off.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Table~\ref{tab:exposure-arms} refers to training eligibility, independently of the choice of learner. All arms would use benign calibration rows from their corresponding client to determine an appropriate cut-off.
+~~~
+
+**Corrections and rationale:** Eligibility applies to training examples. Restored benign client calibration and table link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -669,6 +1077,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For a single assignment, the target would have the same training sample in the two arms compared in Figure~\ref{fig:exposure}.
+~~~
+
+**Corrections and rationale:** The illustration fixes a single target sample, not all targets.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -687,6 +1107,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > The letters and numbers shown should of course be interpreted generically. Any number of eligible rows may be used to replace excluded rows. Peer B would provide rows from all other families. Removing all exclusions applies if the learner is the target.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The letters and numbers shown should of course be interpreted generically. Eligible rows fill vacated slots. Peer B contributes without selected-family examples. Full exposure lifts exclusions for the learner being evaluated.
+~~~
+
+**Corrections and rationale:** Restored fixed replacement slots, Peer B and learner-specific full exposure.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -707,6 +1139,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+If there is more than one assignment, the set of samples for some target may therefore differ between arms, if that target provides peer rows for another. Such replacements could change class and family composition. Both the matched replacement analysis and the focal-family analysis (see Section~\ref{sec:results}) address this issue.
+~~~
+
+**Corrections and rationale:** Restored composition changes, focal analysis and results link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -725,6 +1169,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Let $T_{s,c}^{g}$ be all test applications belonging to any family in $\mathcal H_{s,c}$, where $g$ denotes restriction to the target's own domains, or otherwise all clients. Let $z_{a,s,c}(x)$ be the score returned by arm $a$ for application $x$, and $\tau_{a,s,c}(\alpha)$ the cut-off corresponding to an FPR of $\alpha$. Then, provided the set of applications is non-empty, the following gives the proportion detected:
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For target \(c\) in run \(s\), let \(T_{s,c}^{g}\) be all test applications belonging to any family in \(\mathcal H_{s,c}\), where \(g\) denotes restriction to the target's own domain or inclusion of all domains federation-wide. Let \(z_{a,s,c}(x)\) be the score returned by arm \(a\) for application \(x\), and \(\tau_{a,s,c}(\alpha)\) the cut-off corresponding to a nominal FPR of \(\alpha\). Then, provided the set of applications is non-empty, the following gives the proportion detected strictly above the cut-off:
+~~~
+
+**Corrections and rationale:** Restored target and run, scope, nominal threshold and strict inequality.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -745,6 +1201,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Averaging \(r_{a,s,c}^{g}(\alpha)\) equally over supported targets gives the client-macro average recall \(R_{a,s}^{g}(\alpha)\). The main federation-wide endpoint requires a nonempty set and the own-domain endpoint at least 15 assigned-family test rows per target. The set of targets will be the same for each pair of arms. For a given value of \(g\) and nominal FPR \(\alpha\), denote the averages by \(L_s\), \(A_{m,s}\) and \(P_{m,s}\) for local training, joint absence for learner \(m\), and peer presence for the same learner, respectively. It is convenient to let the subscript \(a\) denote both the learner and the exposure condition. The paired contrasts are
+~~~
+
+**Corrections and rationale:** Restored equal weighting, per-target support and exposure arms for learner m. Removed authorial voice.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -763,6 +1231,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > for all pairs of arms, multiplied by 100 to give percentage points, and averaged over all random seeds. As before, there is no maximum imposed on $F_{m,s}$, the full-exposure recall achievable by learner $m$. The stored value of headroom is based on the difference between centralized full exposure and local. Note that the learner would be trained by FedAvg in this case. Some eligible families may nevertheless be absent from a given client's data.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Each difference of proportions is multiplied by 100 to give percentage points, and averaged over paired seeds. Full exposure gives a learner-specific empirical reference \(F_{m,s}\), without imposing an upper bound. The stored value of headroom is based on the difference between centralized full exposure and local recall. For comparison with the primary FedAvg arms, the full-exposure learner is also FedAvg. Some eligible families may nevertheless be absent from a given client's sample due to finite sampling.
+~~~
+
+**Corrections and rationale:** Restored paired seeds, empirical reference and distinction between centralized headroom and FedAvg comparisons.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -783,6 +1263,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+This pooling under joint absence reflects the combined effect on available data, fitted model and cut-off. Equation~\ref{eq:ctk} gives the incremental contrast for allowing assigned-family rows at peers, and hence also any effect on replacement rows, scores and cut-off.
+~~~
+
+**Corrections and rationale:** Separated residual pooling from the incremental exposure contrast and restored equation link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -801,6 +1293,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Figure 2 shows an example of the different applications available to each of 4 clients for training, calibration and testing.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Figure~\ref{fig:cohort} shows how application identities and market histories define four clients with separate roles for training, calibration and testing.
+~~~
+
+**Corrections and rationale:** Restored cohort construction and figure link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -821,6 +1325,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The main version of LAMDA \parencite{Haque2026} comprises 1,008,381 applications: 369,906 malware and 638,475 benign. All had distinct SHA-256 hashes, 925 manifest and disassembly fields, and met the supplied VirusTotal criteria (4 or more detections for malware and none for benign applications). All non-zero values were binarised. All applications could be linked to records in AndroZoo \parencite{Allix2016} to obtain further information about their package and markets. As expected, the numbers of positives on VirusTotal were consistent.
+~~~
+
+**Corrections and rationale:** Zero detections is an exact requirement for benign apps.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -839,6 +1355,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Only one market per application was retained, removing 72,592 applications appearing on more than one market and 103,624 on some other market. As noted above, both Anzhi and AppChina contain relatively large numbers of malware. Furthermore, it seemed reasonable to distinguish Google Play listed before versus on and after June 2019 (Play early versus Play late). There is therefore considerable variation of the proportion of malware within markets, as apparent from Table 3, which will affect the trade-off between false negatives and false positives.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Only applications with a single selected market were retained, removing 72,592 applications appearing on more than one market and 103,624 on some other market. Both Anzhi and AppChina contain relatively large proportions of malware. Furthermore, Google Play applications were split into those listed before versus on and after June 2019 (Play early versus Play late). There is therefore considerable variation of the proportion of malware between these two predominantly benign Google Play domains, as apparent from Table~\ref{tab:dataset}, which will affect the trade-off between false negatives and false positives.
+~~~
+
+**Corrections and rationale:** Clarified single-market eligibility, period split and scope of prevalence variation.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -859,6 +1387,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+There were 408,134 connected components after linking all applications with a common package name or identical vector of all 925 values, out of 832,165 total applications. Each connected component was assigned to only one role overall. However, identical vectors in the test set still contributed individual rows.
+~~~
+
+**Corrections and rationale:** Specified that identical test vectors retain individual rows.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -877,6 +1417,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > For each seed, components were randomly permuted. Components were allocated in turn, according to the cumulative number of rows up to and including the first row of the component, to achieve the desired proportions of 60% fit, 20% calibration and 20% test. The best of 16 possible partitions, that is, greatest total number of target and controlled target families represented, was chosen (or the first such, if several). It was thus based on the number of rows in fit and test only. Hence there would be a bias towards families with substantial representation. For the various main seeds, the numbers of rows were 499,299 to 499,310 fit, 166,423 to 166,464 calibration and 166,402 to 166,433 test. Also tried were varying the salt, linking only on common package name, and taking the first of the 16 partitions.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For each seed, components were randomly permuted. Components were allocated in turn, according to the cumulative number of rows up to and including the first row of the component, targeting proportions of 60\% fit, 20\% calibration and 20\% test. The best of 16 possible partitions, that is, the one maximizing the sum of eligible controlled and natural-scarcity target--family pair counts, was chosen (or the first such, if several). It was thus based on fit and test support, never prediction scores. Hence there would be a bias towards families with substantial representation. For the various main seeds, the numbers of rows were 499,299 to 499,310 fit, 166,423 to 166,464 calibration and 166,402 to 166,433 test. Also tried were varying the partition salt (a deterministic input to randomization), linking only on common package name, and taking the first of the 16 partitions.
+~~~
+
+**Corrections and rationale:** Restored candidate criterion, score exclusion and salt definition.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -897,6 +1449,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All linking back to source data was done using SHA-256. Figures given are target proportions for each split. Eligibility screening and exposure assignment followed component assignment to roles.
+~~~
+
+**Corrections and rationale:** Distinguished split targets from realized proportions and restored assignment order.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -915,6 +1479,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > As described earlier, malware are assigned families from VirusTotal using AVClass2 (Haque et al., 2026; Sebastián and Caballero, 2020). 144,295 (56.02%) of the retained malware were assigned an eligible family, from 861 possible values; 110,584 (42.93%) were a singleton value and 2,685 (1.04%) had an unknown value. These would all be retained for the task of detecting the presence of malware, but not used to define exposures. Nothing can be inferred about the correctness of assigned families.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+LAMDA supplies VirusTotal family mappings based on AVClass2 \parencite{Haque2026,Sebastian2020}. 144,295 (56.02\%) of the retained malware were assigned an eligible family, from 861 possible values; 110,584 (42.93\%) were a singleton value and 2,685 (1.04\%) had an unknown value. The last two groups would be retained for the task of detecting the presence of malware, but not used to define exposures. Coverage alone gives no estimate of the correctness of assigned families.
+~~~
+
+**Corrections and rationale:** Restricted exposure exclusion to singleton and unknown labels.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -935,6 +1511,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All families with 600 or more rows across 2 or more domains were ordered by decreasing support, with ties broken by alphabetical order. Alternate positions in this list provided 8 families each for primary and replication. In addition, to be eligible for controlled studies, families were required to have at least 20 target fit rows, 150 or more fit rows across peers, 50 federation-wide test rows and 500 or more target fit rows left, after any exclusions. Families were considered in turn, with feasible targets randomly ordered (using an appropriate seed) and the number of available rows for each kept under review. For each primary seed there were 7 eligible families. All rows (1,921) for frmy lay within a single identity group, so frmy could satisfy both fit and test criteria. Named families for the extended study were separately tested for controlled-study eligibility against a further reference split, and the 32 ranked families interleaved across 4 sets. Support would of course be recalculated for each new split. The reference split corresponded to seed = 0 and salt = 0. It was therefore possible for other families to be included in the extended study, and for levels of support to change.
+~~~
+
+**Corrections and rationale:** Restored peer and test populations, seven families per seed, frmy-specific failure and interleaved expansion.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -953,6 +1541,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > For each client, up to the first 6,000 available rows were selected, without replacement, according to a seeded random ordering of all fit rows (up to 1,500, as described under Reduced budget). There were sufficient rows to fill all budgets. As well as having 150 or more rows fitting other family members overall, each family assigned to any client had to be represented in the sample of at least one other peer. To satisfy the naturally rare criterion, the target would comprise no more than 5% of all rows fitting the family, there would need to be 150 or more rows fitting other family members, and 15 or more rows testing the target's own domain. As before, target rows would be retained if any other family member was represented, and removed only if all family members were absent.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For each client, the first 6,000 eligible rows were selected, without replacement, according to a seeded random ordering of all fit rows (1,500 in the reduced-budget sensitivity). All primary budgets were filled. As well as having 150 or more fit rows across peers, each family assigned to any client had to be represented in the sample of at least one other peer. To satisfy the naturally rare criterion, the target would comprise no more than 5\% of all fit rows for the family. There would need to be 150 or more peer fit rows, and 15 or more own-domain test rows. Target examples remained eligible under peer presence but were excluded under joint absence.
+~~~
+
+**Corrections and rationale:** Restored required budgets, peer support versus realized exposure and natural-scarcity eligibility. Confirmed realized budget use. Clarified the fit denominator and sentence boundary.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -973,6 +1573,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Permutation shuffled eligible family labels while preserving their counts and binary labels. For the wrong-family control, rows from other families were substituted into peers' joint absence samples, reallocating unsupported substitutions across eligible peers. Within each target, an attempt was made to select a distinct unassigned named family with 400 or more known instances of malware in the corpus, with as close an approximation as possible to peer fit support given the available unused examples. It should be emphasized, however, that there was no requirement that the number of rows from each peer be similar to the original.
+~~~
+
+**Corrections and rationale:** Restored permutation unit and placebo reallocation without assuming even distribution.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -991,6 +1603,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Rows with any peer present were left unaltered, and all others replaced by further unused rows from the relevant client and with the same binary label, preferably from the same month. Here, of course, the starting point was the set of all rows with at least one peer present. In contrast, for joint absence, rows would be removed from a single randomly-ordered list of all training rows, and then the required number selected. This may make a material difference to the rows selected if the first available row following removals was of the opposite label.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+In post-hoc matched replacement, unaffected peer-present rows were left unaltered, and assigned-family rows replaced by further unused rows from the relevant client and with the same binary label, preferably from the same month. Here, of course, the starting point was the actual peer-present sample. In contrast, for joint absence, rows would be removed from a common randomized training order for each client, and then the required number selected. This may make a material difference to the rows selected if the first available row following removals was of the opposite label.
+~~~
+
+**Corrections and rationale:** Only assigned-family rows are replaced from the actual peer-present sample.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1011,6 +1635,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All doses began with joint absence. A separate nested random ordering supplied a total across eligible peers of 0, 10, 25, 50, 100 or 200 for each family to be dosed. Each family required at least 200 peer fit rows. All insertions would therefore be under the original client, displacing an equal number of other rows. No rows belonging to the target's assigned family would be inserted at that target. Hence 50 examples could come from one peer or several. All families would therefore be dosed simultaneously. This contrasts with the focal absence diagnostics, where only one family at a time is withheld.
+~~~
+
+**Corrections and rationale:** Clarified per-family peer dose, ownership, target exclusion and displacement. Restored random ordering.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1029,6 +1665,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > A total of 554,136 unique applications (170,256 malware; 383,880 benign) could be matched on SHA-256 between LAMDA and McNdroid. There were 925 LAMDA wide-static, 2,390 McNdroid wide-static, 2,793 call graph and 17,483 report features. As before, the same set of identities and targets and families would be used. Note that this further restricts the set of available applications compared with the main analysis.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+A total of 554,136 unique applications (170,256 malware; 383,880 benign) could be matched on SHA-256 between LAMDA and McNdroid. There were 925 LAMDA static, 2,390 McNdroid static, 2,793 call graph and 17,483 report-derived features. The same identity partitions and target--family pairs were used across representations. Note that this further restricts the set of available applications compared with the main analysis.
+~~~
+
+**Corrections and rationale:** Corrected track names and aligned partitions and pairs.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1049,6 +1697,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The chronological analysis used the LAMDA year and month as a surrogate for the date submitted to AndroZoo \parencite{Haque2026}. Combinations of client and date range were assessed to provide adequate numbers for fit, calibration and test. The first feasible layout used AppChina and merged Google Play. Removing records with missing or inappropriate year and month, or identities appearing in more than one role, gave 153,680 fit records prior to 2018, 37,945 calibration records during 2018 and 319,040 test records from January 2019. Assignment used fit support, followed by checks of absence-arm budgets and test counts. Eight families satisfied the criteria federation-wide, and four met the family-level own-domain criterion.
+~~~
+
+**Corrections and rationale:** Removed authorial voice. Restored first feasible layout, January 2019 test start, budget checks and support scopes.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1067,6 +1727,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > 10 manifest permissions were predefined, and all corresponding columns for available releases included. A given set of permissions could appear in more than one role, given the larger number of features defining these. There were 25,460 input columns available from LAMDA. For each representation, all columns within a group were randomly reassigned, drawing from all columns available for that representation, to give 60/20/20 proportions. Hence clients and targets would be unchanged, but roles and numbers of available records altered.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+10 manifest permissions were predefined, and mapped to verified release columns. A given set of permissions could appear in more than one role, given the larger number of features used for grouping. There were 25,460 upstream LAMDA input columns for the wide-static track. For each representation, a grouped randomized reference reassigned whole components from the same retained universe in target proportions of 60/20/20. Hence clients and targets would be unchanged, but roles and numbers of available records altered.
+~~~
+
+**Corrections and rationale:** The randomized reference reassigns identity components, never feature columns. Restored wide-static scope.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1087,6 +1759,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For each exposure, models would be fit on relevant records, calibrated on benign applications from the relevant domains, and evaluated on the fixed test populations.
+~~~
+
+**Corrections and rationale:** Made the fixed evaluation population explicit.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1105,6 +1789,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > As default, a multilayer perceptron was used, with 2 hidden layers of 256 and 64 nodes, ReLU transformations and dropout rate 0.1, and 1 final node. All models were trained by Adam to minimize binary log-loss, without sample weights, batch size 256 randomly shuffled each epoch, initial learning rate 0.001 and no L2 penalty. Details of the various regimes are shown in Table 4. Within each arm, centralized and federated models were trained on identical sets of records. However, they would in general differ in the number of iterations and hence running time.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+By default, a multilayer perceptron was used, with 2 hidden layers of 256 and 64 nodes, rectified linear activations (ReLU) and dropout rate 0.1, and 1 output logit. These models were trained by Adam to minimize binary cross-entropy with logits, without sample weights, batch size 256 randomly shuffled each epoch, learning rate 0.001 and zero weight decay. Details of the various regimes are shown in Table~\ref{tab:learning-settings}. Within each arm, centralized and federated models were trained on identical sets of records. However, they would in general differ in the number of iterations and hence running time.
+~~~
+
+**Corrections and rationale:** Specified logit loss, ReLU, optimizer settings and schedule link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1125,6 +1821,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+At the start of every round of FedAvg \parencite{McMahan2017}, each client is initialized with the current set of global parameters. Clients' final parameters are averaged, weighted by the number of samples used by each, so all clients receive equal weight at 6,000 rows each. FedProx additionally penalizes each client's loss function by \(\mu/2\) times the squared Euclidean norm of the difference of its parameters from the round's starting global parameters \parencite{Li2020}, with \(\mu=0.1\). Figure~\ref{fig:training} follows the cycle through client-specific calibration and testing.
+~~~
+
+**Corrections and rationale:** Equal weights arise from equal sample counts. Restored round-specific penalty, citation and separate calibration. Removed authorial voice. Weights use sampled counts. Kept the original norm terminology.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1143,6 +1851,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > As the name suggests, fine-tuning continues to modify the model parameters. In contrast, Blend takes the mean of the local and FedAvg models' uncalibrated sigmoid outputs. For local-heavy, the local model's output is given a weight of 0.75. All linear models consist only of a single logit. All local and global boosted trees used histogram binning, a maximum of 100 iterations, maximum tree depth 6 and learning rate 0.1. All call-graph, reports and wide temporal features were filtered to retain those with at least 1% prevalence among positives, and standardized using the relevant training data, that is, per-client or globally.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+As the name suggests, fine-tuning continues to modify the model parameters. In contrast, Blend takes the mean of the condition-specific local and FedAvg models' uncalibrated sigmoid outputs. For local-heavy, the local model's output is given a weight of 0.75. All linear models consist only of a single logit. All local and centralized boosted trees used histogram binning, a maximum of 100 trees, maximum tree depth 6 and learning rate 0.1. All call-graph, report-derived and wide temporal features were filtered to retain those with positive values in at least 1\% of selected training rows, and standardized using the relevant training data, that is, per client for local models and pooled for shared inputs.
+~~~
+
+**Corrections and rationale:** Restored condition-specific blend, centralized tree count and feature-value prevalence over selected rows, as in training.py.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1163,6 +1883,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Clients return final model parameters for sample-weighted averaging. Following calibration, each client chooses a cutoff value based on its own calibration scores, and applies this to its held-out scores.
+~~~
+
+**Corrections and rationale:** Limited averaging to the illustrated method and restored sample weighting.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1181,6 +1913,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > For all methods, we computed cutoffs corresponding to 1%, 5% and 10% FPR on each client's benign calibration data. Cutoffs were chosen as the $1-\alpha$ empirical quantile, that is, the next-highest value. If there were $n$ total benign scores, ordered so that the lowest was at position 0, the cutoff was therefore the score at position $\lceil(n-1)(1-\alpha)\rceil$. We required an expected number of at least 10 values exceeding this, that is, at least $10/\alpha$ benign scores in the calibration set. All values greater than the cutoff were considered positive predictions. Due to discretization and repeated values, the achieved FPR over the calibration set may differ somewhat from the desired value. Similarly, the achieved FPR over the test set, that is, the number false positives divided by the total number of benign test applications, may differ to a greater or lesser extent.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For all methods, cutoffs were computed at nominal FPRs of 1\%, 5\% (primary) and 10\% on each client's benign calibration data. Cutoffs were chosen as the \(1-\alpha\) empirical quantile, that is, using the higher adjacent order statistic. If there were \(n\) total benign scores, ordered so that the lowest was at position 0, the cutoff was therefore the score at position \(\lceil(n-1)(1-\alpha)\rceil\). Adequate support required at least 10 expected exceedances, that is, at least \(10/\alpha\) benign scores in the calibration set. All values greater than the cutoff were considered positive predictions. Due to discretization and repeated values, the achieved FPR over the calibration set may differ somewhat from the desired value. Similarly, the achieved FPR over the test set, that is, the number of false positives divided by the total number of benign test applications at that client, may differ to a greater or lesser extent.
+~~~
+
+**Corrections and rationale:** Removed authorial voice. Restored nominal primary level, higher order statistic and test denominator.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1201,6 +1945,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Federation-wide recall covers families of interest even with little local test support. Own-domain recall over the target client's own applications is also of interest. As above, the target client's cutoff is used, and the minimum support criteria following Equation~\ref{eq:target-recall} applied.
+~~~
+
+**Corrections and rationale:** Restored support constraints and equation link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1219,6 +1975,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Family-macro recall computes the mean over all supported target, family pairs, with the number of corresponding positive test examples as the denominator. Pooling all positives and trials gives micro-pooled recall, so that families with more examples dominate. If a target is associated with multiple families, client-macro recall first sums the number of hits and total trials over these families. Hence a target contributes once to the average over clients; under family-macro, it contributes once per family with sufficient support. Neither of these corresponds to an average over all individual applications. To compute nonhidden recall, we consider all malware appearing in each client's own-domain test set, excluding only those belonging to its nominated families. This may include some mislabelled examples, and families with no examples in the client's sampled training data. Overall recall includes all examples from the client's own-domain test set. As before, client-macro values are an unweighted average over clients meeting the support criteria.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Family-macro recall computes the mean over all supported target--family pairs, with the number of corresponding positive test examples as each pair's denominator. Dividing total hits by total trials gives micro-pooled recall, so that families with more examples receive more weight. If a target is associated with multiple families, client-macro recall first sums the number of hits and total trials over these families. Hence a target contributes once to the average over clients; under family-macro, it contributes once per family with sufficient support. Neither of these corresponds to an average over all individual applications. Nonhidden recall considers all malware appearing in each client's own-domain test set, excluding only those belonging to its nominated families. This may include ineligible labels, and families with no examples in the client's sampled training data. Overall recall includes all malware from the client's own-domain test set. As before, client-macro values are an unweighted average over clients meeting the support criteria.
+~~~
+
+**Corrections and rationale:** Restored hits over trials, ineligible labels and malware-only denominator. Removed authorial voice.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1239,6 +2007,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Worst-client recall is the minimum, over all supported targets, of the federation-wide recall on unseen families per arm. The anchored comparison follows the locally weakest target across arms within seed. Worst-client FPR is the maximum FPR over clients' test sets. Area under the receiver operating characteristic (ROC) curve (AUROC) and average precision are also reported, as a simple average over all own-domain clients with both test classes.
+~~~
+
+**Corrections and rationale:** Restored local anchor within seed, per-arm minimum, AUROC expansion and both-class eligibility.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1257,6 +2037,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > All arms will have identical seeds, data partitions, assignment to families, budget specifications and number of calibration rows, and test set. In general there will be differences in the number and identity of rows used for training, learned parameters, resulting scores and chosen cut-offs. All reported 95% BCa confidence intervals are based on 9,999 bootstraps of the differences between paired arms, allowing for skewness. Bootstrapping over seeds retains all comparisons made common to each seed. Bootstrapping over individual applications would assume independent training. No interval will be reported if there are fewer than 3 pairs, all differences are equal, or one or both limits are infinite.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Paired arms will have identical seeds, data partitions, assignment to families, budget specifications, calibration rows, and test set. In general there may be differences in the identity of rows used for training, learned parameters, resulting scores and chosen cut-offs. Unless specified otherwise, pointwise 95\% bias-corrected and accelerated (BCa) confidence intervals are based on 9,999 bootstraps of the paired seed differences, allowing for skewness in the sampling distribution of their mean \parencite{Zhang2026}. Bootstrapping over seeds retains all comparisons made common to each seed. Bootstrapping over individual applications would assume independent training. No interval will be reported if there are fewer than 3 pairs, all differences are equal, or limits are degenerate or nonfinite.
+~~~
+
+**Corrections and rationale:** Restored seed pairing, identical calibration rows, BCa expansion, citation and interval exclusions.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1277,6 +2069,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Only the 3 principal FedAvg contrasts are subject to the principal Holm adjustment. There were no zeros or ties in the absolute differences, so the exact distribution could be used for the 2-sided Wilcoxon signed-rank test \parencite[Section~3.6]{Hemerik2026}. Zeros are removed and ties given mid-ranks; no continuity correction is applied. If all values were 0, the result would be \(p=1\). In the presence of zeros or ties, the exact null distribution may be altered. Sensitivity analyses include exact 2-sided binomial sign tests on the non-zero differences and paired \(t\) intervals (9 df for 10 pairs). For micro-pooled CTK, holding fixed all learned scores and cut-offs, 2,000 paired identity-cluster resamples give percentile intervals within each seed. The study uses 3 pp for practical CTK relevance and 2 pp tolerances for the absolute mean change in nonhidden recall from local, the mean increase in FPR over local, and absolute deviation of macro FPR from nominal. None of these imply equivalence or an upper bound for any individual client.
+~~~
+
+**Corrections and rationale:** Removed authorial voice. Restored primary family, signed ranks, paired identity clusters, percentile intervals and absolute mean tolerances. Removed duplicated subject.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1295,6 +2099,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Seeds 100-109 with salt 0: client-macro, federation-wide pooled FedAvg CTK and total improvement under 5% target FPR (RQ1).
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Seeds 100--109 with salt 0: client-macro, federation-wide FedAvg CTK, pooling and total improvement under 5\% target FPR (RQ1).
+~~~
+
+**Corrections and rationale:** Separated the three primary contrasts and restored range.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1315,6 +2131,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Variations in replication families, learner, budget, grouping, salt, support and operating point (RQ2--RQ4).
+~~~
+
+**Corrections and rationale:** Restored grouping, replication and operating points.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1333,6 +2161,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Additional new seeds: 200-209 to allow a permutation test; 300-309 additional families; 310-319 pre-specified budget; 320-329 placebo and alternative aggregation rules; 330-339 common representation. Each set of seeds has additional endpoints.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Additional new seeds: 200--209 to allow a permutation test; 300--309 additional families; 310--319 exact dose; 320--329 placebo and robust aggregation; 330--339 aligned representations. Each set of seeds has separate endpoints.
+~~~
+
+**Corrections and rationale:** Restored exact dose, robust aggregation, aligned representations and seed ranges.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1353,6 +2193,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Matched replacements (320--329); re-analysis of negative transfer; calibration; further assessment of the inference; and retrospective chronology (340--349).
+~~~
+
+**Corrections and rationale:** Matched replacement reuses seeds. Restored retrospective chronology and ranges.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1371,6 +2223,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > All relevant information is available in the GitHub repository https://github.com/naslouby-salahe/ctk-android, commit 36807f0. Scripts and settings correspond to revision 9bf24e3.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Archived evidence is available in the GitHub repository \url{https://github.com/naslouby-salahe/ctk-android}, commit \href{https://github.com/naslouby-salahe/ctk-android/tree/36807f022c98d82137e18537a38ee8ae7908c64b}{\texttt{36807f0}}. Execution and analysis correspond to revision \href{https://github.com/naslouby-salahe/ctk-android/tree/9bf24e3d5e061e98cd6c961a836eb081fbbefd81}{\texttt{9bf24e3}}.
+~~~
+
+**Corrections and rationale:** Preserved exact repository links and separated evidence from execution revision.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1391,6 +2255,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The archived Linux environment used Python 3.12.3, PyTorch 2.14.0 (CUDA 13.0 build), NumPy 2.5.3, Polars 1.44.2 and scikit-learn 1.9.1. Reproduction requires the fingerprinted inputs, locked dependencies and resolved configurations. As described in the data README, this requires the LAMDA files, an AndroZoo metadata snapshot, and McNdroid. In addition, the wide-static experiment needs the wider LAMDA release. At the execution revision, all required packages can be installed using \texttt{uv sync -}\texttt{-locked}. Then, \texttt{uv run ctk-android} \texttt{doctor} will check various aspects of the installation, \texttt{preprocess} will process required data, and \texttt{plan} (with appropriate arguments) will list all desired runs. \texttt{campaign} will perform these runs, and \texttt{report} will collect results and other information. All relevant details of the run setup, unique run identifiers, input and result hashes should agree with those listed in the associated manifest files.
+~~~
+
+**Corrections and rationale:** Restored environment, reproduction prerequisites and command formatting. Removed unsupported download and ease claims.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1409,6 +2285,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > We first consider exposure and the benefits of pooling, then the precision-recall trade-off for individual clients, and finally robustness. All values are therefore at 5% nominal FPR, with 95% BCa confidence intervals for the paired effect, unless otherwise stated. Differences of recall and FPR are expressed in percentage points (pp).
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The analysis first considers exposure and pooling, then specificity and trade-offs for individual clients, and finally robustness. All values are therefore at 5\% nominal FPR, with brackets giving 95\% BCa confidence intervals for the paired effect, unless otherwise stated. Differences of recall and FPR are expressed in percentage points (pp).
+~~~
+
+**Corrections and rationale:** Removed authorial voice and restored specificity and client trade-offs.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1429,6 +2317,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Federation-wide client-macro unseen recall increased from 50.90\% for local to 52.41\% for FedAvg with assigned families absent everywhere, to 64.36\% with peers exposed. As shown in Table~\ref{tab:primary-effects} and Figure~\ref{fig:primary}, CTK contributed 11.96 pp, out of an increase of 13.46 pp. All 10 seeds showed an improvement due to CTK. The paired signed-rank tests both gave \(p_{\mathrm{Holm}} = .00586\) for CTK and overall improvement. 7 out of 10 seeds showed improvement due to pooling alone (\(p_{\mathrm{Holm}} = .322\)), and the CI includes both small decreases and increases. The two-sided exact sign test gave \(p = .00195\), and the paired \(t\) interval was [8.28, 15.63] pp.
+~~~
+
+**Corrections and rationale:** Restored joint absence, macro scope, links, Holm notation and two-sided sign test. Fixed paired interval terminology.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1447,6 +2347,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Values show paired differences, mean over 10 seeds, at 5% nominal FPR. The first row gives the pre-specified confirmatory contrasts. Subsequent rows are other ways of summarising performance on unseen families. Values were rounded after decomposition.
 
 **Status:** Completed
+
+**Integration:** A — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Values show paired differences, mean over 10 seeds, at 5\% nominal FPR. The first row gives the pre-specified confirmatory contrasts. Subsequent rows are other ways of summarising performance on unseen families. Values were rounded after decomposition.
+~~~
+
+**Corrections and rationale:** None.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1467,6 +2379,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Full exposure with FedAvg gave a mean recall of 67.64\%. For comparison, with equivalent numbers of training examples, centralized training achieved CTK +13.10 pp [10.29, 16.70], and an overall improvement of +15.17 pp [9.69, 19.21].
+~~~
+
+**Corrections and rationale:** Full exposure lifts target exclusions too. Identified both learners.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1485,6 +2409,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Left: mean recall over seeds, for local and each variant of FedAvg. For local, this is over the subset of fits including peers. Recall is over all unseen families for target clients, mean over clients, at 5% nominal FPR. Right: paired differences from local, with 95% BCa CI.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Left: mean recall over seeds, for local and each of the three arms of FedAvg. For local, the fit subset is the target's under peer presence. Both panels show federation-wide unseen recall for target clients, mean over clients, at 5\% nominal FPR. Right: paired effects with whiskers showing 95\% BCa intervals.
+~~~
+
+**Corrections and rationale:** Restored local fit subset and paired contrasts, which include comparisons beyond local.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1505,6 +2441,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Pooling contributed \(-7.60\) pp within clients' own domains, offsetting much of the +10.85 pp CTK, for an overall benefit of only +3.26 pp. Further, federation-wide family-macro CTK was +12.44 pp, whereas micro pooling gave only +6.58 pp [4.64, 8.65], that is, weighted towards families with large numbers of examples.
+~~~
+
+**Corrections and rationale:** Restored own-domain aggregate and +10.85 pp CTK. Weighting concerns CTK, not residual pooling.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1523,6 +2471,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Natural scarcity gave +11.19 pp [9.46, 12.59] due to exposure, and +9.66 pp [6.64, 12.71] due to pooling. All values were positive for each of the 10 seeds. Overall, the improvement was +20.85 pp [16.68, 23.87]. Within domain, the corresponding values were +9.79 pp [6.92, 12.51] and −4.66 pp [−6.71, −2.11]. As discussed, this difference would also reflect inclusion of some target-side examples under natural scarcity. There were more eligible seed-target-family triplets under natural scarcity (99) than under controlled absence (70). However, the two arms compared within each protocol would of course act on identical numbers of examples. All but 6 of the 99 target-side examples were included in the peer-present training set under natural scarcity; none were included under controlled absence. So the overall result for natural scarcity would be expected to apply to quite different numbers of clients and examples.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Natural scarcity gave +11.19 pp [9.46, 12.59] due to exposure, and +9.66 pp [6.64, 12.71] due to pooling. Both contrasts were positive for each of the 10 seeds. Overall, the improvement was +20.85 pp [16.68, 23.87]. Within domain, the corresponding values were +9.79 pp [6.92, 12.51] and \(-4.66\) pp [\(-6.71\), \(-2.11\)]. As discussed, this difference would also reflect inclusion of some target-side examples under natural scarcity. There were more eligible seed--target--family triplets under natural scarcity (99) than under controlled absence (70). Test counts differed between protocols, but paired arms within each protocol evaluated the same cases. Target-side examples entered the peer-present training sample in 93 of the 99 natural assignments and in none of the 70 controlled assignments. The larger natural-scarcity total therefore describes a different population and a different exposure rule.
+~~~
+
+**Corrections and rationale:** Restored same cases within pairs, differing test counts and 93 assignments rather than individual examples.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1543,6 +2503,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Randomly permuting family labels while preserving group sizes did not lead to any substantial federation-wide improvement with FedAvg, either for the original 10 seeds (+0.30 pp [\(-0.36\), 1.02]) or for a further 10 newly generated seeds (\(-0.21\) pp [\(-0.83\), 0.51]). As planned, only the own-domain result for these new seeds met the pre-specified criterion for concluding equivalence to zero, namely an estimate and CI within \(\pm 3\) pp (\(-0.07\) pp [\(-0.77\), 0.60]). The federation-wide permutation result for the original 10 seeds was a confirmatory control outside the three primary tests. Its own-domain result, calculated retrospectively, was +1.07 pp [\(-0.12\), 3.04], so the upper whisker extended just beyond \(\pm 3\) pp. Federation-wide results across controls are shown in Figure~\ref{fig:controls}.
+~~~
+
+**Corrections and rationale:** Family labels were shuffled. Restored confirmatory control status, margin and figure scope.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1561,6 +2533,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > With other families present at peer sites, but all from one of the two coherent sets, the result against joint absence was −0.54 pp [−1.36, 0.20], averaged over the two sets. As expected, correct exposure gave a large benefit compared with placebo, +10.04 pp [8.35, 12.28] and positive for all 10 seeds. By set, the estimates were +14.45 pp for the primary and +5.82 pp for the replication families.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+With other coherent families substituted at peer sites, the result against joint absence was \(-0.54\) pp [\(-1.36\), 0.20], averaged over the two sets within seed. Correct exposure gave a large benefit compared with placebo, +10.04 pp [8.35, 12.28] and positive for all 10 seeds. By set, the estimates were +14.45 pp for the primary and +5.82 pp for the replication families.
+~~~
+
+**Corrections and rationale:** Restored wrong-family substitution and within-seed averaging.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1581,6 +2565,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+With the same clients, number of examples per client and unchanged binary class counts per client, post-hoc federation-wide gains with FedAvg were +11.60 pp [9.97, 13.55] for the primary and +5.73 pp [4.00, 7.99] for the replication families. Combined, the gain was +8.61 pp [7.46, 10.00], again positive for all 10 seeds; within domain, +7.10 pp [4.93, 10.15]. So class balance alone would not fully account for the benefit.
+~~~
+
+**Corrections and rationale:** Matching holds class counts fixed without imposing a 50/50 split.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1599,6 +2595,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > For the 70 primary families under FedAvg, the mean gain from CTK was +12.44 pp using a cut-off calibrated separately for each arm, and +12.77 pp using a common cut-off to give equal empirical FPRs. Using the cut-off corresponding to the absent arm for both arms gave +17.33 pp, at the expense of a higher empirical FPR, by a mean of 1.61 pp. It is thus not surprising that equal cut-offs may give unequal FPRs. Note also that this method of interpolation relies on negatives only, and so would not be appropriate for choosing a cut-off.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For the 70 primary family pairs under FedAvg, the mean gain from CTK was +12.44 pp using a cut-off calibrated separately for each arm, and +12.77 pp using ROC interpolation to give equal empirical FPRs. Using the cut-off corresponding to the absent arm for both arms gave +17.33 pp, at the expense of a higher empirical FPR, by a mean of 1.61 pp. It is thus not surprising that equal cut-offs may give unequal FPRs. Note also that this method of interpolation relies on test negatives, and so would not be appropriate for prospective calibration.
+~~~
+
+**Corrections and rationale:** Restored family pairs and retrospective ROC interpolation, distinct from a common threshold.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1619,6 +2627,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Whiskers are 95\% BCa confidence intervals for paired differences, all at nominal 5\% FPR. For the permutation controls, the statistic is client-macro recall. For placebo, eligible target--family pairs from both sets are pooled within seed; for matched replacement, results are given separately for each set. Shading indicates the \(\pm 3\) pp practical margin. As described, the equivalence test was prespecified to be applied to the own-domain result in the prospective permutation study.
+~~~
+
+**Corrections and rationale:** Restored nominal FPR, family-pair unit and practical margin.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1637,6 +2657,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > With standard targets excluded and only the focal family removed from the peers, the corresponding post-hoc contrast (peers present, focal absent) was +10.70 pp [8.33, 13.82]. For client-macro, focal absent was higher than all absent by +1.26 pp [0.09, 2.75], indicating that the other families are useful. Aggregating over all clients prospectively, the mean, 10% trimmed mean and coordinate median over the two sets of families were all higher with CTK by 9.50, 9.16 and 13.76 pp.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+With standard target exclusions retained and only the focal family removed from the peers, the corresponding post-hoc contrast (peer presence minus focal absence) was +10.70 pp [8.33, 13.82]. For client-macro, focal absent was higher than all absent by +1.26 pp [0.09, 2.75], indicating that the availability of other families matters in this comparison. In separate prospective aggregation comparisons across both family sets, mean, trimmed mean and coordinate median yielded +9.50, +9.16 and +13.76 pp CTK, respectively.
+~~~
+
+**Corrections and rationale:** Restored target exclusions, subtraction direction and separate aggregation study without unsupported trim rate. Limited the inference to this contrast.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1657,6 +2689,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Centralized learning achieved the best federation-wide recall, and Blend the best unseen and nonhidden recall within domains (Table~\ref{tab:strategy-outcomes}). FedAvg improved the minimum over all clients of federation-wide recall by +14.88 pp [8.76, 22.64] compared with local. As noted above, this minimum may be achieved by different clients. Following the locally weakest client across arms gave +16.05 pp [9.25, 25.90] (post-hoc).
+~~~
+
+**Corrections and rationale:** Restored anchored follow-up and table link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1675,6 +2719,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > However, FedAvg decreased own-domain nonhidden recall by 3.61 pp [−4.50, −2.85] compared with local. All 10 seeds decreased, and the mean decrease was greater than 2 pp. Hence, overall own-domain recall decreased by 3.39 pp [−4.18, −2.69], even though unseen recall increased. Mean and maximum FPR increased only slightly, by 0.11 pp [−0.10, 0.26] and 0.25 pp [−0.06, 0.54].
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+However, FedAvg decreased own-domain nonhidden recall by 3.61 pp [\(-4.50\), \(-2.85\)] compared with local. All 10 seeds showed a decrease, and the mean decrease was greater than the 2 pp tolerance. Overall own-domain malware recall decreased by 3.39 pp [\(-4.18\), \(-2.69\)], even though unseen recall increased. Mean and maximum FPR increased only slightly, by +0.11 pp [\(-0.10\), 0.26] and +0.25 pp [\(-0.06\), 0.54].
+~~~
+
+**Corrections and rationale:** Restored tolerance and malware scope. The decreases are paired observations.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1695,6 +2751,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+CTK contrasts are therefore with peer presence versus joint absence for each learner. For the nonhidden recall changes, each method is compared with local training.
+~~~
+
+**Corrections and rationale:** Restricted joint absence comparison to CTK within learner.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1713,6 +2781,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Using an equal blend, but with 75% weight given to the local score (seeds 350-359), nonhidden recall increased by 1.81 pp [1.16, 2.51] and worst-client unseen recall by 4.59 pp [1.19, 7.61], compared with local. As can be seen from Table 6, FedAvg had the greatest increase in worst-client unseen recall.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Using a separate blend with 75\% weight given to the local score (seeds 350--359), nonhidden recall increased by +1.81 pp [1.16, 2.51] and worst-client unseen recall by +4.59 pp [1.19, 7.61], compared with its own local baseline. Among the displayed primary strategies, FedAvg had the greatest point increase in worst-client unseen recall.
+~~~
+
+**Corrections and rationale:** Corrected unequal weights, separate baseline and descriptive primary ranking.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1733,6 +2813,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+In a post-hoc comparison of FedAvg with local, client-macro mean AUROC decreased by .0117 and average precision decreased by .0201 on the own-domain data. Each ranking measure was assessed for masking separately. If the federation-wide client-macro mean unseen recall increased by 3 pp or more, but the relevant measure did not increase, the seed was considered masked. All 10 seeds had decreases for both measures, and each measure masked the gain in 9 out of 10 seeds.
+~~~
+
+**Corrections and rationale:** Restored post-hoc status and separate masking counts.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1751,6 +2843,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Considering each unseen target and family combination with non-missing values, let CTK be $C$ and pooling be $P$. Then the amount repaired is $R = \min(\max(C, 0), \max(-P, 0))$; the additional benefit $B = \max(C, 0) - R$; and harm done $H = \min(C, 0)$. So that $C = R + B + H$.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Considering each unseen target and family combination with sufficient support, let CTK be \(C\) and pooling be \(P\). Then the amount repaired is \(R=\min(\max(C,0),\max(-P,0))\); the additional benefit \(B=\max(C,0)-R\); and harm done \(H=\min(C,0)\). Thus \(C=R+B+H\).
+~~~
+
+**Corrections and rationale:** Preserved supported cells, repair functions and identity. Completed the final sentence.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1771,6 +2875,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+As an example, in seed 100 the target was Play late for revmob. Local recall on that family's federation-wide test cases was 57.67\%, which decreased to 23.00\% with FedAvg under joint absence and increased to 69.00\% when peers were exposed. Thus 34.67 pp of the 46.00 pp recall gain from exposure served to recover local performance, and 11.33 pp extended detection beyond local performance. There was no harm in this cell. As discussed above, if repair were calculated after averaging, pooling gains in other cells would offset this amount of repair due to exposure.
+~~~
+
+**Corrections and rationale:** Restored federation-wide cases and the cell-specific interpretation of repair.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1789,6 +2905,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Both plots are for the main set of conditions, with exposure, with an expected FPR of 5%. Error bars are 95% BCa bootstrap confidence limits. There are 10 seeds per family. The number of seeds will be smaller for individual target clients, depending on how many seeds had an acceptable number of assignments to that target.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Both plots give descriptive estimates for the primary controlled-exposure setting, with a nominal FPR of 5\%. Error bars are paired 95\% BCa bootstrap confidence limits. There are 10 seeds per family. The number of seeds may be smaller for individual target clients, depending on how many seeds had a qualifying assignment to that target.
+~~~
+
+**Corrections and rationale:** Restored descriptive paired intervals and conditional client inclusion.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1809,6 +2937,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Averaging equally over cells within each seed and then equally over seeds gave federation-wide estimates of +3.55 pp repair, +9.16 pp further improvement and \(-0.28\) pp harm. The sum of these rounded values may differ slightly from the total increase of +12.44 pp. Federation-wide, mean repair was about 28\% of the mean positive increase due to exposure (that is, repair plus further improvement), and 55\% within domain. These apply only to locally unseen cells, independently of nonhidden losses.
+~~~
+
+**Corrections and rationale:** Restored nested averaging, signed harm, ratio of means and independence from nonhidden losses.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1827,6 +2967,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Over the 32 families of the prospective data, the mean increase due to exposure was 6.51 pp (SD 7.49 pp). 23 families had a point estimate of 3 pp or more, in either direction. Each family was assigned a degree of novelty, based on the Euclidean distance between its vector of proportions of features, fitted on peers only, and the centroids of all named families (nonhidden) for the target. Comparison with at least 20 fitted families was required. Distance from the closest centroid was significantly positively correlated with CTK (Spearman's ρ .408, 95% CI .088 to .662), although the relationship was weaker (ρ .294, 95% CI −.076 to .589) for the 27 families appearing in all fresh seeds. In this case the bootstrap resamples families. There is no suggestion of why greater distance should imply greater CTK.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Over the 32 families of the prospective data, the mean increase due to exposure was +6.51 pp (SD 7.49 pp). 23 families had an absolute point estimate of 3 pp or more, in either direction. Each family was assigned a degree of novelty, based on the Euclidean distance between its vector of feature prevalences, fitted on peers only, and the centroids of all named families (nonhidden) for the target. At least 20 fit rows per comparison family were required. Distance from the closest centroid was positively correlated with CTK (Spearman's \(\rho = .408\), 95\% CI .088 to .662), although the relationship was weaker (\(\rho = .294\), 95\% CI \(-.076\) to .589) for the 27 families appearing in all fresh seeds. For these exploratory percentile intervals the bootstrap resamples families. The association does not establish a mechanism.
+~~~
+
+**Corrections and rationale:** Restored absolute contrasts, 20 rows per comparison family, exploratory percentile intervals and noncausal interpretation.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1847,6 +2999,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Figure~\ref{fig:dose} shows federation-wide family-macro recall, compared with no exposure. For all 70 primary and 77 replication seed--family pairs, the actual dose received was as intended. A dose of zero corresponds to joint absence.
+~~~
+
+**Corrections and rationale:** Restored federation-wide family macro, seed--family unit and figure link.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1865,6 +3029,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > All values are differences from no exposure. For the prospective data, all eligible pairs of target and other family are given equal weight within seed. Both sets of target families are combined, with an expected FPR of 5%. Dose is the total number of examples from all peers assigned to each family. Error bars are 95% BCa bootstrap confidence limits.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All values are differences from no exposure. For the prospective data, all eligible target--family pairs are given equal weight within seed. Both sets of target families are combined, with an assumed nominal FPR of 5\%. Dose is the total number of examples per assigned family summed over peers. Error bars are paired 95\% BCa bootstrap confidence limits.
+~~~
+
+**Corrections and rationale:** Restored target--family weighting, nominal rate and paired intervals.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1885,6 +3061,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+With 10, 25, 50 and 100 examples, the corresponding increases for FedAvg were +2.92 pp [2.31, 3.64], +4.90 pp [3.87, 5.89], +7.83 pp [5.81, 9.39] and +12.48 pp [10.14, 14.91]. All seeds showed an increase with 10 examples, although the 95\% CI crossed the 3 pp practical benchmark. Hence, consistency in direction alone cannot establish practical magnitude.
+~~~
+
+**Corrections and rationale:** The interval spans the practical threshold. Direction alone cannot establish magnitude.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1903,6 +3091,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > FedAvg increased by +14.49 pp [11.26, 17.57] with 200 examples, compared to +17.95 pp [15.09, 20.26] for centralized. The increases from 100 to 200 examples were therefore only +2.01 pp [−0.06, 4.06] and +4.61 pp [1.62, 7.21], respectively. Thus, for FedAvg, a modest decrease or continued increase up to 200 examples could not be excluded.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+FedAvg increased by +14.49 pp [11.26, 17.57] with 200 examples, compared to +17.95 pp [15.09, 20.26] for centralized. The exploratory increments from 100 to 200 examples were +2.01 pp [\(-0.06\), 4.06] and +4.61 pp [1.62, 7.21], respectively. Thus, for FedAvg, a modest decrease or continued increase up to 200 examples could not be excluded, leaving saturation unresolved.
+~~~
+
+**Corrections and rationale:** Restored exploratory status and unresolved saturation.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1923,6 +3123,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The FedAvg changes with 200 examples varied widely by family, from +50.80 pp (revmob) and +34.96 pp (leadbolt) down to \(-0.78\) pp (dowgin). On average there was an increase with dose, but this does not imply either a minimum effective number of examples or continued increase for all families.
+~~~
+
+**Corrections and rationale:** Identified learner for heterogeneous changes.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1941,6 +3153,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Table 7 gives the corresponding results for CTK, again restricted to aligned applications. None of the learners was very effective at detecting any of hiddad, gappusin or revmob when given all information available. The other contrast families, leadbolt, airpush and dowgin, were detected rather more successfully by most learners. As only the original NN fared badly for adwo, it was considered separately. None of the 10 aligned seeds could detect frmy. As before, all detectable families were given equal weight for each seed.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Table~\ref{tab:representation-effects} gives the corresponding results for FedAvg CTK, again restricted to aligned applications. None of the learners was very effective at detecting the priority families hiddad, gappusin or revmob under full exposure with LAMDA. The contrast families, leadbolt, airpush and dowgin, were detected rather more successfully by most learners. As only the original neural model fared badly for adwo, it was considered separately. No aligned seed supported frmy. As before, supported families within each group were given equal weight for each seed.
+~~~
+
+**Corrections and rationale:** Restored FedAvg scope and full-exposure LAMDA grouping. Lack of support differs from detection failure. Distinguished the two groups.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1961,6 +3185,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Call graphs increased federation-wide CTK by +9.03 pp for the priority families and +16.06 pp for the contrast families; report features decreased CTK. An increase in CTK may be due either to improved peer-present detection or worse absent-arm performance. Accordingly, full-exposure recall may change in opposite directions across evaluation scopes. For centralized learning, the change in full-exposure recall for the contrast families due to call graphs was +7.65 pp [4.28, 10.32] federation-wide but \(-6.88\) pp [\(-10.75\), \(-1.74\)] own-domain.
+~~~
+
+**Corrections and rationale:** Distinguished incremental CTK from full-exposure recall and cross-scope changes.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -1979,6 +3215,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > All values are paired differences of contrasts, evaluated at 5% FPR. There were only 9 seeds with at least 1 pair for the priority families own-domain, namely excluding seed 338. The remaining columns all include 10 seeds. As these extend over several families, these CIs should be regarded as exploratory.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All values are paired differences of CTK contrasts, evaluated at nominal 5\% FPR. There were only 9 seeds with at least 1 qualifying own-domain pair for the priority families, namely excluding seed 338. The remaining columns all include 10 seeds. These group-level CTK intervals should be regarded as exploratory.
+~~~
+
+**Corrections and rationale:** Specified paired CTK differences, support and exploratory scope.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -1999,6 +3247,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Interpolating to equal FPR retrospectively, the corresponding differences of contrast-group CTK (federation-wide) of FedAvg against LAMDA were +16.42 pp [11.93, 21.94] (call graphs), +0.32 pp [\(-1.07\), 1.18] (McNdroid static) and \(-5.59\) pp [\(-9.22\), \(-2.37\)] (reports). Overall test FPR (client-macro average) was between 5.13\% and 5.27\%, averaged over all 10 seeds and 2 exposure levels for FedAvg. A number of centralized models exceeded the aggregate tolerance, with Anzhi over 13\% in each flagged representation run.
+~~~
+
+**Corrections and rationale:** Corrected McNdroid track and distinguished aggregate tolerance from client FPR.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2017,6 +3277,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Figure shows the time periods used. For each representation, the grouped randomized comparisons therefore all refer to the same set of potential source applications and the same target applications. All results are retrospective, evaluated at 5% FPR. Whiskers denote 95% BCa CI of paired differences.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The figure shows the time periods used. For each representation, the grouped randomized comparisons therefore all refer to the same set of potential source applications and the same target assignments. All results are post-hoc diagnostics, evaluated at nominal 5\% FPR. Whiskers denote 95\% BCa CI of paired differences.
+~~~
+
+**Corrections and rationale:** Restored fixed target assignments, post-hoc scope and nominal rate.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2037,6 +3309,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All 10 seeds had a positive exposure contrast for chronological wide-static FedAvg. The mean increase over the whole federation was +13.94 pp, rising to +22.13 pp [18.91, 25.49] for the own-domain data. In both tracks, the corresponding exposure contrasts over the whole federation were smaller using a chronological split. The paired reductions, relative to grouped randomization, were \(-3.69\) pp [\(-5.64\), \(-1.61\)] (permissions) and \(-10.74\) pp [\(-16.19\), \(-5.80\)] (wide-static). Changing the split strategy also changes family support and test membership.
+~~~
+
+**Corrections and rationale:** Restored chronological learner, paired reductions and changing test populations.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2055,6 +3339,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Wide-static chronological CTK was higher than permissions by +17.75 pp [14.48, 21.75] federation-wide, at the specified nominal FPR. The mean and mean-worst-client realized FPRs were 6.95% and 9.36%, respectively, for wide-static compared to 5.12% and 8.94% for permissions. For wide-static, peer presence reduced the mean FPR by −0.54 pp [−1.48, 0.80] relative to absence from all peers. There was thus no clear advantage of one representation over the other, once realized FPR was taken into account.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Wide-static chronological CTK was higher than permissions by +17.75 pp [14.48, 21.75] federation-wide, at the specified nominal FPR. The peer-present mean and mean worst-client realized FPRs were 6.95\% and 9.36\%, respectively, for wide-static compared to 5.12\% and 8.94\% for permissions. For wide-static, peer presence changed the mean FPR by \(-0.54\) pp [\(-1.48\), 0.80] relative to joint absence. The comparison across representations therefore does not establish superiority at matched realized FPR.
+~~~
+
+**Corrections and rationale:** Restored peer-present scope, inconclusive mean FPR change and absence of a matched-rate comparison.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2075,6 +3371,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For the original FedAvg, the difference in federation-wide CTK varied with the chosen nominal FPR. It was +7.85 pp [3.90, 12.87] with 1\% nominal FPR, increasing to +13.78 pp [11.67, 17.01] for 10\%; using other salts to define partitions, the difference was +11.20 to +12.90 pp for 5\% nominal FPR. Using the first candidate as a diagnostic, the difference was +12.67 pp [9.51, 15.59], a paired shift of +0.72 pp [\(-0.66\), 2.07] from the support-selected partition. The CI includes zero. All but one of the ten seeds had micro-pooled percentile CIs excluding 0 in the identity-cluster sensitivity. The interval for seed 102 crossed zero. This check asks whether related test applications account for the observed within-seed pattern, leaving variation from refitting outside its scope.
+~~~
+
+**Corrections and rationale:** Restored paired partition contrast and identity-cluster interpretation. Seed 102 crossed zero.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2093,6 +3401,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > There were also positive differences with less training data, wider and narrower families defining support, and pooling by package. Using linear FedAvg, the difference was +9.37 pp [7.54, 10.97]; using a centralized GBM, +10.18 pp [7.59, 13.70]. The difference was smaller using all tests from the original replications to define families, +5.08 pp [2.28, 7.10]. When micro-pooling, removing duplicate instances of the most frequent test decreased the difference to +5.40 pp from +6.58 pp [3.67, 7.00], while removing all instances from the most frequent test or tests increased it to +14.02 pp [10.99, 18.07]. It is therefore important how much weight is given to frequently occurring families, motivating reporting results both cell-balanced and weighted by total number.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+There were also positive differences with less training data, looser and tighter family support, and package-only grouping. Using linear FedAvg, the difference was +9.37 pp [7.54, 10.97]; using centralized gradient-boosted trees, +10.18 pp [7.59, 13.70]. The difference was smaller using FedAvg on the original replication family set, +5.08 pp [2.28, 7.10]. When micro-pooling, deduplicating the primary test decreased the difference from +6.58 to +5.40 pp [3.67, 7.00], while removing the most prevalent test families increased it to +14.02 pp [10.99, 18.07]. It is therefore important how much weight is given to frequently occurring families, motivating reporting results both cell-balanced and weighted by total number.
+~~~
+
+**Corrections and rationale:** Restored support rules, replication set, deduplication scope and interval attachment.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2113,6 +3433,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Most of the primary mean collaboration gain was attributable to increased exposure (RQ1), although there was wide variation by family and client, from degradation and repair to large increases compared to local models (RQ2). Personalization changed the cost to nonhidden detection (RQ3). Positive results survived several changes of learner and partition, yet the direction depended on representation under chronological evaluation (RQ4).
+~~~
+
+**Corrections and rationale:** Restored total gain as denominator, personalization outcome and chronological direction.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2131,6 +3463,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > This arm provides a baseline for assessing the benefit, if any, of pooling. Including the absent-everywhere case affects interpretation of the size of any such benefit. Although there was a large increase in exposure in the federation-wide results, there was considerable uncertainty about the amount pooled. At the individual client level, a large fraction of this additional exposure served only to make up for decreased CTK when absent from all peers. Hence even a modest overall benefit may mask large variability depending on peers' exposures.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Local training provides a baseline for assessing the benefit, if any, of collaboration. Including the absent-everywhere case affects interpretation of the size of any such benefit. Although there was a large recall gain from exposure in the federation-wide results, there was considerable uncertainty about the pooling gain. Within clients' own domains, a large fraction of this exposure gain served only to make up for decreased recall under joint absence. Hence even a modest overall benefit may mask large variability depending on peers' exposures.
+~~~
+
+**Corrections and rationale:** Restored local baseline, pooling uncertainty and own-domain repair.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2151,6 +3495,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Matching budgets ensures equal amounts of training data across exposure arms. Random permutations test whether arbitrary groups of examples of the appropriate sizes would lead to a similar increase. The wrong-family placebo tests whether an internally consistent but unrelated set of malware would be beneficial. Neither led to increases similar to the primary analysis. Filling the vacant slots with training examples from the same clients and classes led to increases for both family sets. Similarly, comparing models at a common achieved FPR led to an increase with exposure. It is therefore likely that properties specific to the true families are important, although this could operate via features learned, the optimization path taken, or choice of cut-off.
+~~~
+
+**Corrections and rationale:** Restored matched training budgets, shuffled family labels and unrelated-family training control.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2169,6 +3525,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > All of these contrasts are useful when interpreting results for particular families. Both positive CTK and pooling would be expected to increase recall for airpush and leadbolt. If CTK is positive and pooling negative, the obvious effect is to recover lost recall. With revmob this results in recall greater than local, but with hiddad some loss remains. CTK close to zero, with positive pooling, suggests that some improvement could be achieved even with all relevant families absent, as with dowgin; the appropriate focal contrasts make clear the effect of excluding the other families. Finally, negative CTK implies inferior ability to detect relevant families at the chosen threshold. This may be more than cancelled by pooling. In all instances, it would be desirable to have confidence intervals, the number of supporting tests and total improvement, and some margin of safety.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All of these contrasts are useful when interpreting results for particular families. Both positive CTK and pooling increased recall for airpush and leadbolt. If CTK is positive and pooling negative, the obvious effect is to recover lost recall. With revmob this results in recall greater than local, but with hiddad some loss remains. CTK close to zero, with positive pooling, suggests that some improvement could be achieved even with all relevant families absent, as with dowgin; the appropriate focal contrasts make clear the effect of excluding the other families. Finally, negative CTK implies inferior ability to detect relevant families at the chosen threshold. This may be more than cancelled by pooling. In all instances, it would be desirable to have confidence intervals, support counts, total gain and a practical margin.
+~~~
+
+**Corrections and rationale:** Distinguished observed gains and practical decision criteria.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2189,6 +3557,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Federation-wide testing asks how well a detector covers the assigned families, wherever found. Clients will of course wish to know how well it performs on their own data. Appropriate caution is needed if there are few eligible target assignments, for example very few seeds from one market. It is therefore helpful to report the minimum across clients, in addition to the result for the locally weakest client. This shows to what extent the overall worst result has changed compared with improvement for one particular client.
+~~~
+
+**Corrections and rationale:** Clarified federation-wide evaluation, sparse assignments and anchored client.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2207,6 +3587,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > As discussed earlier, choosing based on mean recall over all unobserved families could be very misleading. Most local data may be nonhidden, so even a small decrease in recall could exceed the improvement achieved on other, much smaller, numbers of families. The trade-off would depend on the relative numbers of each type of threat and the relative costs of failure to detect and false positives. Clients would expect widely varying numbers of false alarms, depending on the number of benign programs screened, even if their mean realized FPRs were comparable.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+As the FedAvg results illustrate, choosing a learner based on mean recall over all unobserved families could be very misleading. Most local malware may be nonhidden, so even a small decrease in recall could exceed the improvement achieved on a much smaller subgroup. The trade-off would depend on the relative numbers of each type of threat and the relative costs of failure to detect and false positives. Clients would expect widely varying numbers of false alarms, depending on the number of benign programs screened, even if their mean realized FPRs were comparable.
+~~~
+
+**Corrections and rationale:** Clarified FedAvg, malware denominator and subgroup size.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2227,6 +3619,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Loss on nonhidden families was reduced using FedProx. The equal-weight blend gave higher recall on nonhidden families than local. The largest point improvement in minimum recall over local was achieved with FedAvg among the primary strategies. Hence a client wishing not to sacrifice too much local performance might wish to try blends alongside parameter adaptation. It would set acceptable levels of degradation on its development sets, and examine overall and nonhidden recall, the recall on target families and its realized FPR on subsequent test data. Obvious choices would then depend on acceptable trade-offs.
+~~~
+
+**Corrections and rationale:** Restricted blend and minimum comparisons to the observed primary strategies.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2245,6 +3649,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > It seems sensible to report first local and federated recall on common tests. The result with all relevant families absent would then indicate the level of performance achievable with no contribution from other clients' relevant data. Nonhidden and overall recall would then show whether this extended to other programs. Ranking statistics may be helpful if an optimal threshold were chosen. However, the number of relevant programs would usually be small, so there would be little data to define these. As described above, none would have indicated an improvement exceeding the desired level, for the majority of seeds.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+It seems sensible to report first absolute local and federated recall on common tests. The result with all relevant families absent would then indicate the level of performance achievable with no contribution from other clients' relevant data. Nonhidden and overall recall would then show whether this extended to other programs. Ranking statistics may be helpful when the threshold changes, but a small subgroup contributes relatively few observations to those summaries. In this study, relying on ranking alone would have obscured gains large enough to meet the practical benchmark in most seeds.
+~~~
+
+**Corrections and rationale:** Restored threshold changes and limited subgroup contribution. Ranking masked targeted gains at or above the benchmark.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2265,6 +3681,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+It is interesting that the federation-wide chronological permission contrast was negative, given the small positive total improvement after pooling. Many programs, with no relationship to each other, may contain the same set of 10 permissions. Variation in the mix of such programs screened could change the distribution of scores around the cut-off. This is a possible explanation. The own-domain contrast, which was positive, applies to a quite different set of programs. The wide-static exposure contrast is greater, but with higher realized FPR.
+~~~
+
+**Corrections and rationale:** Identified the negative federation-wide result, hypothetical composition shift and wide-static comparator.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2283,6 +3711,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > It would seem useful to know which families each peer provides support for, how distinctive the supporting features are, and for how long they would continue to be useful. Additional examples of other members of a sufficiently well-supported family would be unlikely to be very beneficial. Hence, with a fixed amount of data to be transferred, peers could be compared directly.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For partner selection it would seem useful to know which families each peer provides support for, how distinctive the supporting features are, and for how long they would continue to be useful. Additional examples of other members of a sufficiently well-supported family would be unlikely to be very beneficial. Hence, with a fixed training budget, peers could be compared directly without treating volume as a proxy for complementary coverage.
+~~~
+
+**Corrections and rationale:** Partner selection concerns fixed training budgets, not raw data transfer.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2303,6 +3743,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All results will of course be specific to the intervention, the set of eligible families and the desired operating point or points in one reconstructed corpus.
+~~~
+
+**Corrections and rationale:** Restored single-corpus restriction.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2321,6 +3773,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Any row replacement will alter many covariate values, and so may alter subsequent optimization. As described, only calendar month was guaranteed to be preserved. There is no means to determine the relative importance of different features, or to establish purely positive transfer, using either the controls or the historical test set. There will generally also be insufficient support on the target.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Any row replacement can alter covariate values, and so may alter subsequent optimization. As described, matched replacement prioritized calendar month only where possible. There is no means to determine the relative importance of different features, or to establish a pure transfer mechanism, using either the controls or the retrospective use of test negatives. Natural scarcity further permits target-side learning.
+~~~
+
+**Corrections and rationale:** Month is a preference. Restored limited mechanism identification and natural target exposure.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2341,6 +3805,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+The antivirus-derived family labels lack independent validation \parencite{Sebastian2020}. Grouping by exact package and vectors can miss repackaged relatives with changed identifiers and features, potentially introducing bias \parencite{Arp2022}. Selecting partitions by support, and selecting targets accordingly, will tend to over-represent families with much support. Selection of the first candidate obviates the need to search over all partitions, but there are still eligibility criteria. Sparse, weakly labeled and temporally unsupported strata remain underrepresented.
+~~~
+
+**Corrections and rationale:** Restored conditional linkage risk, validation scope and underrepresented strata.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2359,6 +3835,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > All 10 pairs of seeds were drawn from the same set of applications and families. The BCa confidence intervals reflect only the variability due to this resampling procedure. Resampling by identity allows for correlation between rows belonging to the same application, given the estimated parameters. None of these would correspond to sets of applications actually deployed by different organizations. The number of seeds is small for some groups, and there has been no attempt to control overall error rate given the large number of exploratory analyses.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All 10 paired seeds reuse applications and families from one corpus. The BCa confidence intervals reflect variability across the implemented draws, with limited information about tails. Resampling by identity allows for correlation between related rows, given the estimated parameters. Neither procedure supplies independent real-world federations. The number of seeds is small for some groups, and there has been no attempt to jointly adjust the many overlapping exploratory comparisons for multiplicity.
+~~~
+
+**Corrections and rationale:** Clarified paired draws, tail uncertainty, identity dependence and exploratory multiplicity.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2379,6 +3867,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Primary grouped splits may span overlapping periods \parencite{Pendlebury2019}. The retrospective analysis was restricted to 2 domains, and submission month is only a proxy for first observation. Fitting transformations to historical data gives no indication of the upstream vocabulary and labels that would have been available earlier. Chronological and random splits will generally differ both in the applications included and in support, precluding isolation of drift as the cause of their differences.
+~~~
+
+**Corrections and rationale:** Separated primary and retrospective splits and restored vocabulary and drift qualifications.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2397,6 +3897,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Prevalence in the benchmark set and the amount of data allowed to be transferred are unlikely to correspond to those of any actual organization. The true operating point will depend on label delay, the rate of new applications added and on the distribution of benign scores. Time for analysts to review alerts, communication overheads and other delays would all be relevant, but were not measured. Periodic re-estimation and common transformations may leak further details of local data. Nothing can be concluded about privacy or resilience to attack.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Prevalence in the benchmark set and the fixed training budgets need not correspond to those of independent organizations. The realized operating point can depend on label delay, changes in client enrollment and on the distribution of benign scores. Time for analysts to review alerts, communication overheads and deployment latency would all be relevant, but were not measured. Model updates and common transformations may leak further details of local data. The study establishes neither privacy guarantees nor robustness to malicious participants.
+~~~
+
+**Corrections and rationale:** Restored budget, enrollment, model update and privacy scope.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2417,6 +3929,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+For an external chronological replication, an independent set of organizations would be prespecified, along with family strata and operating objectives. Features and labels would then be restricted to those known up to the relevant date or dates. In addition to performance, it would be desirable to follow, over successive windows, the level of support in the omitted families, the number and rate of false positives, and the burden on analysts, distinguishing lack of support from poor recall.
+~~~
+
+**Corrections and rationale:** Retained prospective specification and repeated chronological support checks.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2435,6 +3959,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Given fixed budgets for training data and communications, peers providing maximum range of family support should be identified. A weighted average or individual models could then be chosen using appropriate criteria, for example minimum non-hidden recall and maximum allowable false positives, and assessed on subsequent data. Data transferred, delay, degree of privacy and vulnerability to attack should all be quantified, including the impact of any measures taken to ensure privacy, particularly for families with little support.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Given fixed budgets for training data and communications, peers selected for complementary family coverage should be compared. A weighted average or personalized models could then be chosen on development data using appropriate criteria, for example minimum non-hidden recall and maximum allowable false positives, and assessed on subsequent data. Bytes transferred, latency, privacy leakage and vulnerability to attack should all be quantified under an explicit threat model, including the impact of any measures taken to protect privacy, particularly for families with little support.
+~~~
+
+**Corrections and rationale:** Restored complementary selection, development data and explicit threat model.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2455,6 +3991,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+CTK-Android allows the change in recall associated with peer exposure to relevant examples to be separated from the residual change under federation without those examples. Across four constructed Android domains, the FedAvg contrast with and without peer exposure was 11.96 pp out of an federation-wide improvement of 13.46 pp due to federation. Neither permutation nor the wrong-family placebo showed a similar effect, and the difference remained when more stringent criteria were used for row replacement.
+~~~
+
+**Corrections and rationale:** Restored incremental contrast, aggregate FedAvg scope and named controls.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2473,6 +4021,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Some resulted in recovery of lost recall against other unseen families. Some detected malware beyond that client's local capability. However, none guaranteed continued good performance against all other unseen malware, as measured locally. This was poor overall under FedAvg, although better with averaging scores with equal weight. The fact that results reversed, depending on features used, when testing chronologically is another cause for concern. It is thus necessary to consider both the amount of improvement against targets, and the level of recall against remaining malware, for each client and threshold.
 
 **Status:** Completed
+
+**Integration:** D — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Some exposure gains repaired lost recall on unseen families. Others extended detection beyond local performance. Neither ensured retention of nonhidden malware detection, which declined under FedAvg but improved with equal-weight score blending. The fact that results reversed, depending on features used, when testing chronologically is another cause for concern. It is thus necessary to decompose the improvement against target families and check the level of recall against remaining malware, at each client's realized operating point.
+~~~
+
+**Corrections and rationale:** Restored same-family repair, nonhidden losses and decomposition at realized operating points.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2493,6 +4053,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Difference in recall against selected families with other clients allowed to train on them versus no such families at any client, for fixed test data and method of threshold calibration.
+~~~
+
+**Corrections and rationale:** CTK is signed and compares peer eligibility with absence everywhere.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2511,6 +4083,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Restriction of training with these families to a subset of clients. All clients would have the same number of fits and the same number of rows to test.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Restriction of training on selected families to eligible clients, with the same fit budgets and held-out test rows across arms.
+~~~
+
+**Corrections and rationale:** Budgets and test cases are fixed across arms, not equal across clients.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2531,6 +4115,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Total rows from the assigned family trained on by all other clients allowed to train with this family. Target exposure remains zero in the exact-dose design.
+~~~
+
+**Corrections and rationale:** Zero exposure applies to the target only.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2549,6 +4145,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Proportion of benigns classified positive. This would be set at some desired level, although the actual calibration proportion may be higher due to ties. Test FPR refers to benigns held out from calibration.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Proportion of benigns classified positive. The desired level guides threshold selection, although the actual calibration proportion may differ due to ties and discretization. Test FPR refers to held-out benign test applications.
+~~~
+
+**Corrections and rationale:** Distinguished nominal, empirical and held-out rates without assuming the direction of deviation.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2569,6 +4177,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+All clients fit models using only local rows, with the parameters (or equivalent quantities) combined centrally.
+~~~
+
+**Corrections and rationale:** Sufficiency is not assumed.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2587,6 +4207,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Recall against all rows to test from all clients, from the target's assigned set of families. Except where stated otherwise, targets were given equal weight, that is, all targets eligible for a particular seed.
 
 **Status:** Completed
+
+**Integration:** A — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Recall against all rows to test from all clients, from the target's assigned set of families. Except where stated otherwise, targets were given equal weight, that is, all targets eligible for a particular seed.
+~~~
+
+**Corrections and rationale:** None.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2607,6 +4239,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+One of the labeled families withheld from the target's fit rows in the peer-present condition.
+~~~
+
+**Corrections and rationale:** Restored intentional withholding under peer presence.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2625,6 +4269,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Loss of sensitivity to some class or classes of malware as a consequence of training with other clients' data, or allowing exposure to these families.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Loss in a specified detection outcome relative to the stated comparator after collaborative training or exposure to selected families.
+~~~
+
+**Corrections and rationale:** Restored general detection outcome and explicit comparator.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 
 ---
@@ -2645,6 +4301,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** A — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Other malware in the client's own test data (that is, from families other than those assigned to it). There may be other families represented, but not included in the rows selected for fitting.
+~~~
+
+**Corrections and rationale:** None.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2664,6 +4332,18 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 
 **Status:** Completed
 
+**Integration:** A — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Recall against assigned families in the target's own test data. For the principal summaries, all supported targets were given equal weight.
+~~~
+
+**Corrections and rationale:** None.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
+
 
 ---
 
@@ -2682,5 +4362,17 @@ Original text is taken from the Word manuscript (the file Pangram analysed) with
 > Increase in recall due to collaboration when none of the other clients trained with any of these families, compared with fitting and calibrating locally only. This may be due in part or whole to greater numbers of rows for fitting.
 
 **Status:** Completed
+
+**Integration:** C — Accepted
+
+**Final LaTeX span:**
+
+~~~latex
+Change in recall with collaboration when none of the clients trained with any of the selected families, compared with fitting and calibrating locally only. This may be due to greater numbers of rows for fitting, collaborative fitting or calibration.
+~~~
+
+**Corrections and rationale:** Restored signed contrast, absence at every client and fitting and calibration effects. Made the definition self-contained.
+
+**LaTeX:** Integrated and compiled. **Word:** Synchronized. **Verification:** Source span, Word equivalence and rendered layout checked.
 
 ---

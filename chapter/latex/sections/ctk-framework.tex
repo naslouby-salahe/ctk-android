@@ -1,13 +1,13 @@
 \section{Complementary Threat Knowledge Framework}
 \label{sec:framework}
 
-Suppose a local detector recognizes 50\% of a withheld family's test cases. On those same cases, collaboration reaches 55\% with the family absent everywhere and 65\% with examples at peers. Residual pooling contributes 5 percentage points (pp) and complementary exposure 10 pp to the 15 pp total gain. A target can have several such families. In this example, comparison with local training alone would credit the entire 15 pp to collaboration without revealing whether the model could already recognize the family from other threats.
+For illustration, assume 50\% of test instances from a locally withheld family are detected locally. If the family is omitted throughout, the corresponding figure with collaboration is 55\%, increasing to 65\% if included at peers. Residual pooling contributes 5 percentage points (pp) and complementary exposure 10 pp to the 15 pp total gain. There may of course be more than one nominated family. Measured against local training only, all 15 pp would be attributed to collaboration, masking any ability to detect instances of this family based on other families.
 
 \subsection{Targets, Peers, and Exposure Conditions}
 
-Let \(\mathcal C\) denote the client domains and \(\mathcal H_{s,c}\) the families assigned to target \(c \in \mathcal C\) in run \(s\). All other participating clients are peers for those families. A client can be a target for some families and a peer for others. In the controlled design, locally unseen refers to absence from the target's sampled training rows, even when examples exist elsewhere in the corpus.
+Let \(\mathcal C\) be the set of client domains and \(\mathcal H_{s,c}\) the set of nominated families for target \(c\), where \(c \in \mathcal C\) and \(s\) indexes the run. All other participating clients would be peers with respect to these families. Trivially, any one client may be target for some families and peer with respect to others. Locally unseen means omitted from the rows chosen to train the target model, although they may be included for other clients.
 
-Table~\ref{tab:exposure-arms} distinguishes training eligibility from the choice of learner. Each arm uses the relevant client's benign calibration rows to set its own threshold.
+Table~\ref{tab:exposure-arms} refers to training eligibility, independently of the choice of learner. All arms would use benign calibration rows from their corresponding client to determine an appropriate cut-off.
 
 \begin{table}[!htbp]
 \caption{Training Exposure Conditions for a Paired Run}
@@ -25,21 +25,21 @@ Full exposure & Allow assigned families in all client fit pools & Benchmark with
 \end{tabularx}
 \end{table}
 
-Figure~\ref{fig:exposure} illustrates a single assignment with identical target samples in both collaborative comparison arms.
+For a single assignment, the target would have the same training sample in the two arms compared in Figure~\ref{fig:exposure}.
 
 \begin{figure}[!htbp]
 \centering
 \caption{Controlled Exposure and Paired Evaluation}
 \label{fig:exposure}
 \includegraphics[width=\linewidth]{figures/ctk-exposure.pdf}
-\tablenote{Symbols and counts are illustrative. Eligible rows fill vacated slots. Peer B contributes without selected-family examples. Full exposure lifts exclusions for the learner being evaluated.}
+\tablenote{The letters and numbers shown should of course be interpreted generically. Eligible rows fill vacated slots. Peer B contributes without selected-family examples. Full exposure lifts exclusions for the learner being evaluated.}
 \end{figure}
 
-With multiple assignments, even a target's sample can change between arms when it supplies another family's examples as a peer. Replacements may change class and family composition. The matched-replacement and focal-family analyses in Section~\ref{sec:results} examine this sensitivity.
+If there is more than one assignment, the set of samples for some target may therefore differ between arms, if that target provides peer rows for another. Such replacements could change class and family composition. Both the matched replacement analysis and the focal-family analysis (see Section~\ref{sec:results}) address this issue.
 
 \subsection{Recall Contrasts}
 
-For target \(c\) in run \(s\), \(T_{s,c}^{g}\) contains the test cases from families in \(\mathcal H_{s,c}\) within scope \(g\), either the target's own domain or all domains federation-wide. Let \(z_{a,s,c}(x)\) denote arm \(a\)'s score for application \(x\) and \(\tau_{a,s,c}(\alpha)\) its threshold at nominal FPR \(\alpha\). For a nonempty set, the indicator counts a detection only above threshold, giving recall
+For target \(c\) in run \(s\), let \(T_{s,c}^{g}\) be all test applications belonging to any family in \(\mathcal H_{s,c}\), where \(g\) denotes restriction to the target's own domain or inclusion of all domains federation-wide. Let \(z_{a,s,c}(x)\) be the score returned by arm \(a\) for application \(x\), and \(\tau_{a,s,c}(\alpha)\) the cut-off corresponding to a nominal FPR of \(\alpha\). Then, provided the set of applications is non-empty, the following gives the proportion detected strictly above the cut-off:
 \begin{equation}
 r_{a,s,c}^{g}(\alpha) =
 \frac{\sum_{x \in T_{s,c}^{g}}
@@ -47,7 +47,7 @@ r_{a,s,c}^{g}(\alpha) =
      {|T_{s,c}^{g}|}.
 \label{eq:target-recall}
 \end{equation}
-The client-macro recall \(R_{a,s}^{g}(\alpha)\) averages \(r_{a,s,c}^{g}(\alpha)\) equally over supported targets. The main federation-wide endpoint requires a nonempty set and the own-domain endpoint at least 15 assigned-family test rows per target. The same targets contribute across paired arms. At fixed scope and nominal FPR, write these means as \(L_s\) for local training, \(A_{m,s}\) for learner \(m\) under joint absence and \(P_{m,s}\) for peer presence. The arm index thus specifies the learner as well as the exposure condition. The paired contrasts are
+Averaging \(r_{a,s,c}^{g}(\alpha)\) equally over supported targets gives the client-macro average recall \(R_{a,s}^{g}(\alpha)\). The main federation-wide endpoint requires a nonempty set and the own-domain endpoint at least 15 assigned-family test rows per target. The set of targets will be the same for each pair of arms. For a given value of \(g\) and nominal FPR \(\alpha\), denote the averages by \(L_s\), \(A_{m,s}\) and \(P_{m,s}\) for local training, joint absence for learner \(m\), and peer presence for the same learner, respectively. It is convenient to let the subscript \(a\) denote both the learner and the exposure condition. The paired contrasts are
 \begin{align}
 \Delta^{\mathrm{CTK}}_{m,s} &= P_{m,s} - A_{m,s}, \label{eq:ctk}\\
 \Delta^{\mathrm{pool}}_{m,s} &= A_{m,s} - L_s, \label{eq:pooling}\\
@@ -55,6 +55,6 @@ The client-macro recall \(R_{a,s}^{g}(\alpha)\) averages \(r_{a,s,c}^{g}(\alpha)
  = \Delta^{\mathrm{CTK}}_{m,s} + \Delta^{\mathrm{pool}}_{m,s}.
  \label{eq:total}
 \end{align}
-Multiplying each difference of proportions by 100 gives percentage points, averaged over paired seeds. Full exposure gives a learner-specific empirical reference \(F_{m,s}\), without imposing an upper bound. The archived headroom statistic uses centralized full exposure minus local recall. For comparison with the primary FedAvg arms, the full-exposure learner is also FedAvg. Even with exclusions lifted, finite sampling can leave a particular client without examples of an eligible family.
+Each difference of proportions is multiplied by 100 to give percentage points, and averaged over paired seeds. Full exposure gives a learner-specific empirical reference \(F_{m,s}\), without imposing an upper bound. The stored value of headroom is based on the difference between centralized full exposure and local recall. For comparison with the primary FedAvg arms, the full-exposure learner is also FedAvg. Some eligible families may nevertheless be absent from a given client's sample due to finite sampling.
 
-Pooling captures changes in data, fitting and calibration under collaboration without assigned-family examples. Equation~\ref{eq:ctk} captures the incremental contrast under the exposure intervention, including consequent changes in replacement rows, fitted scores and thresholds.
+This pooling under joint absence reflects the combined effect on available data, fitted model and cut-off. Equation~\ref{eq:ctk} gives the incremental contrast for allowing assigned-family rows at peers, and hence also any effect on replacement rows, scores and cut-off.
