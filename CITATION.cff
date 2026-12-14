@@ -1,12 +1,38 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite it as below."
-title: "Complementary Threat Knowledge in Federated Android Malware Detection: A Controlled-Exposure Decomposition"
-abstract: "Controlled-exposure study of how much collaborative Android malware detection gains from generic pooling versus complementary malware-family knowledge held by peers."
+message: If you use this software or its experimental results, please cite the version you used.
+title: 'Complementary Threat Knowledge in Federated Android Malware Detection: A Controlled-Exposure Study'
+abstract: >-
+  CTK-Android separates the effect of collaborative training without exposure to
+  selected malware families from the effect of peers learning those families. The
+  experiments withhold selected families from the target and vary peer exposure under
+  fixed training budgets across four client domains defined by Android market and time
+  period. Paired comparisons measure recall for unseen families and changes in
+  detection of other malware. The repository includes training and evaluation software,
+  configurations, result tables, figures, matched replacement and permutation controls,
+  and temporal analyses.
 type: software
 authors:
   - family-names: Naslouby
     given-names: Salaheddine
-repository-code: "https://github.com/naslouby-salahe/ctk-android"
+    affiliation: LAMSAD Laboratory, National School of Applied Sciences (ENSA), Hassan First University, Avenue de l'Université, B.P. 218, Berrechid, Morocco
+    orcid: https://orcid.org/0009-0002-7295-7816
+  - family-names: Lachgar
+    given-names: Mohamed
+    affiliation: L2IS Laboratory, Higher Normal School (ENS), Cadi Ayyad University, Hay Hassani, Route d'Essaouira, 40000 Marrakech, Morocco
+    orcid: https://orcid.org/0000-0002-6155-3309
+  - family-names: Hrimech
+    given-names: Hamid
+    affiliation: LAMSAD Laboratory, National School of Applied Sciences (ENSA), Hassan First University, Avenue de l'Université, B.P. 218, Berrechid, Morocco
+    orcid: https://orcid.org/0000-0002-3980-1214
+repository-code: https://github.com/naslouby-salahe/ctk-android
 license: MIT
 keywords:
   - CTK-Android
+  - Android malware
+  - Federated learning
+  - Complementary threat knowledge
+  - Controlled exposure
+  - Negative transfer
+  - Client calibration
+  - Temporal validation
+  - Family generalization
